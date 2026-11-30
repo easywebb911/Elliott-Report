@@ -549,24 +549,13 @@ def test_chart_zonen_grenzen_entsprechen_exakt_fibband_MA_woche():
     assert ergebnis["svgLaenge"] > 0
 
 
-def test_extension_oberkante_hat_kleineren_y_pixel_als_beobachtungszone_MA_woche():
-    """Wert-Test aus dem Auftrag vom 31.08.2026 (Easy-Rückmeldung zu #113):
-    NICHT nur rechnerisch (fibBand-Rohwerte) belegen, sondern die ECHTEN
-    `<rect>`-Attribute aus dem gerenderten SVG-Markup auslesen und NUMERISCH
-    vergleichen. SVG-Koordinaten: kleinerer y = visuell weiter oben — die
-    Extension-Box (höherer Preis, 588,00+ATR/2) MUSS eine kleinere y-Oberkante
-    haben als die Beobachtungszone-Box (550,18+ATR/2), sonst wäre die
-    Fibonacci-Erwartung im gerenderten Bild verletzt."""
-    rec = _MA_REC
-    hd = rec["higher_degree"]
-    opts = {
-        "points": [{"price": p} for p in [pt["price"] for pt in hd["chart_points"]]],
-        "inval": hd["invalidation_price"],
-        "zone": hd["target_zone"],
-        "zoneExt": hd["target_zone_extended"],
-        "atr": rec["atr_14"],
-    }
-    ergebnis = _js(f"""
+def _zonen_oberkanten(points, inval, zone, zone_ext, atr) -> dict:
+    """Rendert die Vorschau und liefert je Zone die gerenderte y-Oberkante
+    (`<rect>`-Attribut) UND die Preis-Oberkante (`fibBand(...).high`, dieselbe
+    Funktion, die der Chart selbst benutzt)."""
+    opts = {"points": [{"price": p} for p in points], "inval": inval,
+            "zone": zone, "zoneExt": zone_ext, "atr": atr}
+    return _js(f"""
       const opts = {json.dumps(opts)};
       const el = {{ clientWidth: 340, innerHTML: '' }};
       drawZonePreviewChart(el, opts);
@@ -575,14 +564,88 @@ def test_extension_oberkante_hat_kleineren_y_pixel_als_beobachtungszone_MA_woche
       const extMatch = svg.match(/<rect x="0" y="([\\d.]+)"[^>]*fill="rgba\\(34,197,94,0\\.07\\)"/);
       console.log(JSON.stringify({{
         tgtTopY: parseFloat(tgtMatch[1]), extTopY: parseFloat(extMatch[1]),
+        tgtHigh: fibBand(opts.zone, opts.atr).high,
+        extHigh: fibBand(opts.zoneExt, opts.atr).high,
       }}));
     """)
-    tgt_top_y = ergebnis["tgtTopY"]
-    ext_top_y = ergebnis["extTopY"]
-    assert ext_top_y < tgt_top_y, (
-        f"Extension-Oberkante (y={ext_top_y}) muss VOR/OBERHALB der "
-        f"Beobachtungszone-Oberkante (y={tgt_top_y}) liegen (kleinerer "
-        f"SVG-y-Wert = weiter oben)")
+
+
+def _pruefe_pixel_folgt_preis(e: dict) -> None:
+    """Die Reihenfolge der gerenderten Oberkanten folgt den PREISEN
+    (SVG: kleinerer y = weiter oben). Höhere Extension-Oberkante -> kleinerer
+    y; niedrigere -> größerer y; gleicher Preis -> gleicher y (die Abbildung
+    `yOf` ist linear ohne Begrenzung)."""
+    tgt_y, ext_y = e["tgtTopY"], e["extTopY"]
+    tgt_hi, ext_hi = e["tgtHigh"], e["extHigh"]
+    if ext_hi > tgt_hi:
+        assert ext_y < tgt_y, (
+            f"Extension-Oberkante liegt preislich höher ({ext_hi} > {tgt_hi}), "
+            f"muss also weiter oben liegen: y={ext_y} < y={tgt_y}")
+    elif ext_hi < tgt_hi:
+        assert ext_y > tgt_y, (
+            f"Extension-Oberkante liegt preislich tiefer ({ext_hi} < {tgt_hi}), "
+            f"muss also weiter unten liegen: y={ext_y} > y={tgt_y}")
+    else:
+        assert ext_y == tgt_y, (
+            f"Gleiche Preis-Oberkante ({ext_hi}) muss gleichen y ergeben: "
+            f"y={ext_y} vs. y={tgt_y}")
+
+
+def test_extension_oberkante_hat_kleineren_y_pixel_als_beobachtungszone_MA_woche():
+    """Wert-Test aus dem Auftrag vom 31.08.2026 (Easy-Rückmeldung zu #113):
+    die ECHTEN `<rect>`-Attribute aus dem gerenderten SVG-Markup NUMERISCH
+    vergleichen (kleinerer y = weiter oben).
+
+    KORREKTUR 30.11.2026 (Wartung #18 rot, Live-Kandidat JNJ): Der Test nahm
+    an, die Extension liege IMMER preislich über der Beobachtungszone. Bei
+    Setups „Ende W4“ darf sie laut `scripts/elliott_pipeline.py` (Kommentar
+    bei TARGET_EXT_EXCEEDED) darunter liegen. Die erwartete Pixel-Reihenfolge
+    wird deshalb aus den Preisen des Live-Kandidaten abgeleitet; der Name
+    bleibt (Verweise, Historie). Feste Fälle für beide Richtungen unten."""
+    rec = _MA_REC
+    hd = rec["higher_degree"]
+    e = _zonen_oberkanten([pt["price"] for pt in hd["chart_points"]],
+                          hd["invalidation_price"], hd["target_zone"],
+                          hd["target_zone_extended"], rec["atr_14"])
+    _pruefe_pixel_folgt_preis(e)
+
+
+# Feste Werte (Wochen-Grad, unabhängig von data/report.json):
+# JNJ, Lauf 2026-11-28T04:13:41Z (Commit 08d4aaa) — „Ende W4“, Extension UNTER
+# der Basiszone. AMGN, Lauf 2026-11-27T04:31:45Z (Commit 70cff3f) — „Ende W2“,
+# Extension ÜBER der Basiszone.
+_FEST_JNJ_W4 = dict(
+    points=[156.3457, 134.9855, 159.6568, 144.6998, 244.5775, 217.8879,
+            273.8643, 254.2919],
+    inval=244.5775, zone={"low": 316.0163, "high": 354.1696},
+    zone_ext={"low": 303.6328, "high": 334.1156}, atr=5.9935)
+_FEST_AMGN_W2 = dict(
+    points=[294.2052, 264.0865, 336.5888, 309.5807, 380.8129, 322.5511,
+            436.8071, 375.183],
+    inval=322.5511, zone={"low": 489.439, "high": 560.0491},
+    zone_ext={"low": 560.0491, "high": 674.3051}, atr=12.2857)
+
+
+def test_fest_ende_w4_extension_unter_basiszone_liegt_im_bild_tiefer():
+    e = _zonen_oberkanten(**_FEST_JNJ_W4)
+    assert e["extHigh"] < e["tgtHigh"]          # Vorbedingung der Daten
+    assert e["extTopY"] > e["tgtTopY"]
+    _pruefe_pixel_folgt_preis(e)
+
+
+def test_fest_extension_ueber_basiszone_liegt_im_bild_hoeher():
+    e = _zonen_oberkanten(**_FEST_AMGN_W2)
+    assert e["extHigh"] > e["tgtHigh"]          # Vorbedingung der Daten
+    assert e["extTopY"] < e["tgtTopY"]
+    _pruefe_pixel_folgt_preis(e)
+
+
+def test_fest_gleiche_oberkante_ergibt_gleichen_y():
+    gleich = dict(_FEST_JNJ_W4, zone_ext={"low": 303.6328, "high": 354.1696})
+    e = _zonen_oberkanten(**gleich)
+    assert e["extHigh"] == e["tgtHigh"]
+    assert e["extTopY"] == e["tgtTopY"]
+    _pruefe_pixel_folgt_preis(e)
 
 
 def test_strukturell_keine_kurslinie_im_vorschau_bereich():
