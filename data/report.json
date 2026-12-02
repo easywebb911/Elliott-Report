@@ -1,11 +1,74 @@
 {
   "disclaimer": "Heuristische Elliott-Wellen-Auszählung, unvalidiert. Keine Anlageberatung.",
-  "generated_in_seconds": 106.3,
+  "generated_in_seconds": 69.0,
   "generator": "elliott_pipeline",
+  "health": {
+    "checked_utc": "2026-12-02T17:50:14Z",
+    "findings": [
+      {
+        "detail": {
+          "faellig_am": "2026-11-06",
+          "ref": "#196",
+          "tage_ueberfaellig": 26,
+          "titel": "Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren",
+          "zeile": "359"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 26 Tagen: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren",
+        "rule": "wiedervorlage_2026-11-06_daten_abdeckungs_w_chter_fenster_schwell",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-11-13",
+          "ref": "#209",
+          "tage_ueberfaellig": 19,
+          "titel": "Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus)",
+          "zeile": "362"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 19 Tagen: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus)",
+        "rule": "wiedervorlage_2026-11-13_auftrag_5_w_chter_agent_neu_angehen_zuga",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-11-24",
+          "ref": "#198",
+          "tage_ueberfaellig": 8,
+          "titel": "Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen)",
+          "zeile": "363"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 8 Tagen: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen)",
+        "rule": "wiedervorlage_2026-11-24_gesamtdurchgang_aller_wiedervorlagen_gep",
+        "severity": "warn"
+      }
+    ],
+    "heartbeat": false,
+    "push_gated": null,
+    "pushed": true,
+    "status": "warn",
+    "thresholds": {
+      "agent_min_ok": 5,
+      "bar_lag_crit": 2,
+      "max_dead_delta": 3,
+      "max_fetch_error_pct": 10.0,
+      "min_candidates": 3,
+      "warn_repeat_runs": 3
+    }
+  },
   "markets": {
     "DE": {
       "candidates": [
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Alternation ist nicht beobachtet worden — das ist ein klassisches Warnsignal für Impulszählungen. W3 zeigt nur 25% höheres Volumen als W1 (1,25x), was für eine Impulswelle schwach ist. W4 retraced 34,4% von W3, während W2 45,2% retraced — die fehlende Alternation in Retracement-Tiefe und Volumen-Profil schwächt die Struktur erheblich.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Die Zählung identifiziert einen vollständigen Impuls (W1–W4 abgeschlossen) mit W5 als ausstehende Welle. Das Long-Setup positioniert sich am Ende von W4 bei 321,7 mit Zielzone 334,8–349,6. Die Invalidierung liegt bei 291,2.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 273.7,
@@ -25,9 +88,10 @@
               "low": 367.6
             }
           },
-          "atr_14": 5.0857,
-          "change_abs": -1.8,
-          "change_pct": -0.5628,
+          "appearance_count": 2,
+          "atr_14": 5.2286,
+          "change_abs": 1.9,
+          "change_pct": 0.5941,
           "chart_points": [
             {
               "date": "2026-06-12",
@@ -102,7 +166,7 @@
               "price": 310.9
             }
           ],
-          "close": 318.0,
+          "close": 321.7,
           "company_name": "Deutsche Börse AG",
           "confluence": {
             "invalidation": [
@@ -140,7 +204,7 @@
           "higher_degree": null,
           "invalidation_price": 291.2,
           "name": "DB1.DE",
-          "score_heuristic": 82.56,
+          "score_heuristic": 84.14,
           "sector": "Financials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -165,11 +229,19 @@
           "vol_ratio_w4_w3": 0.9543
         },
         {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "Das Volumen in W2 (1,188× W1) ist für eine klassische Korrektur ungewöhnlich hoch und deutet eher auf Akkumulation oder Unsicherheit hin; zudem liegt die Invalidierung (557,0) extrem weit entfernt (13,1% unter aktuellem Kurs), was die Zählung sehr breit macht und Mehrdeutigkeit in der Wellen-Struktur nicht ausschließt.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Abschluss von Welle 2 wird ein Impuls in den Wellen 1–5 gezählt; Welle 3 wird erwartet, mit Zielzone 695,5–752,4 und Invalidierung bei 557,0. Der aktuelle Kurs von 630,5 liegt deutlich unter der Extension und signalisiert noch Raum nach oben.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 11.3571,
-          "change_abs": 2.5,
-          "change_pct": 0.4072,
+          "appearance_count": 1,
+          "atr_14": 12.3929,
+          "change_abs": 16.5,
+          "change_pct": 2.6873,
           "chart_points": [
             {
               "date": "2026-06-17",
@@ -244,7 +316,7 @@
               "price": 603.5
             }
           ],
-          "close": 616.5,
+          "close": 630.5,
           "company_name": "Rational AG",
           "confluence": {
             "invalidation": [],
@@ -273,7 +345,7 @@
           "higher_degree": null,
           "invalidation_price": 557.0,
           "name": "RAA.DE",
-          "score_heuristic": 78.75,
+          "score_heuristic": 79.28,
           "sector": "Industrials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -296,11 +368,19 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das W2-zu-W1-Volumen liegt bei 0,85 — deutlich unter 1,0. Das signalisiert schwache Nachfrage in der Korrektur und widerspricht der Erwartung einer kraftvollen W3. Zudem ist nur 1 valide Zählung vorhanden und top5_erscheinungen = 1, was auf geringe Bestätigung hindeutet.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, bei dem Welle 3 ansteht. Die Zielzone liegt bei 28,18–29,50, die Extension reicht bis 31,64. Invalidierung bei 24,98.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 0.455,
-          "change_abs": 0.05,
-          "change_pct": 0.1827,
+          "appearance_count": 1,
+          "atr_14": 0.4586,
+          "change_abs": 0.08,
+          "change_pct": 0.2924,
           "chart_points": [
             {
               "date": "2026-08-19",
@@ -375,7 +455,7 @@
               "price": 26.04
             }
           ],
-          "close": 27.41,
+          "close": 27.44,
           "company_name": "Deutsche Telekom AG",
           "confluence": {
             "invalidation": [
@@ -405,7 +485,7 @@
           "higher_degree": null,
           "invalidation_price": 24.98,
           "name": "DTE.DE",
-          "score_heuristic": 77.68,
+          "score_heuristic": 77.82,
           "sector": "Communication Services",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -428,11 +508,19 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 beträgt nur 72 % von W1 — das ist schwach für eine korrigierende Welle und deutet auf mangelnde Verkaufsdruck hin. Zudem liegt der aktuelle Kurs (39,05) bereits unterhalb der unteren Zielzone (43,85), was die Zählung in Frage stellt oder bedeutet, dass W2 noch nicht abgeschlossen ist.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3-Fortsetzung annimmt. Das Ziel liegt zwischen 43,85 und 48,95, die Invalidierung bei 31,65.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 1.2464,
-          "change_abs": 0.3,
-          "change_pct": 0.7802,
+          "appearance_count": 1,
+          "atr_14": 1.2679,
+          "change_abs": 0.6,
+          "change_pct": 1.5605,
           "chart_points": [
             {
               "date": "2026-06-12",
@@ -507,7 +595,7 @@
               "price": 35.6
             }
           ],
-          "close": 38.75,
+          "close": 39.05,
           "company_name": "Befesa SA",
           "confluence": {
             "invalidation": [],
@@ -635,427 +723,19 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 76,17 % — das ist schwach und deutet auf mangelnde Verkaufsüberzeugung in der Korrektur hin. Ein robustes W3 sollte typischerweise mit höherem oder mindestens gleichem Volumen starten; diese Konstellation ist ein klassisches Warnsignal für fehlende Impulskraft.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, mit Welle 3 als nächste Bewegung. Die Zielzone liegt bei 377,6–404,9, die Extension reicht bis 449,1. Invalidierung bei 316,7.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 1.5929,
-          "change_abs": -1.35,
-          "change_pct": -2.006,
-          "chart_points": [
-            {
-              "date": "2026-05-29",
-              "index": 373,
-              "kind": "H",
-              "price": 72.05
-            },
-            {
-              "date": "2026-06-11",
-              "index": 382,
-              "kind": "L",
-              "price": 66.55
-            },
-            {
-              "date": "2026-07-06",
-              "index": 399,
-              "kind": "H",
-              "price": 75.65
-            },
-            {
-              "date": "2026-07-23",
-              "index": 412,
-              "kind": "L",
-              "price": 65.45
-            },
-            {
-              "date": "2026-08-03",
-              "index": 419,
-              "kind": "H",
-              "price": 68.6
-            },
-            {
-              "date": "2026-08-20",
-              "index": 432,
-              "kind": "L",
-              "price": 62.6
-            },
-            {
-              "date": "2026-08-26",
-              "index": 436,
-              "kind": "H",
-              "price": 65.65
-            },
-            {
-              "date": "2026-09-10",
-              "index": 447,
-              "kind": "L",
-              "price": 59.1
-            },
-            {
-              "date": "2026-09-22",
-              "index": 455,
-              "kind": "H",
-              "price": 63.75
-            },
-            {
-              "date": "2026-10-08",
-              "index": 467,
-              "kind": "L",
-              "price": 57.3
-            },
-            {
-              "date": "2026-11-10",
-              "index": 490,
-              "kind": "H",
-              "price": 70.75
-            },
-            {
-              "date": "2026-11-20",
-              "index": 498,
-              "kind": "L",
-              "price": 63.35
-            }
-          ],
-          "close": 65.95,
-          "company_name": "Fraport AG",
-          "confluence": {
-            "invalidation": [],
-            "target": [
-              "52w_high",
-              "round"
-            ]
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 9,
-              "wave": 0
-            },
-            {
-              "index": 10,
-              "wave": 1
-            },
-            {
-              "index": 11,
-              "wave": 2
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": null,
-          "invalidation_price": 57.3,
-          "name": "FRA.DE",
-          "score_heuristic": 73.31,
-          "sector": "Industrials",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 85.1121,
-            "low": 76.8
-          },
-          "target_zone_extended": {
-            "high": 98.5621,
-            "low": 85.1121
-          },
-          "ticker": "FRA.DE",
-          "valid_count_total": 1,
-          "valid_count_total_v2": 1,
-          "vol_profile": {
-            "w1": 116272.88,
-            "w2": 112614.33
-          },
-          "vol_ratio_w2_w1": 0.9685,
-          "vol_ratio_w3_w1": null,
-          "vol_ratio_w4_w3": null
-        },
-        {
-          "alt_count": null,
-          "alt_count_v2": null,
-          "atr_14": 0.6414,
-          "change_abs": 0.06,
-          "change_pct": 0.2349,
-          "chart_points": [
-            {
-              "date": "2026-06-02",
-              "index": 375,
-              "kind": "H",
-              "price": 27.42
-            },
-            {
-              "date": "2026-07-08",
-              "index": 401,
-              "kind": "L",
-              "price": 22.98
-            },
-            {
-              "date": "2026-07-13",
-              "index": 404,
-              "kind": "H",
-              "price": 24.5
-            },
-            {
-              "date": "2026-07-23",
-              "index": 412,
-              "kind": "L",
-              "price": 23.6
-            },
-            {
-              "date": "2026-07-29",
-              "index": 416,
-              "kind": "H",
-              "price": 24.6
-            },
-            {
-              "date": "2026-08-05",
-              "index": 421,
-              "kind": "L",
-              "price": 22.86
-            },
-            {
-              "date": "2026-09-08",
-              "index": 445,
-              "kind": "H",
-              "price": 27.92
-            },
-            {
-              "date": "2026-10-09",
-              "index": 468,
-              "kind": "L",
-              "price": 23.14
-            },
-            {
-              "date": "2026-10-22",
-              "index": 477,
-              "kind": "H",
-              "price": 24.34
-            },
-            {
-              "date": "2026-10-27",
-              "index": 480,
-              "kind": "L",
-              "price": 23.58
-            },
-            {
-              "date": "2026-11-13",
-              "index": 493,
-              "kind": "H",
-              "price": 25.22
-            },
-            {
-              "date": "2026-11-20",
-              "index": 498,
-              "kind": "L",
-              "price": 24.16
-            }
-          ],
-          "close": 25.6,
-          "company_name": "United Internet AG",
-          "confluence": {
-            "invalidation": [],
-            "target": []
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 9,
-              "wave": 0
-            },
-            {
-              "index": 10,
-              "wave": 1
-            },
-            {
-              "index": 11,
-              "wave": 2
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": null,
-          "invalidation_price": 23.58,
-          "name": "UTDI.DE",
-          "score_heuristic": 73.06,
-          "sector": "Communication Services",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 26.8135,
-            "low": 25.8
-          },
-          "target_zone_extended": {
-            "high": 28.4535,
-            "low": 26.8135
-          },
-          "ticker": "UTDI.DE",
-          "valid_count_total": 1,
-          "valid_count_total_v2": 1,
-          "vol_profile": {
-            "w1": 142177.43,
-            "w2": 119614.83
-          },
-          "vol_ratio_w2_w1": 0.8413,
-          "vol_ratio_w3_w1": null,
-          "vol_ratio_w4_w3": null
-        },
-        {
-          "alt_count": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 77.86,
-            "score_heuristic": 60.0,
-            "target_zone": {
-              "high": 102.6119,
-              "low": 96.16
-            }
-          },
-          "alt_count_v2": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 77.86,
-            "kind": "impulse",
-            "score_heuristic": 60.0,
-            "target_zone": {
-              "high": 102.6119,
-              "low": 96.16
-            }
-          },
-          "atr_14": 1.3343,
-          "change_abs": 0.32,
-          "change_pct": 0.3621,
-          "chart_points": [
-            {
-              "date": "2026-07-16",
-              "index": 407,
-              "kind": "H",
-              "price": 74.98
-            },
-            {
-              "date": "2026-07-23",
-              "index": 412,
-              "kind": "L",
-              "price": 73.7
-            },
-            {
-              "date": "2026-08-07",
-              "index": 423,
-              "kind": "H",
-              "price": 79.8
-            },
-            {
-              "date": "2026-08-17",
-              "index": 429,
-              "kind": "L",
-              "price": 74.84
-            },
-            {
-              "date": "2026-08-24",
-              "index": 434,
-              "kind": "H",
-              "price": 76.56
-            },
-            {
-              "date": "2026-09-11",
-              "index": 448,
-              "kind": "L",
-              "price": 72.3
-            },
-            {
-              "date": "2026-09-22",
-              "index": 455,
-              "kind": "H",
-              "price": 75.18
-            },
-            {
-              "date": "2026-10-05",
-              "index": 464,
-              "kind": "L",
-              "price": 71.66
-            },
-            {
-              "date": "2026-10-16",
-              "index": 473,
-              "kind": "H",
-              "price": 79.02
-            },
-            {
-              "date": "2026-10-27",
-              "index": 480,
-              "kind": "L",
-              "price": 77.86
-            },
-            {
-              "date": "2026-11-17",
-              "index": 495,
-              "kind": "H",
-              "price": 88.3
-            },
-            {
-              "date": "2026-11-20",
-              "index": 498,
-              "kind": "L",
-              "price": 85.72
-            }
-          ],
-          "close": 88.7,
-          "company_name": "Henkel AG & Co. KGaA",
-          "confluence": {
-            "invalidation": [],
-            "target": [
-              "round"
-            ]
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 7,
-              "wave": 0
-            },
-            {
-              "index": 8,
-              "wave": 1
-            },
-            {
-              "index": 9,
-              "wave": 2
-            },
-            {
-              "index": 10,
-              "wave": 3
-            },
-            {
-              "index": 11,
-              "wave": 4
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": null,
-          "invalidation_price": 79.02,
-          "name": "HEN3.DE",
-          "score_heuristic": 72.02,
-          "sector": "Consumer Staples",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 93.08,
-            "low": 90.2685
-          },
-          "target_zone_extended": {
-            "high": 96.0035,
-            "low": 92.0765
-          },
-          "ticker": "HEN3.DE",
-          "valid_count_total": 2,
-          "valid_count_total_v2": 2,
-          "vol_profile": {
-            "w1": 308637.7,
-            "w2": 327076.12,
-            "w3": 489682.81,
-            "w4": 490667.75
-          },
-          "vol_ratio_w2_w1": null,
-          "vol_ratio_w3_w1": 1.5866,
-          "vol_ratio_w4_w3": 1.002
-        },
-        {
-          "alt_count": null,
-          "alt_count_v2": null,
-          "atr_14": 11.3786,
-          "change_abs": -12.2,
-          "change_pct": -3.5589,
+          "appearance_count": 8,
+          "atr_14": 11.4214,
+          "change_abs": 0.6,
+          "change_pct": 0.175,
           "chart_points": [
             {
               "date": "2026-07-03",
@@ -1130,7 +810,7 @@
               "price": 333.4
             }
           ],
-          "close": 330.6,
+          "close": 343.4,
           "company_name": "MTU Aero Engines AG",
           "confluence": {
             "invalidation": [],
@@ -1156,10 +836,89 @@
           ],
           "data_source": "yfinance",
           "direction": "long",
-          "higher_degree": null,
+          "higher_degree": {
+            "alt_count": null,
+            "alt_count_v2": null,
+            "chart_points": [
+              {
+                "date": "2025-08-11",
+                "index": 454,
+                "kind": "H",
+                "price": 383.8958
+              },
+              {
+                "date": "2025-09-15",
+                "index": 459,
+                "kind": "L",
+                "price": 355.027
+              },
+              {
+                "date": "2025-09-29",
+                "index": 461,
+                "kind": "H",
+                "price": 388.0482
+              },
+              {
+                "date": "2025-11-17",
+                "index": 468,
+                "kind": "L",
+                "price": 344.6461
+              },
+              {
+                "date": "2026-02-16",
+                "index": 481,
+                "kind": "H",
+                "price": 397.4405
+              },
+              {
+                "date": "2026-05-11",
+                "index": 493,
+                "kind": "L",
+                "price": 273.1
+              },
+              {
+                "date": "2026-08-10",
+                "index": 506,
+                "kind": "H",
+                "price": 382.7
+              },
+              {
+                "date": "2026-10-19",
+                "index": 516,
+                "kind": "L",
+                "price": 316.7
+              }
+            ],
+            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+            "count_wave_labels": [
+              {
+                "index": 5,
+                "wave": 0
+              },
+              {
+                "index": 6,
+                "wave": 1
+              },
+              {
+                "index": 7,
+                "wave": 2
+              }
+            ],
+            "invalidation_price": 273.1,
+            "target_zone": {
+              "high": 494.0328,
+              "low": 426.3
+            },
+            "target_zone_extended": {
+              "high": 603.6328,
+              "low": 494.0328
+            },
+            "valid_count_total": 1,
+            "valid_count_total_v2": 1
+          },
           "invalidation_price": 316.7,
           "name": "MTX.DE",
-          "score_heuristic": 70.75,
+          "score_heuristic": 76.11,
           "sector": "Industrials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -1180,158 +939,257 @@
           "vol_ratio_w2_w1": 0.7617,
           "vol_ratio_w3_w1": null,
           "vol_ratio_w4_w3": null
-        }
-      ],
-      "candidates_found": 33,
-      "diag": {
-        "bad_bar_tickers": [],
-        "bar_lag_session_days": 0,
-        "bar_lag_trading_days": 0,
-        "dead_tickers": [],
-        "dropped_bar_dates": {},
-        "dropped_bars": 0,
-        "dropped_last_row": 0,
-        "dropped_mid_row": 0,
-        "expected_bar_date": "2026-12-02",
-        "higher_degree_count": 1,
-        "invalid_volume_bars": 0,
-        "last_bar_date": "2026-12-02",
-        "new_episodes_gated": false,
-        "reason_counts": {
-          "empty_data": 0,
-          "fetch_error": 0,
-          "invalidated_at_creation": 1,
-          "no_valid_count": 69,
-          "short_setup_excluded": 6,
-          "target_exceeded": 8,
-          "target_ext_exceeded": 0,
-          "too_few_pivots": 0
         },
-        "series": {
-          "bars_max": 507,
-          "bars_median": 507,
-          "bars_min": 100,
-          "first_bar_max": "2026-03-25",
-          "first_bar_min": "2023-03-20",
-          "last_bar_max": "2026-12-02",
-          "last_bar_min": "2023-08-09",
-          "schema": 1,
-          "shape_digest": "14af663e1c34",
-          "tickers": 117,
-          "tickers_at_last_bar": 115
-        },
-        "top_count": 8,
-        "visible_count": 5
-      },
-      "evaluated": 117,
-      "label": "Deutschland",
-      "skipped": 84,
-      "universe_size": 117
-    },
-    "US": {
-      "candidates": [
         {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "Das Volumen in W2 liegt bei 96,85 % von W1 — das ist für eine Korrektur ungewöhnlich hoch und deutet auf schwache Verkaufsüberzeugung hin. Zudem ist die Invalidierungszone mit 57,3 € sehr weit entfernt (14,4 % Abstand vom aktuellen Kurs), was ein breites Risiko-Fenster offenlässt und die Zählung weniger präzise macht.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Korrektur bei 66,7 € endete und nun Welle 3 aufwärts folgen soll. Zielzone liegt zwischen 76,8 und 85,1 €, mit Invalidierung unterhalb 57,3 €.",
+            "model": "claude-haiku-4-5-20251001"
+          },
+          "alt_count": null,
+          "alt_count_v2": null,
+          "appearance_count": 1,
+          "atr_14": 1.5964,
+          "change_abs": -0.6,
+          "change_pct": -0.8915,
+          "chart_points": [
+            {
+              "date": "2026-05-29",
+              "index": 373,
+              "kind": "H",
+              "price": 72.05
+            },
+            {
+              "date": "2026-06-11",
+              "index": 382,
+              "kind": "L",
+              "price": 66.55
+            },
+            {
+              "date": "2026-07-06",
+              "index": 399,
+              "kind": "H",
+              "price": 75.65
+            },
+            {
+              "date": "2026-07-23",
+              "index": 412,
+              "kind": "L",
+              "price": 65.45
+            },
+            {
+              "date": "2026-08-03",
+              "index": 419,
+              "kind": "H",
+              "price": 68.6
+            },
+            {
+              "date": "2026-08-20",
+              "index": 432,
+              "kind": "L",
+              "price": 62.6
+            },
+            {
+              "date": "2026-08-26",
+              "index": 436,
+              "kind": "H",
+              "price": 65.65
+            },
+            {
+              "date": "2026-09-10",
+              "index": 447,
+              "kind": "L",
+              "price": 59.1
+            },
+            {
+              "date": "2026-09-22",
+              "index": 455,
+              "kind": "H",
+              "price": 63.75
+            },
+            {
+              "date": "2026-10-08",
+              "index": 467,
+              "kind": "L",
+              "price": 57.3
+            },
+            {
+              "date": "2026-11-10",
+              "index": 490,
+              "kind": "H",
+              "price": 70.75
+            },
+            {
+              "date": "2026-11-20",
+              "index": 498,
+              "kind": "L",
+              "price": 63.35
+            }
+          ],
+          "close": 66.7,
+          "company_name": "Fraport AG",
+          "confluence": {
+            "invalidation": [],
+            "target": [
+              "52w_high",
+              "round"
+            ]
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 9,
+              "wave": 0
+            },
+            {
+              "index": 10,
+              "wave": 1
+            },
+            {
+              "index": 11,
+              "wave": 2
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 57.3,
+          "name": "FRA.DE",
+          "score_heuristic": 73.31,
+          "sector": "Industrials",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 85.1121,
+            "low": 76.8
+          },
+          "target_zone_extended": {
+            "high": 98.5621,
+            "low": 85.1121
+          },
+          "ticker": "FRA.DE",
+          "valid_count_total": 1,
+          "valid_count_total_v2": 1,
+          "vol_profile": {
+            "w1": 116272.88,
+            "w2": 112614.33
+          },
+          "vol_ratio_w2_w1": 0.9685,
+          "vol_ratio_w3_w1": null,
+          "vol_ratio_w4_w3": null
+        },
+        {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Die alternative Zählung (W2-Long-Setup statt W4-Ende) existiert parallel mit gleichem heuristischem Score (72,02), was auf Mehrdeutigkeit hindeutet. Das W4-Retracement von 24,7% liegt an der oberen Grenze des normalen Bereichs (typisch 15–25%), und die Extension [92,08–96,00] deutet auf erhebliche Unsicherheit über die tatsächliche Wellen-Struktur hin.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Die Zählung behauptet einen vollständigen Impuls (W1–W4 abgeschlossen) mit W5 als nächste Bewegung erwartet. Henkel befindet sich am Ende einer vierten Welle (24,7% Retracement) und soll von 89,7 aus in die fünfte Welle laufen, Zielzone 90,27–93,08.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 1141.4647,
+            "invalidation_price": 77.86,
             "score_heuristic": 60.0,
             "target_zone": {
-              "high": 1835.8031,
-              "low": 1649.1453
+              "high": 102.6119,
+              "low": 96.16
             }
           },
           "alt_count_v2": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 1141.4647,
+            "invalidation_price": 77.86,
             "kind": "impulse",
             "score_heuristic": 60.0,
             "target_zone": {
-              "high": 1835.8031,
-              "low": 1649.1453
+              "high": 102.6119,
+              "low": 96.16
             }
           },
-          "atr_14": 36.8828,
-          "change_abs": -17.38,
-          "change_pct": -1.2465,
+          "appearance_count": 1,
+          "atr_14": 1.3986,
+          "change_abs": 1.32,
+          "change_pct": 1.4936,
           "chart_points": [
             {
-              "date": "2026-07-07",
-              "index": 397,
+              "date": "2026-07-16",
+              "index": 407,
               "kind": "H",
-              "price": 1232.2966
+              "price": 74.98
             },
             {
-              "date": "2026-07-20",
-              "index": 406,
-              "kind": "L",
-              "price": 1143.8707
-            },
-            {
-              "date": "2026-07-28",
+              "date": "2026-07-23",
               "index": 412,
-              "kind": "H",
-              "price": 1217.4359
-            },
-            {
-              "date": "2026-08-04",
-              "index": 417,
               "kind": "L",
-              "price": 1112.7332
+              "price": 73.7
             },
             {
-              "date": "2026-08-10",
-              "index": 421,
+              "date": "2026-08-07",
+              "index": 423,
               "kind": "H",
-              "price": 1228.686
+              "price": 79.8
             },
             {
-              "date": "2026-08-14",
-              "index": 425,
+              "date": "2026-08-17",
+              "index": 429,
               "kind": "L",
-              "price": 1178.7295
+              "price": 74.84
             },
             {
-              "date": "2026-08-19",
-              "index": 428,
+              "date": "2026-08-24",
+              "index": 434,
               "kind": "H",
-              "price": 1278.7881
+              "price": 76.56
             },
             {
               "date": "2026-09-11",
-              "index": 444,
+              "index": 448,
               "kind": "L",
-              "price": 1114.3475
+              "price": 72.3
             },
             {
-              "date": "2026-09-28",
+              "date": "2026-09-22",
               "index": 455,
               "kind": "H",
-              "price": 1183.344
+              "price": 75.18
             },
             {
-              "date": "2026-10-02",
-              "index": 459,
+              "date": "2026-10-05",
+              "index": 464,
               "kind": "L",
-              "price": 1141.4647
+              "price": 71.66
             },
             {
-              "date": "2026-11-13",
-              "index": 489,
+              "date": "2026-10-16",
+              "index": 473,
               "kind": "H",
-              "price": 1443.5
+              "price": 79.02
+            },
+            {
+              "date": "2026-10-27",
+              "index": 480,
+              "kind": "L",
+              "price": 77.86
+            },
+            {
+              "date": "2026-11-17",
+              "index": 495,
+              "kind": "H",
+              "price": 88.3
             },
             {
               "date": "2026-11-20",
-              "index": 494,
+              "index": 498,
               "kind": "L",
-              "price": 1347.11
+              "price": 85.72
             }
           ],
-          "close": 1376.9399,
-          "company_name": "Eli Lilly and Co.",
+          "close": 89.7,
+          "company_name": "Henkel AG & Co. KGaA",
           "confluence": {
             "invalidation": [],
             "target": [
+              "52w_high",
               "round"
             ]
           },
@@ -1361,37 +1219,231 @@
           "data_source": "yfinance",
           "direction": "long",
           "higher_degree": null,
-          "invalidation_price": 1183.344,
-          "name": "LLY",
-          "score_heuristic": 81.62,
-          "sector": "Health Care",
+          "invalidation_price": 79.02,
+          "name": "HEN3.DE",
+          "score_heuristic": 72.02,
+          "sector": "Consumer Staples",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
-            "high": 1416.1064,
-            "low": 1389.7498
+            "high": 93.08,
+            "low": 90.2685
           },
           "target_zone_extended": {
-            "high": 1550.5262,
-            "low": 1472.8462
+            "high": 96.0035,
+            "low": 92.0765
           },
-          "ticker": "LLY",
+          "ticker": "HEN3.DE",
           "valid_count_total": 2,
           "valid_count_total_v2": 2,
           "vol_profile": {
-            "w1": 2263525.0,
-            "w2": 2252360.0,
-            "w3": 2742854.84,
-            "w4": 2924666.67
+            "w1": 308637.7,
+            "w2": 327076.12,
+            "w3": 489682.81,
+            "w4": 490667.75
           },
           "vol_ratio_w2_w1": null,
-          "vol_ratio_w3_w1": 1.2118,
-          "vol_ratio_w4_w3": 1.0663
+          "vol_ratio_w3_w1": 1.5866,
+          "vol_ratio_w4_w3": 1.002
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 beträgt nur 74,57 % von W1 — ein schwaches Rückzugsvolumen, das typischerweise auf mangelnde Überzeugung hindeutet. Zudem liegt der aktuelle Kurs (45,6) bereits deutlich unter der unteren Zielzone (49,17), was die Prämisse eines stabilen W2-Endes in Frage stellt.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Die Zählung identifiziert einen Impuls (Wellen 1–5) mit dem Kurs aktuell am Ende von Welle 2. Welle 3 wird erwartet, mit Zielzone 49,17–53,051 und Invalidierung bei 40,96.",
+            "model": "claude-haiku-4-5-20251001"
+          },
+          "alt_count": null,
+          "alt_count_v2": null,
+          "appearance_count": 1,
+          "atr_14": 1.2386,
+          "change_abs": -0.12,
+          "change_pct": -0.2625,
+          "chart_points": [
+            {
+              "date": "2026-06-15",
+              "index": 384,
+              "kind": "H",
+              "price": 48.7269
+            },
+            {
+              "date": "2026-06-29",
+              "index": 394,
+              "kind": "L",
+              "price": 42.5
+            },
+            {
+              "date": "2026-07-07",
+              "index": 400,
+              "kind": "H",
+              "price": 47.27
+            },
+            {
+              "date": "2026-07-14",
+              "index": 405,
+              "kind": "L",
+              "price": 43.5
+            },
+            {
+              "date": "2026-07-22",
+              "index": 411,
+              "kind": "H",
+              "price": 46.16
+            },
+            {
+              "date": "2026-07-31",
+              "index": 418,
+              "kind": "L",
+              "price": 42.44
+            },
+            {
+              "date": "2026-08-12",
+              "index": 426,
+              "kind": "H",
+              "price": 44.94
+            },
+            {
+              "date": "2026-08-26",
+              "index": 436,
+              "kind": "L",
+              "price": 43.25
+            },
+            {
+              "date": "2026-09-17",
+              "index": 452,
+              "kind": "H",
+              "price": 47.58
+            },
+            {
+              "date": "2026-10-08",
+              "index": 467,
+              "kind": "L",
+              "price": 40.96
+            },
+            {
+              "date": "2026-11-05",
+              "index": 487,
+              "kind": "H",
+              "price": 47.24
+            },
+            {
+              "date": "2026-11-23",
+              "index": 499,
+              "kind": "L",
+              "price": 42.89
+            }
+          ],
+          "close": 45.6,
+          "company_name": "Dr. Ing. h.c. F. Porsche AG",
+          "confluence": {
+            "invalidation": [],
+            "target": [
+              "52w_high"
+            ]
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 9,
+              "wave": 0
+            },
+            {
+              "index": 10,
+              "wave": 1
+            },
+            {
+              "index": 11,
+              "wave": 2
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 40.96,
+          "name": "P911.DE",
+          "score_heuristic": 70.04,
+          "sector": "Consumer Discretionary",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 53.051,
+            "low": 49.17
+          },
+          "target_zone_extended": {
+            "high": 59.331,
+            "low": 53.051
+          },
+          "ticker": "P911.DE",
+          "valid_count_total": 1,
+          "valid_count_total_v2": 1,
+          "vol_profile": {
+            "w1": 545434.0,
+            "w2": 406741.69
+          },
+          "vol_ratio_w2_w1": 0.7457,
+          "vol_ratio_w3_w1": null,
+          "vol_ratio_w4_w3": null
+        }
+      ],
+      "candidates_found": 32,
+      "diag": {
+        "bad_bar_tickers": [],
+        "bar_lag_session_days": 0,
+        "bar_lag_trading_days": 0,
+        "dead_tickers": [],
+        "dropped_bar_dates": {},
+        "dropped_bars": 0,
+        "dropped_last_row": 0,
+        "dropped_mid_row": 0,
+        "expected_bar_date": "2026-12-02",
+        "higher_degree_count": 2,
+        "invalid_volume_bars": 0,
+        "last_bar_date": "2026-12-02",
+        "new_episodes_gated": false,
+        "reason_counts": {
+          "empty_data": 0,
+          "fetch_error": 0,
+          "invalidated_at_creation": 0,
+          "no_valid_count": 69,
+          "short_setup_excluded": 6,
+          "target_exceeded": 10,
+          "target_ext_exceeded": 0,
+          "too_few_pivots": 0
+        },
+        "series": {
+          "bars_max": 507,
+          "bars_median": 507,
+          "bars_min": 100,
+          "first_bar_max": "2026-03-25",
+          "first_bar_min": "2023-03-20",
+          "last_bar_max": "2026-12-02",
+          "last_bar_min": "2023-08-09",
+          "schema": 1,
+          "shape_digest": "14af663e1c34",
+          "tickers": 117,
+          "tickers_at_last_bar": 115
+        },
+        "top_count": 8,
+        "visible_count": 5
+      },
+      "evaluated": 117,
+      "label": "Deutschland",
+      "skipped": 85,
+      "universe_size": 117
+    },
+    "US": {
+      "candidates": [
+        {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Alternation ist nicht beobachtet worden — W2 und W4 zeigen beide ähnliche Retracements (36,19% vs. 36,92%), was gegen die Elliott-Regel spricht. Zusätzlich ist W3-Volumen zu W1 mit 0,71 deutlich schwächer, und W4-Volumen zu W3 mit 0,81 ebenfalls unterdurchschnittlich; das widerlegt die typische Volumenstruktur eines kraftvollen Impulses.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W4 abgeschlossen) und erwartet W5 als Abschluss. Der aktuelle Kurs bei 76,78 liegt unterhalb der Zielzone 77,435–79,62, was eine noch ausstehende fünfte Welle signalisiert.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 70.21,
-            "score_heuristic": 57.72,
+            "score_heuristic": 60.4,
             "target_zone": {
               "high": 83.3653,
               "low": 79.75
@@ -1401,15 +1453,16 @@
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 70.21,
             "kind": "impulse",
-            "score_heuristic": 57.72,
+            "score_heuristic": 60.4,
             "target_zone": {
               "high": 83.3653,
               "low": 79.75
             }
           },
-          "atr_14": 1.0743,
-          "change_abs": 0.67,
-          "change_pct": 0.8976,
+          "appearance_count": 1,
+          "atr_14": 1.1107,
+          "change_abs": 1.47,
+          "change_pct": 1.9519,
           "chart_points": [
             {
               "date": "2026-06-26",
@@ -1484,7 +1537,7 @@
               "price": 73.9
             }
           ],
-          "close": 75.31,
+          "close": 76.78,
           "company_name": "Public Service Enterprise Group Inc.",
           "confluence": {
             "invalidation": [],
@@ -1520,7 +1573,7 @@
           "higher_degree": null,
           "invalidation_price": 72.28,
           "name": "PEG",
-          "score_heuristic": 79.33,
+          "score_heuristic": 82.09,
           "sector": "Utilities",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -1545,10 +1598,17 @@
           "vol_ratio_w4_w3": 0.8077
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "W3-Volumen ist mit 0,9837 relativ zu W1 schwach (unter 1,0), was für einen Impuls ungewöhnlich ist — W3 sollte typischerweise das stärkste Volumen zeigen. Zudem liegt der aktuelle Kurs (351,26) bereits nahe der unteren Zielzone, und W4 mit 50,55% Retracement ist ungewöhnlich tief für eine klassische Impulsstruktur.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W4 abgeschlossen) mit W5 als nächste Bewegung. Das Long-Setup am Ende von W4 deutet auf eine Aufwärtsbewegung hin, die in die Zielzone 358,45–368,27 führen soll.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 329.1499,
-            "score_heuristic": 73.68,
+            "score_heuristic": 73.7,
             "target_zone": {
               "high": 386.4403,
               "low": 369.6801
@@ -1558,15 +1618,16 @@
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 329.1499,
             "kind": "impulse",
-            "score_heuristic": 73.68,
+            "score_heuristic": 73.7,
             "target_zone": {
               "high": 386.4403,
               "low": 369.6801
             }
           },
-          "atr_14": 7.4525,
-          "change_abs": -2.81,
-          "change_pct": -0.7938,
+          "appearance_count": 4,
+          "atr_14": 7.1275,
+          "change_abs": 0.07,
+          "change_pct": 0.0199,
           "chart_points": [
             {
               "date": "2026-07-17",
@@ -1584,7 +1645,7 @@
               "date": "2026-07-28",
               "index": 412,
               "kind": "H",
-              "price": 339.5289
+              "price": 339.529
             },
             {
               "date": "2026-08-03",
@@ -1641,7 +1702,7 @@
               "price": 342.56
             }
           ],
-          "close": 351.19,
+          "close": 351.26,
           "company_name": "Apple Inc.",
           "confluence": {
             "invalidation": [
@@ -1765,7 +1826,7 @@
           },
           "invalidation_price": 340.8111,
           "name": "AAPL",
-          "score_heuristic": 78.7,
+          "score_heuristic": 78.72,
           "sector": "Technology",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -1790,89 +1851,99 @@
           "vol_ratio_w4_w3": 1.079
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das W2-zu-W1-Volumen liegt bei 0,9351 — also unter 1,0 — was bei einer Korrektur schwach wirkt und Zweifel an der Welle-2-Struktur aufwirft. Zudem ist nur eine valide Zählung vorhanden (top5_erscheinungen: 1), was auf geringe Robustheit hindeutet.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 identifiziert hat. Welle 3 soll in die Zielzone 155.19–166.22 führen, mit Invalidierung bei 128.77.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 4.4628,
-          "change_abs": -3.56,
-          "change_pct": -2.3464,
+          "appearance_count": 1,
+          "atr_14": 3.5375,
+          "change_abs": 1.91,
+          "change_pct": 1.3301,
           "chart_points": [
+            {
+              "date": "2026-06-26",
+              "index": 391,
+              "kind": "H",
+              "price": 144.0092
+            },
+            {
+              "date": "2026-07-08",
+              "index": 398,
+              "kind": "L",
+              "price": 128.2991
+            },
             {
               "date": "2026-07-16",
               "index": 404,
               "kind": "H",
-              "price": 153.4392
+              "price": 133.5949
             },
             {
               "date": "2026-07-23",
               "index": 409,
               "kind": "L",
-              "price": 141.2173
+              "price": 127.2459
             },
             {
-              "date": "2026-07-28",
-              "index": 412,
+              "date": "2026-08-14",
+              "index": 425,
               "kind": "H",
-              "price": 150.1999
+              "price": 138.0802
             },
             {
-              "date": "2026-07-31",
-              "index": 415,
+              "date": "2026-08-17",
+              "index": 426,
               "kind": "L",
-              "price": 142.1513
+              "price": 129.5283
             },
             {
-              "date": "2026-08-07",
-              "index": 420,
+              "date": "2026-08-24",
+              "index": 431,
               "kind": "H",
-              "price": 150.5678
+              "price": 136.5127
             },
             {
-              "date": "2026-08-18",
-              "index": 427,
+              "date": "2026-09-29",
+              "index": 456,
               "kind": "L",
-              "price": 145.1861
+              "price": 111.8789
             },
             {
-              "date": "2026-08-19",
-              "index": 428,
+              "date": "2026-10-22",
+              "index": 473,
               "kind": "H",
-              "price": 151.3452
+              "price": 137.8818
             },
             {
-              "date": "2026-09-10",
-              "index": 443,
+              "date": "2026-10-28",
+              "index": 477,
               "kind": "L",
-              "price": 135.1104
+              "price": 128.7744
             },
             {
-              "date": "2026-09-22",
-              "index": 451,
+              "date": "2026-11-16",
+              "index": 490,
               "kind": "H",
-              "price": 143.6214
+              "price": 146.63
             },
             {
-              "date": "2026-10-05",
-              "index": 460,
+              "date": "2026-11-24",
+              "index": 496,
               "kind": "L",
-              "price": 132.7783
-            },
-            {
-              "date": "2026-11-05",
-              "index": 483,
-              "kind": "H",
-              "price": 157.0956
-            },
-            {
-              "date": "2026-11-19",
-              "index": 493,
-              "kind": "L",
-              "price": 142.64
+              "price": 137.33
             }
           ],
-          "close": 148.16,
-          "company_name": "D.R. Horton Inc.",
+          "close": 145.51,
+          "company_name": "Constellation Brands Inc.",
           "confluence": {
-            "invalidation": [],
+            "invalidation": [
+              "round"
+            ],
             "target": [
               "52w_high"
             ]
@@ -1895,194 +1966,44 @@
           "data_source": "yfinance",
           "direction": "long",
           "higher_degree": null,
-          "invalidation_price": 132.7783,
-          "name": "DHI",
-          "score_heuristic": 76.86,
-          "sector": "Consumer Discretionary",
+          "invalidation_price": 128.7744,
+          "name": "STZ",
+          "score_heuristic": 77.22,
+          "sector": "Consumer Staples",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
-            "high": 181.9854,
-            "low": 166.9573
+            "high": 166.2204,
+            "low": 155.1857
           },
           "target_zone_extended": {
-            "high": 206.3027,
-            "low": 181.9854
+            "high": 184.0761,
+            "low": 166.2204
           },
-          "ticker": "DHI",
+          "ticker": "STZ",
           "valid_count_total": 1,
           "valid_count_total_v2": 1,
           "vol_profile": {
-            "w1": 3469466.67,
-            "w2": 2876654.55
+            "w1": 2335321.43,
+            "w2": 2183814.29
           },
-          "vol_ratio_w2_w1": 0.8291,
+          "vol_ratio_w2_w1": 0.9351,
           "vol_ratio_w3_w1": null,
           "vol_ratio_w4_w3": null
         },
         {
-          "alt_count": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 258.3437,
-            "score_heuristic": 58.95,
-            "target_zone": {
-              "high": 342.8984,
-              "low": 320.2263
-            }
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Die Extension [139,17–153,27] deutet auf ein W3-Ziel hin, das über die Zielzone hinausgeht — das ist intern widersprüchig. Zudem liegt der aktuelle Kurs (121,42) deutlich unter der unteren Zielzone (130,45), was bedeutet, dass W3 erst noch starten müsste; ohne Bestätigung durch Volumen oder Struktur bleibt unklar, ob W2 wirklich beendet ist. Das W2/W1-Volumen-Verhältnis von 1,03 ist marginal und liefert keine Stütze.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach einem Impuls 1–5 wird eine Welle 2 (Korrektur) identifiziert; der aktuelle Kurs bei 121,42 soll das Ende dieser W2 markieren, worauf eine W3 (Aufwärtsbewegung) erwartet wird. Die Zielzone liegt bei 130,45–139,17.",
+            "model": "claude-haiku-4-5-20251001"
           },
-          "alt_count_v2": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 258.3437,
-            "kind": "impulse",
-            "score_heuristic": 58.95,
-            "target_zone": {
-              "high": 342.8984,
-              "low": 320.2263
-            }
-          },
-          "atr_14": 6.865,
-          "change_abs": -6.27,
-          "change_pct": -2.1539,
-          "chart_points": [
-            {
-              "date": "2026-04-30",
-              "index": 352,
-              "kind": "H",
-              "price": 208.546
-            },
-            {
-              "date": "2026-05-08",
-              "index": 358,
-              "kind": "L",
-              "price": 198.9042
-            },
-            {
-              "date": "2026-07-02",
-              "index": 395,
-              "kind": "H",
-              "price": 257.6429
-            },
-            {
-              "date": "2026-07-14",
-              "index": 402,
-              "kind": "L",
-              "price": 241.5667
-            },
-            {
-              "date": "2026-07-29",
-              "index": 413,
-              "kind": "H",
-              "price": 261.6931
-            },
-            {
-              "date": "2026-08-04",
-              "index": 417,
-              "kind": "L",
-              "price": 242.3121
-            },
-            {
-              "date": "2026-08-19",
-              "index": 428,
-              "kind": "H",
-              "price": 264.3469
-            },
-            {
-              "date": "2026-09-08",
-              "index": 441,
-              "kind": "L",
-              "price": 247.2618
-            },
-            {
-              "date": "2026-09-28",
-              "index": 455,
-              "kind": "H",
-              "price": 264.655
-            },
-            {
-              "date": "2026-10-01",
-              "index": 458,
-              "kind": "L",
-              "price": 258.3437
-            },
-            {
-              "date": "2026-11-13",
-              "index": 489,
-              "kind": "H",
-              "price": 295.03
-            },
-            {
-              "date": "2026-11-19",
-              "index": 493,
-              "kind": "L",
-              "price": 283.54
-            }
-          ],
-          "close": 284.83,
-          "company_name": "AbbVie Inc.",
-          "confluence": {
-            "invalidation": [],
-            "target": [
-              "52w_high",
-              "round"
-            ]
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 7,
-              "wave": 0
-            },
-            {
-              "index": 8,
-              "wave": 1
-            },
-            {
-              "index": 9,
-              "wave": 2
-            },
-            {
-              "index": 10,
-              "wave": 3
-            },
-            {
-              "index": 11,
-              "wave": 4
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": null,
-          "invalidation_price": 264.655,
-          "name": "ABBV",
-          "score_heuristic": 76.45,
-          "sector": "Health Care",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 300.9332,
-            "low": 294.289
-          },
-          "target_zone_extended": {
-            "high": 313.0608,
-            "low": 301.7875
-          },
-          "ticker": "ABBV",
-          "valid_count_total": 2,
-          "valid_count_total_v2": 2,
-          "vol_profile": {
-            "w1": 4177320.0,
-            "w2": 4175500.0,
-            "w3": 5366581.25,
-            "w4": 4517420.0
-          },
-          "vol_ratio_w2_w1": null,
-          "vol_ratio_w3_w1": 1.2847,
-          "vol_ratio_w4_w3": 0.8418
-        },
-        {
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 2.4396,
-          "change_abs": -0.54,
-          "change_pct": -0.4449,
+          "appearance_count": 2,
+          "atr_14": 2.4695,
+          "change_abs": 0.59,
+          "change_pct": 0.4883,
           "chart_points": [
             {
               "date": "2026-06-16",
@@ -2157,7 +2078,7 @@
               "price": 116.3503
             }
           ],
-          "close": 120.83,
+          "close": 121.42,
           "company_name": "Prudential Financial Inc.",
           "confluence": {
             "invalidation": [
@@ -2184,10 +2105,89 @@
           ],
           "data_source": "yfinance",
           "direction": "long",
-          "higher_degree": null,
+          "higher_degree": {
+            "alt_count": null,
+            "alt_count_v2": null,
+            "chart_points": [
+              {
+                "date": "2025-06-30",
+                "index": 448,
+                "kind": "H",
+                "price": 101.0821
+              },
+              {
+                "date": "2025-07-28",
+                "index": 452,
+                "kind": "L",
+                "price": 93.3258
+              },
+              {
+                "date": "2025-08-18",
+                "index": 455,
+                "kind": "H",
+                "price": 103.1386
+              },
+              {
+                "date": "2025-10-06",
+                "index": 462,
+                "kind": "L",
+                "price": 93.0397
+              },
+              {
+                "date": "2026-01-05",
+                "index": 475,
+                "kind": "H",
+                "price": 112.29
+              },
+              {
+                "date": "2026-03-09",
+                "index": 484,
+                "kind": "L",
+                "price": 88.6756
+              },
+              {
+                "date": "2026-08-10",
+                "index": 506,
+                "kind": "H",
+                "price": 122.2522
+              },
+              {
+                "date": "2026-09-28",
+                "index": 513,
+                "kind": "L",
+                "price": 111.2804
+              }
+            ],
+            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+            "count_wave_labels": [
+              {
+                "index": 5,
+                "wave": 0
+              },
+              {
+                "index": 6,
+                "wave": 1
+              },
+              {
+                "index": 7,
+                "wave": 2
+              }
+            ],
+            "invalidation_price": 88.6756,
+            "target_zone": {
+              "high": 165.6074,
+              "low": 144.857
+            },
+            "target_zone_extended": {
+              "high": 199.1841,
+              "low": 165.6074
+            },
+            "valid_count_total": 1,
+            "valid_count_total_v2": 1
+          },
           "invalidation_price": 111.0432,
           "name": "PRU",
-          "score_heuristic": 76.39,
+          "score_heuristic": 77.06,
           "sector": "Financials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -2210,165 +2210,151 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "alt_count": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 389.5612,
-            "score_heuristic": 70.73,
-            "target_zone": {
-              "high": 469.5531,
-              "low": 445.5233
-            }
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 0.83 — deutlich unter 1.0 — was auf schwache Verkaufsintensität in der Korrektur hindeutet und die Impulskraft anzweifelt. Zudem liegt nur 1 valide Zählung vor (top5: 2), was auf geringe Bestätigung durch alternative Szenarien deutet.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Die Zählung identifiziert einen Impuls (W1–5) mit W2-Abschluss bei 147.72 und erwartet W3 aufwärts. Zielzone liegt bei 166.96–181.99, Invalidierung bei 132.78.",
+            "model": "claude-haiku-4-5-20251001"
           },
-          "alt_count_v2": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 389.5612,
-            "kind": "impulse",
-            "score_heuristic": 70.73,
-            "target_zone": {
-              "high": 469.5531,
-              "low": 445.5233
-            }
-          },
-          "atr_14": 8.4668,
-          "change_abs": 6.69,
-          "change_pct": 1.5893,
+          "alt_count": null,
+          "alt_count_v2": null,
+          "appearance_count": 2,
+          "atr_14": 4.3693,
+          "change_abs": -0.44,
+          "change_pct": -0.297,
           "chart_points": [
             {
-              "date": "2026-06-12",
-              "index": 382,
+              "date": "2026-07-16",
+              "index": 404,
               "kind": "H",
-              "price": 401.0351
+              "price": 153.4392
             },
             {
-              "date": "2026-07-01",
-              "index": 394,
+              "date": "2026-07-23",
+              "index": 409,
               "kind": "L",
-              "price": 366.943
-            },
-            {
-              "date": "2026-07-07",
-              "index": 397,
-              "kind": "H",
-              "price": 379.3265
-            },
-            {
-              "date": "2026-07-13",
-              "index": 401,
-              "kind": "L",
-              "price": 361.5134
+              "price": 141.2173
             },
             {
               "date": "2026-07-28",
               "index": 412,
               "kind": "H",
-              "price": 382.0862
+              "price": 150.1999
             },
             {
-              "date": "2026-08-04",
-              "index": 417,
+              "date": "2026-07-31",
+              "index": 415,
               "kind": "L",
-              "price": 343.9095
+              "price": 142.1513
             },
             {
-              "date": "2026-08-24",
-              "index": 431,
+              "date": "2026-08-07",
+              "index": 420,
               "kind": "H",
-              "price": 359.5826
+              "price": 150.5678
             },
             {
-              "date": "2026-09-08",
-              "index": 441,
+              "date": "2026-08-18",
+              "index": 427,
               "kind": "L",
-              "price": 328.2265
+              "price": 145.1861
             },
             {
-              "date": "2026-10-21",
-              "index": 472,
+              "date": "2026-08-19",
+              "index": 428,
               "kind": "H",
-              "price": 403.3076
+              "price": 151.3452
             },
             {
-              "date": "2026-10-27",
-              "index": 476,
+              "date": "2026-09-10",
+              "index": 443,
               "kind": "L",
-              "price": 389.5612
+              "price": 135.1104
             },
             {
-              "date": "2026-11-11",
-              "index": 487,
+              "date": "2026-09-22",
+              "index": 451,
               "kind": "H",
-              "price": 428.4444
+              "price": 143.6214
             },
             {
-              "date": "2026-11-20",
-              "index": 494,
+              "date": "2026-10-05",
+              "index": 460,
               "kind": "L",
-              "price": 406.64
+              "price": 132.7783
+            },
+            {
+              "date": "2026-11-05",
+              "index": 483,
+              "kind": "H",
+              "price": 157.0956
+            },
+            {
+              "date": "2026-11-19",
+              "index": 493,
+              "kind": "L",
+              "price": 142.64
             }
           ],
-          "close": 427.64,
-          "company_name": "Marriott International Inc.",
+          "close": 147.72,
+          "company_name": "D.R. Horton Inc.",
           "confluence": {
-            "invalidation": [
-              "round"
-            ],
+            "invalidation": [],
             "target": [
-              "round"
+              "52w_high"
             ]
           },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
           "count_wave_labels": [
             {
-              "index": 7,
+              "index": 9,
               "wave": 0
             },
             {
-              "index": 8,
+              "index": 10,
               "wave": 1
             },
             {
-              "index": 9,
-              "wave": 2
-            },
-            {
-              "index": 10,
-              "wave": 3
-            },
-            {
               "index": 11,
-              "wave": 4
+              "wave": 2
             }
           ],
           "data_source": "yfinance",
           "direction": "long",
           "higher_degree": null,
-          "invalidation_price": 403.3076,
-          "name": "MAR",
-          "score_heuristic": 75.43,
+          "invalidation_price": 132.7783,
+          "name": "DHI",
+          "score_heuristic": 76.86,
           "sector": "Consumer Discretionary",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
-            "high": 481.7211,
-            "low": 453.0401
+            "high": 181.9854,
+            "low": 166.9573
           },
           "target_zone_extended": {
-            "high": 468.5747,
-            "low": 444.9233
+            "high": 206.3027,
+            "low": 181.9854
           },
-          "ticker": "MAR",
-          "valid_count_total": 2,
-          "valid_count_total_v2": 2,
+          "ticker": "DHI",
+          "valid_count_total": 1,
+          "valid_count_total_v2": 1,
           "vol_profile": {
-            "w1": 1489378.12,
-            "w2": 1740940.0,
-            "w3": 1807575.0,
-            "w4": 1518412.5
+            "w1": 3469466.67,
+            "w2": 2876654.55
           },
-          "vol_ratio_w2_w1": null,
-          "vol_ratio_w3_w1": 1.2136,
-          "vol_ratio_w4_w3": 0.84
+          "vol_ratio_w2_w1": 0.8291,
+          "vol_ratio_w3_w1": null,
+          "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Die Alternative deutet bereits auf eine laufende Korrektur (A-B mit C erwartet) hin — das widerspricht der Hauptzählung direkt. Zudem ist das Volumen in W2 zu W1 mit 1,032 nur marginal höher, was bei einem klassischen Impuls-Setup schwach wirkt; die Invalidierung liegt mit 247,38 relativ nah (nur ~8 % unter aktuellem Kurs 268,02), was wenig Fehlertoleranz bietet.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 (Korrektur) wird ein Impuls mit den Wellen 3–5 erwartet; die Zielzone liegt bei 302,77–325,61, wobei W3 unmittelbar bevorstehen soll. Das Setup positioniert sich als Long-Einstieg nach abgeschlossener Korrektur.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": {
             "count_label": "Korrektur läuft · A-B (C erwartet)",
@@ -2377,9 +2363,10 @@
             "score_heuristic": null,
             "target_zone": null
           },
-          "atr_14": 6.1894,
-          "change_abs": -5.15,
-          "change_pct": -1.9006,
+          "appearance_count": 4,
+          "atr_14": 6.2403,
+          "change_abs": 2.21,
+          "change_pct": 0.8314,
           "chart_points": [
             {
               "date": "2026-07-28",
@@ -2454,7 +2441,7 @@
               "price": 265.8145
             }
           ],
-          "close": 265.81,
+          "close": 268.02,
           "company_name": "Johnson & Johnson",
           "confluence": {
             "invalidation": [
@@ -2484,7 +2471,7 @@
           "higher_degree": null,
           "invalidation_price": 247.3764,
           "name": "JNJ",
-          "score_heuristic": 75.26,
+          "score_heuristic": 76.41,
           "sector": "Health Care",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -2505,13 +2492,293 @@
           "vol_ratio_w2_w1": 1.0321,
           "vol_ratio_w3_w1": null,
           "vol_ratio_w4_w3": null
+        },
+        {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 beträgt nur 74,84 % von W1 — das ist schwach für eine Korrektur und deutet auf mangelnde Überzeugung hin. Zudem liegt der aktuelle Kurs (317,71) bereits deutlich über der unteren Zielzone (357,43 ist höher), was die Positionierung unklar macht.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, mit Welle 3 als nächste Bewegung. Die Zielzone liegt bei 357,43–386,96, die Invalidierung bei 291,86.",
+            "model": "claude-haiku-4-5-20251001"
+          },
+          "alt_count": null,
+          "alt_count_v2": null,
+          "appearance_count": 2,
+          "atr_14": 9.9,
+          "change_abs": 2.12,
+          "change_pct": 0.6718,
+          "chart_points": [
+            {
+              "date": "2026-06-26",
+              "index": 391,
+              "kind": "H",
+              "price": 330.7767
+            },
+            {
+              "date": "2026-07-22",
+              "index": 408,
+              "kind": "L",
+              "price": 308.2638
+            },
+            {
+              "date": "2026-07-29",
+              "index": 413,
+              "kind": "H",
+              "price": 351.138
+            },
+            {
+              "date": "2026-07-31",
+              "index": 415,
+              "kind": "L",
+              "price": 324.6719
+            },
+            {
+              "date": "2026-08-11",
+              "index": 422,
+              "kind": "H",
+              "price": 347.051
+            },
+            {
+              "date": "2026-09-10",
+              "index": 443,
+              "kind": "L",
+              "price": 269.1577
+            },
+            {
+              "date": "2026-09-16",
+              "index": 447,
+              "kind": "H",
+              "price": 283.8611
+            },
+            {
+              "date": "2026-09-24",
+              "index": 453,
+              "kind": "L",
+              "price": 268.8985
+            },
+            {
+              "date": "2026-10-05",
+              "index": 460,
+              "kind": "H",
+              "price": 285.22
+            },
+            {
+              "date": "2026-10-30",
+              "index": 479,
+              "kind": "L",
+              "price": 291.86
+            },
+            {
+              "date": "2026-11-04",
+              "index": 482,
+              "kind": "H",
+              "price": 339.65
+            },
+            {
+              "date": "2026-11-13",
+              "index": 489,
+              "kind": "L",
+              "price": 309.64
+            }
+          ],
+          "close": 317.71,
+          "company_name": "Stryker Corp.",
+          "confluence": {
+            "invalidation": [
+              "round"
+            ],
+            "target": [
+              "52w_high",
+              "round"
+            ]
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 9,
+              "wave": 0
+            },
+            {
+              "index": 10,
+              "wave": 1
+            },
+            {
+              "index": 11,
+              "wave": 2
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 291.86,
+          "name": "SYK",
+          "score_heuristic": 75.88,
+          "sector": "Health Care",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 386.9642,
+            "low": 357.43
+          },
+          "target_zone_extended": {
+            "high": 434.7543,
+            "low": 386.9642
+          },
+          "ticker": "SYK",
+          "valid_count_total": 1,
+          "valid_count_total_v2": 1,
+          "vol_profile": {
+            "w1": 4813425.0,
+            "w2": 3602137.5
+          },
+          "vol_ratio_w2_w1": 0.7484,
+          "vol_ratio_w3_w1": null,
+          "vol_ratio_w4_w3": null
+        },
+        {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "Das Volumen in W2 (1.0778× W1) ist marginal erhöht und deutet nicht auf klassische Verkaufsintensität hin; zudem liegt nur eine validierte Zählung vor (valide_zaehlungen_v2: 1), was auf geringe Bestätigung durch alternative Strukturen hindeutet. Die Invalidierung bei 485.22 ist relativ weit entfernt (ca. 9% unter aktuellem Kurs), was bei einem Setup am Ende W2 ungewöhnlich breit wirkt.",
+            "generated_at": "2026-12-02T17:50:14Z",
+            "lesart": "Nach Abschluss von Welle 2 bei 531.79 wird ein Long-Setup erwartet, in dem Welle 3 die Zielzone 588.68–634.20 ansteuern soll. Die Extension liegt bei 634.20–707.86, was auf ein mögliches 1.618er oder 2.0er Fibonacci-Verhältnis hindeutet.",
+            "model": "claude-haiku-4-5-20251001"
+          },
+          "alt_count": null,
+          "alt_count_v2": null,
+          "appearance_count": 2,
+          "atr_14": 19.8093,
+          "change_abs": 12.06,
+          "change_pct": 2.3204,
+          "chart_points": [
+            {
+              "date": "2026-07-06",
+              "index": 396,
+              "kind": "H",
+              "price": 529.59
+            },
+            {
+              "date": "2026-07-22",
+              "index": 408,
+              "kind": "L",
+              "price": 472.57
+            },
+            {
+              "date": "2026-07-28",
+              "index": 412,
+              "kind": "H",
+              "price": 490.39
+            },
+            {
+              "date": "2026-08-03",
+              "index": 416,
+              "kind": "L",
+              "price": 470.72
+            },
+            {
+              "date": "2026-08-25",
+              "index": 432,
+              "kind": "H",
+              "price": 552.85
+            },
+            {
+              "date": "2026-08-28",
+              "index": 435,
+              "kind": "L",
+              "price": 541.69
+            },
+            {
+              "date": "2026-09-03",
+              "index": 439,
+              "kind": "H",
+              "price": 557.96
+            },
+            {
+              "date": "2026-09-18",
+              "index": 449,
+              "kind": "L",
+              "price": 508.34
+            },
+            {
+              "date": "2026-09-28",
+              "index": 455,
+              "kind": "H",
+              "price": 527.67
+            },
+            {
+              "date": "2026-10-13",
+              "index": 466,
+              "kind": "L",
+              "price": 485.22
+            },
+            {
+              "date": "2026-10-30",
+              "index": 479,
+              "kind": "H",
+              "price": 558.88
+            },
+            {
+              "date": "2026-11-20",
+              "index": 494,
+              "kind": "L",
+              "price": 515.02
+            }
+          ],
+          "close": 531.79,
+          "company_name": "Vertex Pharmaceuticals Inc.",
+          "confluence": {
+            "invalidation": [
+              "200d",
+              "round"
+            ],
+            "target": []
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 9,
+              "wave": 0
+            },
+            {
+              "index": 10,
+              "wave": 1
+            },
+            {
+              "index": 11,
+              "wave": 2
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 485.22,
+          "name": "VRTX",
+          "score_heuristic": 75.13,
+          "sector": "Health Care",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 634.2019,
+            "low": 588.68
+          },
+          "target_zone_extended": {
+            "high": 707.8619,
+            "low": 634.2019
+          },
+          "ticker": "VRTX",
+          "valid_count_total": 1,
+          "valid_count_total_v2": 1,
+          "vol_profile": {
+            "w1": 1533185.71,
+            "w2": 1652456.25
+          },
+          "vol_ratio_w2_w1": 1.0778,
+          "vol_ratio_w3_w1": null,
+          "vol_ratio_w4_w3": null
         }
       ],
-      "candidates_found": 89,
+      "candidates_found": 85,
       "diag": {
         "bad_bar_tickers": [],
         "bar_lag_session_days": 0,
-        "bar_lag_trading_days": 1,
+        "bar_lag_trading_days": 0,
         "dead_tickers": [
           {
             "reason": "empty_data",
@@ -2531,30 +2798,30 @@
         "dropped_last_row": 0,
         "dropped_mid_row": 0,
         "expected_bar_date": "2026-12-02",
-        "higher_degree_count": 1,
+        "higher_degree_count": 2,
         "invalid_volume_bars": 0,
-        "last_bar_date": "2026-12-01",
+        "last_bar_date": "2026-12-02",
         "new_episodes_gated": false,
         "reason_counts": {
           "empty_data": 3,
           "fetch_error": 0,
-          "invalidated_at_creation": 1,
-          "no_valid_count": 120,
-          "short_setup_excluded": 9,
-          "target_exceeded": 14,
+          "invalidated_at_creation": 0,
+          "no_valid_count": 124,
+          "short_setup_excluded": 8,
+          "target_exceeded": 16,
           "target_ext_exceeded": 0,
           "too_few_pivots": 0
         },
         "series": {
-          "bars_max": 501,
-          "bars_median": 501,
-          "bars_min": 501,
+          "bars_max": 502,
+          "bars_median": 502,
+          "bars_min": 502,
           "first_bar_max": "2024-12-02",
           "first_bar_min": "2024-12-02",
-          "last_bar_max": "2026-12-01",
-          "last_bar_min": "2026-12-01",
+          "last_bar_max": "2026-12-02",
+          "last_bar_min": "2026-12-02",
           "schema": 1,
-          "shape_digest": "2db7eaf1a104",
+          "shape_digest": "03c6e74a8b37",
           "tickers": 233,
           "tickers_at_last_bar": 233
         },
@@ -2563,13 +2830,18 @@
       },
       "evaluated": 236,
       "label": "USA",
-      "skipped": 147,
+      "skipped": 151,
       "universe_size": 236
     }
   },
-  "mode": "report_only",
-  "run_timestamp_utc": "2026-12-02T10:00:38Z",
+  "run_timestamp_utc": "2026-12-02T17:50:14Z",
   "schema_version": 1,
+  "validation": {
+    "collected": 336,
+    "eval_min_n": 100,
+    "evaluable": 293,
+    "matured": 299
+  },
   "watchlist": {
     "diag": {
       "error": 0,
@@ -2579,8 +2851,8 @@
     "entries": [
       {
         "atr_14": 0.4645,
-        "change_abs": 0.18,
-        "change_pct": 1.6043,
+        "change_abs": -0.12,
+        "change_pct": -1.0695,
         "chart_points": [
           {
             "date": "2026-08-05",
@@ -2655,7 +2927,7 @@
             "price": 10.04
           }
         ],
-        "close": 11.4,
+        "close": 11.1,
         "company_name": "thyssenkrupp AG",
         "count_label": null,
         "count_wave_labels": [],
@@ -2707,9 +2979,9 @@
         "wl_status": "no_setup"
       },
       {
-        "atr_14": 37.1336,
-        "change_abs": 24.61,
-        "change_pct": 7.4939,
+        "atr_14": 34.8693,
+        "change_abs": 3.35,
+        "change_pct": 0.949,
         "chart_points": [
           {
             "date": "2026-07-22",
@@ -2784,7 +3056,7 @@
             "price": 278.02
           }
         ],
-        "close": 353.01,
+        "close": 356.36,
         "company_name": "Dell Technologies Inc.",
         "count_label": null,
         "count_wave_labels": [],
