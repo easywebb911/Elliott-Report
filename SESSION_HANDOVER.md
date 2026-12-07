@@ -830,6 +830,8 @@ bewusst **weg** (Rauschen); erst wieder aufgreifen, wenn Easy es ausdrücklich w
   Schwelle auf 2 anheben (würde echte DE-Rückstände verwerfen) und
   automatisches Nachziehen der Testliste. **WIEDERVORLAGE:** vor dem
   nächsten `--live`-Lauf, spätestens Score-Review 07.12.2026.
+  **Aufgelöst 07.12.2026, siehe Eintrag „07.12.2026 — Easy-Entscheid:
+  Stale-Sperre aufgelöst (#162, #212)" in Abschnitt 8.**
 - **03.10.2026 — Synthetische Fixture-Tests für `finde_stale_records()`
   ergänzt** (#161, `tests/test_sammlungs_schutz.py`). Vier neue Tests mit
   handgebauter Mini-Historie (echter Treffer, Nicht-Treffer, Grenzfall
@@ -1113,7 +1115,9 @@ bewusst **weg** (Rauschen); erst wieder aufgreifen, wenn Easy es ausdrücklich w
   dessen Markierung — dieses Skript liest nur, die 8/24-Fehlalarm-Frage
   (#162) ist für diese Zahl ohnehin folgenlos (kein Record trägt aktuell
   `stale_market_suspect` aus diesem Kandidatenkreis, HARTE SPERRE
-  verhindert das genau).
+  verhindert das genau). **Aufgelöst 07.12.2026, siehe Eintrag
+  „07.12.2026 — Easy-Entscheid: Stale-Sperre aufgelöst (#162, #212)" in
+  Abschnitt 8.**
 
 - **11.10.2026 — Verlustbild ergänzt (Easy-Entscheid, Variante A, #177).**
   Dasselbe Skript (`scripts/evaluate_nicht_invalidiert.py`) zeigt jetzt
@@ -2396,6 +2400,31 @@ Beleg = Abschnitt 3.)
   Zufalls-R, (b) Transaktionskosten abziehen, besonders bei
   DE-Nebenwerten, (c) Trennt der Fib-Bonus? Nur explorative Zusatzfrage,
   Hauptwertung unberührt, keine Post-hoc-Variante.
+- **07.12.2026 — Easy-Entscheid: Stale-Sperre aufgelöst (#162, #212).**
+  (1) **Option 1 aus #162 gilt:** Der sitzungsbewusste Marker
+  `prevclose_entry_suspect` (`scripts/mark_prevclose_entry_records.py`,
+  #212) ist die parallele Funktion mit eigener Liste. Die alte Regel
+  (`mark_stale_market_records.py`, `stale_market_suspect`) bleibt
+  unangetastet. Die HARTE SPERRE umfasst beide Marker und ist mit diesem
+  Entscheid aufgehoben.
+  (2) **Offizielle Auswertung:** Alle reifen Records zählen. Ausgeschlossen
+  bleibt nur, was der Code heute schon ausschließt (PRU-Fälle,
+  `invertiertes_risiko_bei_anlage`). Zusätzlich gibt es eine Zeile „ohne
+  Vortageskurs" (Treffer laut Dry-Run des Markers), ausdrücklich
+  **EXPLORATIV** beschriftet.
+  (3) **Transparenz:** Die Zahlen beider Varianten waren vor dem Entscheid
+  bekannt (Diagnose 07.12., Dry-Run 97 Treffer, Schatten-Kohorte 37 von
+  78 reifen Fällen betroffen; Quelle: `python scripts/mark_prevclose_entry_
+  records.py --date 2026-12-07` ohne `--live`, Kohorten wie in
+  `scripts/auswertung_stichtage.py`). Gewählt wurde die vorab festgelegte Regel,
+  nicht die günstigere Zahl.
+  (4) **Weiter offen, NICHT mitentschieden:** `--live` des Markers,
+  Aufnahme in `MARKERS` (`scripts/filter_sensitivity_sammlung.py`),
+  Hinweis in `docs/validation_registry.md`. Die Wiedervorlage dazu im
+  Block WIEDERVORLAGEN bleibt deshalb **offen**.
+  (5) Beide Fassungen der Sperre (Abschnitt 4, Eintrag 03.10.2026 #162,
+  und der Eintrag zu `evaluate_nicht_invalidiert.py`) verweisen hierher;
+  ihr Text bleibt stehen.
 
 ---
 
