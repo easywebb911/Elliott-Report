@@ -102,9 +102,12 @@ def test_all_known_push_steps_still_wired():
     (kein Rückschritt beim Aufräumen)."""
     daily = (WORKFLOWS / "daily.yml").read_text(encoding="utf-8")
     stale = (WORKFLOWS / "staleness_check.yml").read_text(encoding="utf-8")
-    assert daily.count(f"{TOPIC_VAR}: ${{{{ secrets.{TOPIC_VAR} }}}}") == 4, (
-        "daily.yml braucht das Mapping an VIER Steps: Run pipeline, "
-        "Self-monitor push, Push-Verdrahtung testen, Push bei Lauf-Fehlschlag")
+    # 08.12.2026: FÜNFTER Step „Push bei geplantem Lauf in einer Sitzung"
+    # (tests/test_geplanter_lauf_sitzung.py) — Inventur bewusst nachgezogen.
+    assert daily.count(f"{TOPIC_VAR}: ${{{{ secrets.{TOPIC_VAR} }}}}") == 5, (
+        "daily.yml braucht das Mapping an FÜNF Steps: Run pipeline, "
+        "Self-monitor push, Push-Verdrahtung testen, Push bei Lauf-Fehlschlag, "
+        "Push bei geplantem Lauf in einer Sitzung")
     assert f"{TOPIC_VAR}: ${{{{ secrets.{TOPIC_VAR} }}}}" in stale
 
 
