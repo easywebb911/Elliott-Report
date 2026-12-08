@@ -1,112 +1,11 @@
 {
   "disclaimer": "Heuristische Elliott-Wellen-Auszählung, unvalidiert. Keine Anlageberatung.",
-  "generated_in_seconds": 117.2,
+  "generated_in_seconds": 114.9,
   "generator": "elliott_pipeline",
-  "health": {
-    "checked_utc": "2026-12-08T07:52:20Z",
-    "findings": [
-      {
-        "detail": {
-          "crit_ab": 2,
-          "expected_bar_date": "2026-12-07",
-          "lag_trading_days": 1,
-          "last_bar_date": "2026-12-04"
-        },
-        "market": "DE",
-        "message": "DE: Kurse 1 Handelstag zurück — erwartet 2026-12-07, tatsächlich 2026-12-04",
-        "rule": "bar_freshness",
-        "severity": "warn"
-      },
-      {
-        "detail": {
-          "faellig_am": "2026-11-06",
-          "ref": "#196",
-          "tage_ueberfaellig": 32,
-          "titel": "Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren",
-          "zeile": "359"
-        },
-        "market": null,
-        "message": "⏰ Überfällig seit 32 Tagen: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren",
-        "rule": "wiedervorlage_2026-11-06_daten_abdeckungs_w_chter_fenster_schwell",
-        "severity": "warn"
-      },
-      {
-        "detail": {
-          "faellig_am": "2026-11-13",
-          "ref": "#209",
-          "tage_ueberfaellig": 25,
-          "titel": "Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus)",
-          "zeile": "362"
-        },
-        "market": null,
-        "message": "⏰ Überfällig seit 25 Tagen: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus)",
-        "rule": "wiedervorlage_2026-11-13_auftrag_5_w_chter_agent_neu_angehen_zuga",
-        "severity": "warn"
-      },
-      {
-        "detail": {
-          "faellig_am": "2026-11-24",
-          "ref": "#198",
-          "tage_ueberfaellig": 14,
-          "titel": "Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen)",
-          "zeile": "363"
-        },
-        "market": null,
-        "message": "⏰ Überfällig seit 14 Tagen: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen)",
-        "rule": "wiedervorlage_2026-11-24_gesamtdurchgang_aller_wiedervorlagen_gep",
-        "severity": "warn"
-      },
-      {
-        "detail": {
-          "faellig_am": "2026-12-07",
-          "ref": "#212",
-          "tage_ueberfaellig": 1,
-          "titel": "prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md",
-          "zeile": "365"
-        },
-        "market": null,
-        "message": "⏰ Überfällig seit 1 Tag: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md",
-        "rule": "wiedervorlage_2026-12-07_prevclose_entry_suspect_marker_drei_offe",
-        "severity": "warn"
-      },
-      {
-        "detail": {
-          "faellig_am": "2026-12-07",
-          "ref": "#194, #190, #158, #160, #162, #199",
-          "tage_ueberfaellig": 1,
-          "titel": "Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte)",
-          "zeile": "364"
-        },
-        "market": null,
-        "message": "⏰ Überfällig seit 1 Tag: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte)",
-        "rule": "wiedervorlage_2026-12-07_score_review_schatten_score_auswertung_p",
-        "severity": "warn"
-      }
-    ],
-    "heartbeat": false,
-    "push_gated": null,
-    "pushed": true,
-    "status": "warn",
-    "thresholds": {
-      "agent_min_ok": 5,
-      "bar_lag_crit": 2,
-      "max_dead_delta": 3,
-      "max_fetch_error_pct": 10.0,
-      "min_candidates": 3,
-      "warn_repeat_runs": 3
-    }
-  },
   "markets": {
     "DE": {
       "candidates": [
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Alternation ist nicht beobachtet worden — das ist ein klassisches Elliott-Warnsignal. Zusätzlich zeigt W3 zu W1 ein Volumenratio von nur 1,25, was für eine echte dritte Welle schwach ist; W4 zu W3 fällt sogar auf 0,95 ab. Die Alternative (W2-Ende statt W4-Ende) existiert parallel und wird vom System selbst als plausibel geführt.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Die Zählung interpretiert die aktuelle Position (318,3) als Ende der vierten Welle eines Impulses, erwartet also eine fünfte Welle nach oben in die Zone 334,82–349,60. Das Setup basiert auf einem W4-Retracement von 34,39 % und soll ein Long-Signal am Ende der Korrektur darstellen.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 273.7,
@@ -126,10 +25,9 @@
               "low": 367.6
             }
           },
-          "appearance_count": 2,
-          "atr_14": 6.2643,
-          "change_abs": 7.9,
-          "change_pct": 2.5451,
+          "atr_14": 6.1429,
+          "change_abs": -0.1,
+          "change_pct": -0.0314,
           "chart_points": [
             {
               "date": "2026-06-12",
@@ -204,7 +102,7 @@
               "price": 310.9
             }
           ],
-          "close": 318.3,
+          "close": 318.2,
           "company_name": "Deutsche Börse AG",
           "confluence": {
             "invalidation": [
@@ -242,7 +140,7 @@
           "higher_degree": null,
           "invalidation_price": 291.2,
           "name": "DB1.DE",
-          "score_heuristic": 82.69,
+          "score_heuristic": 82.65,
           "sector": "Financials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -267,19 +165,11 @@
           "vol_ratio_w4_w3": 0.9543
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das Volumen in W2 (1,188× W1) ist für eine klassische Korrektur ungewöhnlich hoch und deutet eher auf Akkumulation oder Unsicherheit hin. Die Invalidierung liegt bei 557,0 — das ist eine sehr weite Spanne (88,5 Punkte oder 13,7 % vom aktuellen Kurs 645,5), was auf geringe Konfidenz in die Wellen-Struktur hindeutet.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 identifiziert hat. Welle 3 soll in die Zielzone 695,5–752,356 führen, mit Konfluenz zum 52-Wochen-Hoch und einer runden Marke.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 1,
-          "atr_14": 12.6429,
-          "change_abs": 3.5,
-          "change_pct": 0.5452,
+          "atr_14": 12.5714,
+          "change_abs": 3.0,
+          "change_pct": 0.4648,
           "chart_points": [
             {
               "date": "2026-06-17",
@@ -354,7 +244,7 @@
               "price": 603.5
             }
           ],
-          "close": 645.5,
+          "close": 648.5,
           "company_name": "Rational AG",
           "confluence": {
             "invalidation": [],
@@ -406,19 +296,11 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das W2-zu-W1-Volumen liegt bei 0,85 — deutlich unter 1,0. Das signalisiert schwache Nachfrage in der Korrektur und widerspricht der Erwartung einer kraftvollen W3. Zudem ist nur 1 valide Zählung vorhanden und top5_erscheinungen=1, was auf geringe Bestätigung hindeutet.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, bei dem Welle 3 ansteht. Die Zielzone liegt bei 28,18–29,50, die Extension reicht bis 31,64. Invalidierung bei 24,98.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 1,
-          "atr_14": 0.4693,
-          "change_abs": 0.33,
-          "change_pct": 1.2182,
+          "atr_14": 0.4936,
+          "change_abs": -0.03,
+          "change_pct": -0.1094,
           "chart_points": [
             {
               "date": "2026-08-19",
@@ -493,7 +375,7 @@
               "price": 26.04
             }
           ],
-          "close": 27.42,
+          "close": 27.39,
           "company_name": "Deutsche Telekom AG",
           "confluence": {
             "invalidation": [
@@ -523,7 +405,7 @@
           "higher_degree": null,
           "invalidation_price": 24.98,
           "name": "DTE.DE",
-          "score_heuristic": 77.72,
+          "score_heuristic": 77.58,
           "sector": "Communication Services",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -546,19 +428,11 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 72 %, deutlich unter dem typischen Muster für eine intakte Welle 2. Zudem liegt der aktuelle Kurs (39,1) bereits unterhalb der unteren Zielzone (43,85), was die Zählung als bereits gescheitert darstellt oder eine Neubewertung erfordert.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 (Korrektur) wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3-Fortsetzung annimmt. Zielzone liegt bei 43,85–48,95, Invalidierung bei 31,65.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 1,
-          "atr_14": 1.3179,
-          "change_abs": -0.8,
-          "change_pct": -2.005,
+          "atr_14": 1.3714,
+          "change_abs": 0.8,
+          "change_pct": 2.046,
           "chart_points": [
             {
               "date": "2026-06-12",
@@ -633,7 +507,7 @@
               "price": 35.6
             }
           ],
-          "close": 39.1,
+          "close": 39.9,
           "company_name": "Befesa SA",
           "confluence": {
             "invalidation": [],
@@ -761,19 +635,11 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das W2-zu-W1-Volumen liegt bei 0,9685 — also unter 1,0 — was bei einer Impulsformation schwach ist und typischerweise auf fehlende Überzeugungskraft in der Korrektur hindeutet. Zudem ist nur 1 valide Zählung v2 vorhanden, während top5_erscheinungen mit 3 deutlich höher liegt, was auf Mehrdeutigkeit der Struktur deutet.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3-Potenzial identifiziert. Die Zielzone 76,8–85,1 soll durch die Extension [85,1121, 98,5621] gestützt werden.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 3,
-          "atr_14": 1.6179,
-          "change_abs": 0.5,
-          "change_pct": 0.7582,
+          "atr_14": 1.5607,
+          "change_abs": 0.35,
+          "change_pct": 0.5267,
           "chart_points": [
             {
               "date": "2026-05-29",
@@ -848,7 +714,7 @@
               "price": 63.35
             }
           ],
-          "close": 66.45,
+          "close": 66.8,
           "company_name": "Fraport AG",
           "confluence": {
             "invalidation": [],
@@ -900,149 +766,6 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das Volumen in W2 beträgt nur 84,13 % von W1 — das ist schwach für eine Korrektur und deutet auf mangelnde Überzeugung hin. Zudem liegt der aktuelle Kurs (25,6) unterhalb der unteren Zielzone (25,8), was die Positionierung des Setup in Frage stellt.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Abschluss von Welle 2 wird ein Long-Setup erwartet, bei dem Welle 3 ansteht. Der Kurs bei 25,6 liegt in der Zielzone 25,8–26,8135, die Invalidierung sitzt bei 23,58.",
-            "model": "claude-haiku-4-5-20251001"
-          },
-          "alt_count": null,
-          "alt_count_v2": null,
-          "appearance_count": 3,
-          "atr_14": 0.6414,
-          "change_abs": 0.26,
-          "change_pct": 1.026,
-          "chart_points": [
-            {
-              "date": "2026-06-02",
-              "index": 370,
-              "kind": "H",
-              "price": 27.42
-            },
-            {
-              "date": "2026-07-08",
-              "index": 396,
-              "kind": "L",
-              "price": 22.98
-            },
-            {
-              "date": "2026-07-13",
-              "index": 399,
-              "kind": "H",
-              "price": 24.5
-            },
-            {
-              "date": "2026-07-23",
-              "index": 407,
-              "kind": "L",
-              "price": 23.6
-            },
-            {
-              "date": "2026-07-29",
-              "index": 411,
-              "kind": "H",
-              "price": 24.6
-            },
-            {
-              "date": "2026-08-05",
-              "index": 416,
-              "kind": "L",
-              "price": 22.86
-            },
-            {
-              "date": "2026-09-08",
-              "index": 440,
-              "kind": "H",
-              "price": 27.92
-            },
-            {
-              "date": "2026-10-09",
-              "index": 463,
-              "kind": "L",
-              "price": 23.14
-            },
-            {
-              "date": "2026-10-22",
-              "index": 472,
-              "kind": "H",
-              "price": 24.34
-            },
-            {
-              "date": "2026-10-27",
-              "index": 475,
-              "kind": "L",
-              "price": 23.58
-            },
-            {
-              "date": "2026-11-13",
-              "index": 488,
-              "kind": "H",
-              "price": 25.22
-            },
-            {
-              "date": "2026-11-20",
-              "index": 493,
-              "kind": "L",
-              "price": 24.16
-            }
-          ],
-          "close": 25.6,
-          "company_name": "United Internet AG",
-          "confluence": {
-            "invalidation": [],
-            "target": []
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 9,
-              "wave": 0
-            },
-            {
-              "index": 10,
-              "wave": 1
-            },
-            {
-              "index": 11,
-              "wave": 2
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": null,
-          "invalidation_price": 23.58,
-          "name": "UTDI.DE",
-          "score_heuristic": 73.06,
-          "sector": "Communication Services",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 26.8135,
-            "low": 25.8
-          },
-          "target_zone_extended": {
-            "high": 28.4535,
-            "low": 26.8135
-          },
-          "ticker": "UTDI.DE",
-          "valid_count_total": 1,
-          "valid_count_total_v2": 1,
-          "vol_profile": {
-            "w1": 142177.43,
-            "w2": 119614.83
-          },
-          "vol_ratio_w2_w1": 0.8413,
-          "vol_ratio_w3_w1": null,
-          "vol_ratio_w4_w3": null
-        },
-        {
-          "agent_comment": {
-            "concern_level": "low",
-            "gegenargument": "Die alternative Zählung (W2-Ende statt W4-Ende) ist gleichberechtigt vorhanden; das W3-Volumen (1,59× W1) ist zwar erhöht, aber nicht dominant, und das W4-Volumen (1,00× W3) zeigt keine klare Schwächung — typisch für Konsolidierungen, nicht für abgeschlossene Impulse. Die Invalidierung liegt bei 79,02, was eine breite Fehlertoleranz anzeigt.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W4 abgeschlossen) mit W5 noch ausstehend. Der aktuelle Kurs bei 89,26 liegt am Ende der W4-Retracement-Zone (24,71%), und die Zielzone 90,27–93,08 markiert das erwartete W5-Ziel, gestützt durch 52-Wochen-Hoch und runde Niveaus.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 77.86,
@@ -1062,10 +785,9 @@
               "low": 96.16
             }
           },
-          "appearance_count": 1,
-          "atr_14": 1.2914,
-          "change_abs": -0.3,
-          "change_pct": -0.335,
+          "atr_14": 1.2771,
+          "change_abs": -0.26,
+          "change_pct": -0.2913,
           "chart_points": [
             {
               "date": "2026-07-16",
@@ -1140,7 +862,7 @@
               "price": 85.72
             }
           ],
-          "close": 89.26,
+          "close": 89.0,
           "company_name": "Henkel AG & Co. KGaA",
           "confluence": {
             "invalidation": [],
@@ -1202,19 +924,11 @@
           "vol_ratio_w4_w3": 1.002
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 0,77 — deutlich unter 1,0 — was auf schwache Verkaufsintensität in der Korrektur hindeutet und die Überzeugungskraft eines nachfolgenden W3-Impulses schwächt. Zudem ist nur eine valide Zählung vorhanden (valide_zaehlungen_v2: 1), was auf geringe Bestätigung durch alternative Szenarien deutet.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Korrektur bei 99.0 EUR endet und Welle 3 aufwärts folgen soll. Die Zielzone liegt bei 102,68–107,72 EUR, die Invalidierung bei 89,8 EUR.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 3,
-          "atr_14": 1.5957,
-          "change_abs": 0.58,
-          "change_pct": 0.5893,
+          "atr_14": 1.5843,
+          "change_abs": 0.04,
+          "change_pct": 0.0404,
           "chart_points": [
             {
               "date": "2026-07-16",
@@ -1289,7 +1003,7 @@
               "price": 94.52
             }
           ],
-          "close": 99.0,
+          "close": 99.04,
           "company_name": "Symrise AG",
           "confluence": {
             "invalidation": [
@@ -1319,7 +1033,7 @@
           "higher_degree": null,
           "invalidation_price": 89.8,
           "name": "SY1.DE",
-          "score_heuristic": 68.48,
+          "score_heuristic": 68.54,
           "sector": "Materials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -1340,6 +1054,144 @@
           "vol_ratio_w2_w1": 0.7696,
           "vol_ratio_w3_w1": null,
           "vol_ratio_w4_w3": null
+        },
+        {
+          "alt_count": null,
+          "alt_count_v2": {
+            "count_label": "Korrektur läuft · A-B (C erwartet)",
+            "invalidation_price": 18.98,
+            "kind": "correction",
+            "score_heuristic": null,
+            "target_zone": null
+          },
+          "atr_14": 0.4221,
+          "change_abs": -0.05,
+          "change_pct": -0.2451,
+          "chart_points": [
+            {
+              "date": "2026-07-21",
+              "index": 405,
+              "kind": "H",
+              "price": 21.9
+            },
+            {
+              "date": "2026-07-23",
+              "index": 407,
+              "kind": "L",
+              "price": 20.8
+            },
+            {
+              "date": "2026-08-05",
+              "index": 416,
+              "kind": "H",
+              "price": 21.5
+            },
+            {
+              "date": "2026-08-20",
+              "index": 427,
+              "kind": "L",
+              "price": 20.85
+            },
+            {
+              "date": "2026-08-24",
+              "index": 429,
+              "kind": "H",
+              "price": 21.35
+            },
+            {
+              "date": "2026-09-02",
+              "index": 436,
+              "kind": "L",
+              "price": 20.65
+            },
+            {
+              "date": "2026-09-14",
+              "index": 444,
+              "kind": "H",
+              "price": 21.2
+            },
+            {
+              "date": "2026-10-02",
+              "index": 458,
+              "kind": "L",
+              "price": 18.96
+            },
+            {
+              "date": "2026-10-06",
+              "index": 460,
+              "kind": "H",
+              "price": 19.74
+            },
+            {
+              "date": "2026-10-20",
+              "index": 470,
+              "kind": "L",
+              "price": 18.08
+            },
+            {
+              "date": "2026-11-11",
+              "index": 486,
+              "kind": "H",
+              "price": 21.2
+            },
+            {
+              "date": "2026-11-20",
+              "index": 493,
+              "kind": "L",
+              "price": 18.98
+            }
+          ],
+          "close": 20.35,
+          "company_name": "Deutsche Beteiligungs AG",
+          "confluence": {
+            "invalidation": [
+              "round"
+            ],
+            "target": [
+              "200d"
+            ]
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 9,
+              "wave": 0
+            },
+            {
+              "index": 10,
+              "wave": 1
+            },
+            {
+              "index": 11,
+              "wave": 2
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 18.08,
+          "name": "DBAN.DE",
+          "score_heuristic": 67.53,
+          "sector": "Financials",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 24.0282,
+            "low": 22.1
+          },
+          "target_zone_extended": {
+            "high": 27.1482,
+            "low": 24.0282
+          },
+          "ticker": "DBAN.DE",
+          "valid_count_total": 1,
+          "valid_count_total_v2": 2,
+          "vol_profile": {
+            "w1": 16690.06,
+            "w2": 13191.0
+          },
+          "vol_ratio_w2_w1": 0.7904,
+          "vol_ratio_w3_w1": null,
+          "vol_ratio_w4_w3": null
         }
       ],
       "candidates_found": 25,
@@ -1348,7 +1200,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1358,7 +1210,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1368,7 +1220,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1378,7 +1230,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1388,7 +1240,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1398,7 +1250,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1408,7 +1260,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1418,7 +1270,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1428,7 +1280,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1438,7 +1290,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1448,7 +1300,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1458,7 +1310,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1468,7 +1320,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1478,7 +1330,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1488,7 +1340,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1498,7 +1350,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1508,7 +1360,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1518,7 +1370,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1528,7 +1380,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1538,7 +1390,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1548,7 +1400,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1558,7 +1410,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1568,7 +1420,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1578,7 +1430,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1588,7 +1440,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1598,7 +1450,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1608,7 +1460,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1618,7 +1470,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1628,7 +1480,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1638,7 +1490,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1648,7 +1500,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1658,7 +1510,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1668,7 +1520,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1678,7 +1530,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1688,7 +1540,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1698,7 +1550,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1708,7 +1560,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1718,7 +1570,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1728,7 +1580,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1738,7 +1590,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1748,7 +1600,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1758,7 +1610,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1768,7 +1620,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1778,7 +1630,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1788,7 +1640,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1798,7 +1650,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1808,7 +1660,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1818,7 +1670,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1828,7 +1680,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1838,7 +1690,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1848,7 +1700,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1858,7 +1710,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1868,7 +1720,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1878,7 +1730,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1888,7 +1740,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1898,7 +1750,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1908,7 +1760,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1918,7 +1770,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1928,7 +1780,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1938,7 +1790,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1948,7 +1800,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1958,7 +1810,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1968,7 +1820,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1978,7 +1830,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1988,7 +1840,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -1998,7 +1850,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2008,7 +1860,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2018,7 +1870,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2028,7 +1880,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2038,7 +1890,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2048,7 +1900,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2058,7 +1910,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2068,7 +1920,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2078,7 +1930,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2088,7 +1940,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2098,7 +1950,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2108,7 +1960,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2118,7 +1970,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2128,7 +1980,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2138,7 +1990,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2148,7 +2000,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2158,7 +2010,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2168,7 +2020,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2178,7 +2030,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2188,7 +2040,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2198,7 +2050,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2208,7 +2060,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2218,7 +2070,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2228,7 +2080,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2238,7 +2090,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2248,7 +2100,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2258,7 +2110,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2268,7 +2120,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2278,7 +2130,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2288,7 +2140,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2298,7 +2150,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2308,7 +2160,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2318,7 +2170,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2328,7 +2180,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2338,7 +2190,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2348,7 +2200,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2358,7 +2210,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2368,7 +2220,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2378,7 +2230,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2388,7 +2240,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2398,7 +2250,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2408,7 +2260,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2418,7 +2270,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2428,7 +2280,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2438,7 +2290,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2448,7 +2300,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2458,7 +2310,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2468,7 +2320,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2478,7 +2330,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2488,7 +2340,7 @@
           {
             "dropped": 1,
             "dropped_dates": [
-              "2026-12-07"
+              "2026-12-08"
             ],
             "dropped_last_row": 1,
             "dropped_mid_row": 0,
@@ -2497,10 +2349,10 @@
           }
         ],
         "bar_lag_session_days": 1,
-        "bar_lag_trading_days": 2,
+        "bar_lag_trading_days": 1,
         "dead_tickers": [],
         "dropped_bar_dates": {
-          "2026-12-07": 115
+          "2026-12-08": 115
         },
         "dropped_bars": 115,
         "dropped_last_row": 115,
@@ -2508,28 +2360,28 @@
         "expected_bar_date": "2026-12-08",
         "higher_degree_count": 1,
         "invalid_volume_bars": 0,
-        "last_bar_date": "2026-12-04",
+        "last_bar_date": "2026-12-07",
         "new_episodes_gated": false,
         "reason_counts": {
           "empty_data": 0,
           "fetch_error": 0,
           "invalidated_at_creation": 0,
-          "no_valid_count": 62,
-          "short_setup_excluded": 22,
-          "target_exceeded": 8,
+          "no_valid_count": 60,
+          "short_setup_excluded": 23,
+          "target_exceeded": 9,
           "target_ext_exceeded": 0,
           "too_few_pivots": 0
         },
         "series": {
-          "bars_max": 504,
-          "bars_median": 504,
+          "bars_max": 505,
+          "bars_median": 505,
           "bars_min": 100,
           "first_bar_max": "2026-03-25",
           "first_bar_min": "2023-03-20",
-          "last_bar_max": "2026-12-04",
+          "last_bar_max": "2026-12-07",
           "last_bar_min": "2023-08-09",
           "schema": 1,
-          "shape_digest": "62b345b5bb66",
+          "shape_digest": "166b13ce2f91",
           "tickers": 117,
           "tickers_at_last_bar": 115
         },
@@ -2544,262 +2396,10 @@
     "US": {
       "candidates": [
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "W2 zieht sich 61,4% zurück (deutlich über der klassischen 50%-Norm), während W4 nur 42,1% retraced — das ist eine schwache Alternation in der Retracement-Tiefe. Zudem liegt die Invalidierung bei 163.84, was einen sehr breiten Spielraum (14,2% unter aktuellem Kurs) bedeutet und die Zählung wenig präzise macht. Das W3/W1-Volumen-Verhältnis von 1,21 ist marginal und unterstützt keine klare Impulsdynamik.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Die Zählung identifiziert einen vollständigen Impuls (W1–W5) mit W4-Ende bei 178.01 und erwartet nun W5 aufwärts in die Zone 178.46–183.69. Das Setup wird als Long-Einstieg am Ende einer Korrektur interpretiert.",
-            "model": "claude-haiku-4-5-20251001"
-          },
-          "alt_count": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 155.44,
-            "score_heuristic": 69.48,
-            "target_zone": {
-              "high": 210.6927,
-              "low": 195.15
-            }
-          },
-          "alt_count_v2": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 155.44,
-            "kind": "impulse",
-            "score_heuristic": 69.48,
-            "target_zone": {
-              "high": 210.6927,
-              "low": 195.15
-            }
-          },
-          "appearance_count": 2,
-          "atr_14": 3.4379,
-          "change_abs": 1.52,
-          "change_pct": 0.8612,
-          "chart_points": [
-            {
-              "date": "2026-05-11",
-              "index": 354,
-              "kind": "H",
-              "price": 156.7149
-            },
-            {
-              "date": "2026-06-03",
-              "index": 370,
-              "kind": "L",
-              "price": 137.4805
-            },
-            {
-              "date": "2026-06-16",
-              "index": 379,
-              "kind": "H",
-              "price": 140.8118
-            },
-            {
-              "date": "2026-06-29",
-              "index": 387,
-              "kind": "L",
-              "price": 122.5027
-            },
-            {
-              "date": "2026-07-30",
-              "index": 409,
-              "kind": "H",
-              "price": 155.7521
-            },
-            {
-              "date": "2026-08-04",
-              "index": 412,
-              "kind": "L",
-              "price": 148.7055
-            },
-            {
-              "date": "2026-09-03",
-              "index": 434,
-              "kind": "H",
-              "price": 164.0445
-            },
-            {
-              "date": "2026-10-02",
-              "index": 454,
-              "kind": "L",
-              "price": 150.15
-            },
-            {
-              "date": "2026-10-22",
-              "index": 468,
-              "kind": "H",
-              "price": 163.84
-            },
-            {
-              "date": "2026-10-27",
-              "index": 471,
-              "kind": "L",
-              "price": 155.44
-            },
-            {
-              "date": "2026-11-11",
-              "index": 482,
-              "kind": "H",
-              "price": 180.59
-            },
-            {
-              "date": "2026-11-20",
-              "index": 489,
-              "kind": "L",
-              "price": 170.0
-            }
-          ],
-          "close": 178.01,
-          "company_name": "Intercontinental Exchange Inc.",
-          "confluence": {
-            "invalidation": [],
-            "target": [
-              "52w_high",
-              "round"
-            ]
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 7,
-              "wave": 0
-            },
-            {
-              "index": 8,
-              "wave": 1
-            },
-            {
-              "index": 9,
-              "wave": 2
-            },
-            {
-              "index": 10,
-              "wave": 3
-            },
-            {
-              "index": 11,
-              "wave": 4
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": {
-            "alt_count": null,
-            "alt_count_v2": null,
-            "chart_points": [
-              {
-                "date": "2025-03-24",
-                "index": 433,
-                "kind": "H",
-                "price": 171.4724
-              },
-              {
-                "date": "2025-04-07",
-                "index": 435,
-                "kind": "L",
-                "price": 153.0208
-              },
-              {
-                "date": "2025-08-04",
-                "index": 452,
-                "kind": "H",
-                "price": 183.4374
-              },
-              {
-                "date": "2025-10-27",
-                "index": 464,
-                "kind": "L",
-                "price": 144.3673
-              },
-              {
-                "date": "2026-01-12",
-                "index": 475,
-                "kind": "H",
-                "price": 172.2054
-              },
-              {
-                "date": "2026-06-22",
-                "index": 498,
-                "kind": "L",
-                "price": 123.4495
-              },
-              {
-                "date": "2026-08-24",
-                "index": 507,
-                "kind": "H",
-                "price": 161.792
-              },
-              {
-                "date": "2026-09-28",
-                "index": 512,
-                "kind": "L",
-                "price": 150.15
-              }
-            ],
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "count_wave_labels": [
-              {
-                "index": 5,
-                "wave": 0
-              },
-              {
-                "index": 6,
-                "wave": 1
-              },
-              {
-                "index": 7,
-                "wave": 2
-              }
-            ],
-            "invalidation_price": 123.4495,
-            "target_zone": {
-              "high": 212.1882,
-              "low": 188.4925
-            },
-            "target_zone_extended": {
-              "high": 250.5307,
-              "low": 212.1882
-            },
-            "valid_count_total": 1,
-            "valid_count_total_v2": 1
-          },
-          "invalidation_price": 163.84,
-          "name": "ICE",
-          "score_heuristic": 81.73,
-          "sector": "Financials",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 183.69,
-            "low": 178.4604
-          },
-          "target_zone_extended": {
-            "high": 188.8119,
-            "low": 181.6281
-          },
-          "ticker": "ICE",
-          "valid_count_total": 2,
-          "valid_count_total_v2": 2,
-          "vol_profile": {
-            "w1": 3015780.0,
-            "w2": 3406200.0,
-            "w3": 3654525.0,
-            "w4": 3163575.0
-          },
-          "vol_ratio_w2_w1": null,
-          "vol_ratio_w3_w1": 1.2118,
-          "vol_ratio_w4_w3": 0.8657
-        },
-        {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Alternation ist nicht vorhanden (beide Korrektionen W2 und W4 bei ~36–37% Retracement), und W3-Volumen (0,71 zu W1) ist schwach für eine impulsive Welle — klassischerweise sollte W3 das höchste Volumen tragen. Die alternative Zählung (W2-Ende, W3 erwartet) konkurriert direkt und ist strukturell nicht ausgeschlossen.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W4 abgeschlossen) und erwartet W5 als Abschluss. Der aktuelle Kurs bei 76,3 liegt unterhalb der Zielzone 77,435–79,62, was einen Anstieg in W5 impliziert.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 70.21,
-            "score_heuristic": 59.54,
+            "score_heuristic": 58.92,
             "target_zone": {
               "high": 83.3653,
               "low": 79.75
@@ -2809,16 +2409,15 @@
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 70.21,
             "kind": "impulse",
-            "score_heuristic": 59.54,
+            "score_heuristic": 58.92,
             "target_zone": {
               "high": 83.3653,
               "low": 79.75
             }
           },
-          "appearance_count": 1,
-          "atr_14": 1.1229,
-          "change_abs": 0.04,
-          "change_pct": 0.0525,
+          "atr_14": 1.0736,
+          "change_abs": -0.34,
+          "change_pct": -0.4456,
           "chart_points": [
             {
               "date": "2026-06-26",
@@ -2893,7 +2492,7 @@
               "price": 73.9
             }
           ],
-          "close": 76.3,
+          "close": 75.96,
           "company_name": "Public Service Enterprise Group Inc.",
           "confluence": {
             "invalidation": [],
@@ -2929,7 +2528,7 @@
           "higher_degree": null,
           "invalidation_price": 72.28,
           "name": "PEG",
-          "score_heuristic": 81.2,
+          "score_heuristic": 80.56,
           "sector": "Utilities",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -2954,19 +2553,168 @@
           "vol_ratio_w4_w3": 0.8077
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 93,5 % — deutlich unter dem typischen Muster für eine etablierte W2. Zudem liegt der aktuelle Kurs (146,41) bereits im unteren Bereich der Zielzone, was die Aussagekraft eines noch ausstehenden W3-Impulses schwächt. Die Invalidierung sitzt bei 128,77, was eine breite Fehlertoleranz anzeigt.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3 als nächste Bewegung identifiziert. Die Zielzone liegt bei 155–166, die Extension bei 166–184.",
-            "model": "claude-haiku-4-5-20251001"
+          "alt_count": {
+            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+            "invalidation_price": 959.7213,
+            "score_heuristic": 68.19,
+            "target_zone": {
+              "high": 1278.2446,
+              "low": 1189.0339
+            }
           },
+          "alt_count_v2": {
+            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+            "invalidation_price": 959.7213,
+            "kind": "impulse",
+            "score_heuristic": 68.19,
+            "target_zone": {
+              "high": 1278.2446,
+              "low": 1189.0339
+            }
+          },
+          "atr_14": 22.6648,
+          "change_abs": 4.3101,
+          "change_pct": 0.399,
+          "chart_points": [
+            {
+              "date": "2026-06-10",
+              "index": 375,
+              "kind": "H",
+              "price": 788.9114
+            },
+            {
+              "date": "2026-06-22",
+              "index": 382,
+              "kind": "L",
+              "price": 743.4095
+            },
+            {
+              "date": "2026-07-28",
+              "index": 407,
+              "kind": "H",
+              "price": 887.7798
+            },
+            {
+              "date": "2026-08-03",
+              "index": 411,
+              "kind": "L",
+              "price": 825.5404
+            },
+            {
+              "date": "2026-08-11",
+              "index": 417,
+              "kind": "H",
+              "price": 900.0261
+            },
+            {
+              "date": "2026-08-20",
+              "index": 424,
+              "kind": "L",
+              "price": 837.1279
+            },
+            {
+              "date": "2026-09-02",
+              "index": 433,
+              "kind": "H",
+              "price": 923.9726
+            },
+            {
+              "date": "2026-09-30",
+              "index": 452,
+              "kind": "L",
+              "price": 853.0646
+            },
+            {
+              "date": "2026-10-20",
+              "index": 466,
+              "kind": "H",
+              "price": 1029.2206
+            },
+            {
+              "date": "2026-10-28",
+              "index": 472,
+              "kind": "L",
+              "price": 959.7213
+            },
+            {
+              "date": "2026-11-16",
+              "index": 485,
+              "kind": "H",
+              "price": 1104.0752
+            },
+            {
+              "date": "2026-12-01",
+              "index": 495,
+              "kind": "L",
+              "price": 1044.6801
+            }
+          ],
+          "close": 1084.41,
+          "company_name": "McKesson Corp.",
+          "confluence": {
+            "invalidation": [],
+            "target": [
+              "round"
+            ]
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 7,
+              "wave": 0
+            },
+            {
+              "index": 8,
+              "wave": 1
+            },
+            {
+              "index": 9,
+              "wave": 2
+            },
+            {
+              "index": 10,
+              "wave": 3
+            },
+            {
+              "index": 11,
+              "wave": 4
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 1029.2206,
+          "name": "MCK",
+          "score_heuristic": 78.71,
+          "sector": "Health Care",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 1220.8361,
+            "low": 1153.5445
+          },
+          "target_zone_extended": {
+            "high": 1199.8046,
+            "low": 1140.5661
+          },
+          "ticker": "MCK",
+          "valid_count_total": 2,
+          "valid_count_total_v2": 3,
+          "vol_profile": {
+            "w1": 740266.67,
+            "w2": 668457.14,
+            "w3": 747421.43,
+            "w4": 734154.55
+          },
+          "vol_ratio_w2_w1": null,
+          "vol_ratio_w3_w1": 1.0097,
+          "vol_ratio_w4_w3": 0.9822
+        },
+        {
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 1,
-          "atr_14": 3.7664,
-          "change_abs": -0.9,
-          "change_pct": -0.611,
+          "atr_14": 3.6867,
+          "change_abs": -0.36,
+          "change_pct": -0.2459,
           "chart_points": [
             {
               "date": "2026-06-26",
@@ -3041,7 +2789,7 @@
               "price": 137.33
             }
           ],
-          "close": 146.41,
+          "close": 146.05,
           "company_name": "Constellation Brands Inc.",
           "confluence": {
             "invalidation": [
@@ -3094,13 +2842,165 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Die alternative Zählung (A-B mit C erwartet) deutet darauf hin, dass die aktuelle Phase selbst noch Korrektur sein könnte — die Mehrdeutigkeit zwischen Impuls und Korrektur ist nicht aufgelöst. Zudem liegt der aktuelle Kurs (267,91 €) deutlich unter der unteren Zielzone, was die Validität der W2-Abgrenzung in Frage stellt.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 (Korrektur) wird ein Impuls mit den Wellen 3–5 erwartet; die Zielzone liegt bei 302,77–325,61 €. Das Setup positioniert sich auf einen Anstieg nach einer abgeschlossenen Pullback-Phase.",
-            "model": "claude-haiku-4-5-20251001"
+          "alt_count": {
+            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+            "invalidation_price": 389.5612,
+            "score_heuristic": 72.13,
+            "target_zone": {
+              "high": 469.5531,
+              "low": 445.5233
+            }
           },
+          "alt_count_v2": {
+            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
+            "invalidation_price": 389.5612,
+            "kind": "impulse",
+            "score_heuristic": 72.13,
+            "target_zone": {
+              "high": 469.5531,
+              "low": 445.5233
+            }
+          },
+          "atr_14": 7.9243,
+          "change_abs": 6.27,
+          "change_pct": 1.4725,
+          "chart_points": [
+            {
+              "date": "2026-06-12",
+              "index": 377,
+              "kind": "H",
+              "price": 401.0351
+            },
+            {
+              "date": "2026-07-01",
+              "index": 389,
+              "kind": "L",
+              "price": 366.943
+            },
+            {
+              "date": "2026-07-07",
+              "index": 392,
+              "kind": "H",
+              "price": 379.3266
+            },
+            {
+              "date": "2026-07-13",
+              "index": 396,
+              "kind": "L",
+              "price": 361.5134
+            },
+            {
+              "date": "2026-07-28",
+              "index": 407,
+              "kind": "H",
+              "price": 382.0862
+            },
+            {
+              "date": "2026-08-04",
+              "index": 412,
+              "kind": "L",
+              "price": 343.9095
+            },
+            {
+              "date": "2026-08-24",
+              "index": 426,
+              "kind": "H",
+              "price": 359.5826
+            },
+            {
+              "date": "2026-09-08",
+              "index": 436,
+              "kind": "L",
+              "price": 328.2265
+            },
+            {
+              "date": "2026-10-21",
+              "index": 467,
+              "kind": "H",
+              "price": 403.3076
+            },
+            {
+              "date": "2026-10-27",
+              "index": 471,
+              "kind": "L",
+              "price": 389.5612
+            },
+            {
+              "date": "2026-11-11",
+              "index": 482,
+              "kind": "H",
+              "price": 428.4444
+            },
+            {
+              "date": "2026-11-20",
+              "index": 489,
+              "kind": "L",
+              "price": 406.64
+            }
+          ],
+          "close": 432.09,
+          "company_name": "Marriott International Inc.",
+          "confluence": {
+            "invalidation": [
+              "round"
+            ],
+            "target": [
+              "round"
+            ]
+          },
+          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
+          "count_wave_labels": [
+            {
+              "index": 7,
+              "wave": 0
+            },
+            {
+              "index": 8,
+              "wave": 1
+            },
+            {
+              "index": 9,
+              "wave": 2
+            },
+            {
+              "index": 10,
+              "wave": 3
+            },
+            {
+              "index": 11,
+              "wave": 4
+            }
+          ],
+          "data_source": "yfinance",
+          "direction": "long",
+          "higher_degree": null,
+          "invalidation_price": 403.3076,
+          "name": "MAR",
+          "score_heuristic": 76.89,
+          "sector": "Consumer Discretionary",
+          "status": "heuristisch · unvalidiert",
+          "target_zone": {
+            "high": 481.7211,
+            "low": 453.0401
+          },
+          "target_zone_extended": {
+            "high": 468.5747,
+            "low": 444.9233
+          },
+          "ticker": "MAR",
+          "valid_count_total": 2,
+          "valid_count_total_v2": 2,
+          "vol_profile": {
+            "w1": 1489378.12,
+            "w2": 1740940.0,
+            "w3": 1807575.0,
+            "w4": 1518412.5
+          },
+          "vol_ratio_w2_w1": null,
+          "vol_ratio_w3_w1": 1.2136,
+          "vol_ratio_w4_w3": 0.84
+        },
+        {
           "alt_count": null,
           "alt_count_v2": {
             "count_label": "Korrektur läuft · A-B (C erwartet)",
@@ -3109,10 +3009,9 @@
             "score_heuristic": null,
             "target_zone": null
           },
-          "appearance_count": 4,
-          "atr_14": 5.941,
-          "change_abs": -0.38,
-          "change_pct": -0.1416,
+          "atr_14": 5.9976,
+          "change_abs": -0.07,
+          "change_pct": -0.0261,
           "chart_points": [
             {
               "date": "2026-07-28",
@@ -3187,12 +3086,10 @@
               "price": 265.8145
             }
           ],
-          "close": 267.91,
+          "close": 267.84,
           "company_name": "Johnson & Johnson",
           "confluence": {
-            "invalidation": [
-              "200d"
-            ],
+            "invalidation": [],
             "target": [
               "round"
             ]
@@ -3239,13 +3136,13 @@
                 "date": "2024-08-26",
                 "index": 403,
                 "kind": "H",
-                "price": 156.3457
+                "price": 156.3458
               },
               {
                 "date": "2025-01-06",
                 "index": 422,
                 "kind": "L",
-                "price": 134.9855
+                "price": 134.9854
               },
               {
                 "date": "2025-03-03",
@@ -3321,7 +3218,7 @@
           },
           "invalidation_price": 247.3764,
           "name": "JNJ",
-          "score_heuristic": 76.35,
+          "score_heuristic": 76.32,
           "sector": "Health Care",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
@@ -3344,19 +3241,11 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das Volumen in W2 beträgt nur 75,1% von W1 — bei einem echten Impuls sollte W2 typischerweise ähnliches oder höheres Volumen zeigen. Zudem liegt der aktuelle Kurs (332,61) bereits deutlich über der unteren Zielzone (366,73 ist höher), was die Positionierung unklar macht.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Abschluss von Welle 2 wird ein Long-Setup erwartet, bei dem Welle 3 ansteht. Die Zielzone liegt zwischen 366,73 und 402,02, mit Konfluenz zum 52-Wochen-Hoch und runden Niveaus.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 2,
-          "atr_14": 9.1143,
-          "change_abs": -4.21,
-          "change_pct": -1.2499,
+          "atr_14": 9.3479,
+          "change_abs": 2.1,
+          "change_pct": 0.6314,
           "chart_points": [
             {
               "date": "2026-05-06",
@@ -3431,7 +3320,7 @@
               "price": 309.62
             }
           ],
-          "close": 332.61,
+          "close": 334.71,
           "company_name": "GE Aerospace",
           "confluence": {
             "invalidation": [],
@@ -3457,86 +3346,7 @@
           ],
           "data_source": "yfinance",
           "direction": "long",
-          "higher_degree": {
-            "alt_count": null,
-            "alt_count_v2": null,
-            "chart_points": [
-              {
-                "date": "2025-02-10",
-                "index": 427,
-                "kind": "H",
-                "price": 206.2177
-              },
-              {
-                "date": "2025-03-31",
-                "index": 434,
-                "kind": "L",
-                "price": 165.4735
-              },
-              {
-                "date": "2025-10-27",
-                "index": 464,
-                "kind": "H",
-                "price": 307.2973
-              },
-              {
-                "date": "2025-12-01",
-                "index": 469,
-                "kind": "L",
-                "price": 282.4211
-              },
-              {
-                "date": "2026-02-16",
-                "index": 480,
-                "kind": "H",
-                "price": 341.7744
-              },
-              {
-                "date": "2026-03-30",
-                "index": 486,
-                "kind": "L",
-                "price": 280.3836
-              },
-              {
-                "date": "2026-06-29",
-                "index": 499,
-                "kind": "H",
-                "price": 376.4775
-              },
-              {
-                "date": "2026-10-19",
-                "index": 515,
-                "kind": "L",
-                "price": 285.64
-              }
-            ],
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "count_wave_labels": [
-              {
-                "index": 5,
-                "wave": 0
-              },
-              {
-                "index": 6,
-                "wave": 1
-              },
-              {
-                "index": 7,
-                "wave": 2
-              }
-            ],
-            "invalidation_price": 280.3836,
-            "target_zone": {
-              "high": 441.1199,
-              "low": 381.7339
-            },
-            "target_zone_extended": {
-              "high": 537.2138,
-              "low": 441.1199
-            },
-            "valid_count_total": 1,
-            "valid_count_total_v2": 1
-          },
+          "higher_degree": null,
           "invalidation_price": 285.64,
           "name": "GE",
           "score_heuristic": 74.95,
@@ -3562,186 +3372,11 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "W4 mit 56,1 % Retrace ist ungewöhnlich tief für eine Korrektur in einem Impuls und nähert sich dem Bereich klassischer Zickzack-Retracements; die Alternative (Long-Setup am Ende W2) existiert parallel und wird als gleichwertig bewertet (2 valide Zählungen), was auf erhebliche Mehrdeutigkeit hindeutet. Der heuristische Score von 74,83 und die Konfluenz nur auf 'round' Levels deuten auf schwache strukturelle Bestätigung hin.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Die Zählung identifiziert einen vollständigen Impuls (W1–W5) mit Abschluss in W4; W5 wird erwartet und soll in die Zone 453–482 laufen. Alternation ist vorhanden (W2: 18,3 % Retrace vs. W4: 56,1 % Retrace), und W3-Volumen übersteigt W1-Volumen um 21 %.",
-            "model": "claude-haiku-4-5-20251001"
-          },
-          "alt_count": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 389.5612,
-            "score_heuristic": 70.14,
-            "target_zone": {
-              "high": 469.5531,
-              "low": 445.5233
-            }
-          },
-          "alt_count_v2": {
-            "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
-            "invalidation_price": 389.5612,
-            "kind": "impulse",
-            "score_heuristic": 70.14,
-            "target_zone": {
-              "high": 469.5531,
-              "low": 445.5233
-            }
-          },
-          "appearance_count": 1,
-          "atr_14": 7.8748,
-          "change_abs": 2.79,
-          "change_pct": 0.6595,
-          "chart_points": [
-            {
-              "date": "2026-06-12",
-              "index": 377,
-              "kind": "H",
-              "price": 401.0351
-            },
-            {
-              "date": "2026-07-01",
-              "index": 389,
-              "kind": "L",
-              "price": 366.943
-            },
-            {
-              "date": "2026-07-07",
-              "index": 392,
-              "kind": "H",
-              "price": 379.3266
-            },
-            {
-              "date": "2026-07-13",
-              "index": 396,
-              "kind": "L",
-              "price": 361.5134
-            },
-            {
-              "date": "2026-07-28",
-              "index": 407,
-              "kind": "H",
-              "price": 382.0862
-            },
-            {
-              "date": "2026-08-04",
-              "index": 412,
-              "kind": "L",
-              "price": 343.9095
-            },
-            {
-              "date": "2026-08-24",
-              "index": 426,
-              "kind": "H",
-              "price": 359.5826
-            },
-            {
-              "date": "2026-09-08",
-              "index": 436,
-              "kind": "L",
-              "price": 328.2265
-            },
-            {
-              "date": "2026-10-21",
-              "index": 467,
-              "kind": "H",
-              "price": 403.3076
-            },
-            {
-              "date": "2026-10-27",
-              "index": 471,
-              "kind": "L",
-              "price": 389.5612
-            },
-            {
-              "date": "2026-11-11",
-              "index": 482,
-              "kind": "H",
-              "price": 428.4444
-            },
-            {
-              "date": "2026-11-20",
-              "index": 489,
-              "kind": "L",
-              "price": 406.64
-            }
-          ],
-          "close": 425.82,
-          "company_name": "Marriott International Inc.",
-          "confluence": {
-            "invalidation": [
-              "round"
-            ],
-            "target": [
-              "round"
-            ]
-          },
-          "count_label": "Impuls 1–5 · Long-Setup am Ende W4 (W5 erwartet)",
-          "count_wave_labels": [
-            {
-              "index": 7,
-              "wave": 0
-            },
-            {
-              "index": 8,
-              "wave": 1
-            },
-            {
-              "index": 9,
-              "wave": 2
-            },
-            {
-              "index": 10,
-              "wave": 3
-            },
-            {
-              "index": 11,
-              "wave": 4
-            }
-          ],
-          "data_source": "yfinance",
-          "direction": "long",
-          "higher_degree": null,
-          "invalidation_price": 403.3076,
-          "name": "MAR",
-          "score_heuristic": 74.83,
-          "sector": "Consumer Discretionary",
-          "status": "heuristisch · unvalidiert",
-          "target_zone": {
-            "high": 481.7211,
-            "low": 453.0401
-          },
-          "target_zone_extended": {
-            "high": 468.5747,
-            "low": 444.9233
-          },
-          "ticker": "MAR",
-          "valid_count_total": 2,
-          "valid_count_total_v2": 2,
-          "vol_profile": {
-            "w1": 1489378.12,
-            "w2": 1740940.0,
-            "w3": 1807575.0,
-            "w4": 1518412.5
-          },
-          "vol_ratio_w2_w1": null,
-          "vol_ratio_w3_w1": 1.2136,
-          "vol_ratio_w4_w3": 0.84
-        },
-        {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das Volumen in W2 beträgt nur 72 % von W1 — das ist schwach für eine klassische Korrektur und deutet auf mangelnde Überzeugung hin. Zudem liegt die Invalidierung bei 161,06, was eine sehr breite Fehlertoleranz (27,8 Punkte oder 14,7 % vom aktuellen Kurs) bedeutet und die Zählung wenig präzise macht.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 identifiziert hat und der aktuelle Kurs (188,84) unterhalb der Zielzone liegt. Welle 3 soll in Richtung 213–234 laufen.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 1,
-          "atr_14": 4.71,
-          "change_abs": 1.06,
-          "change_pct": 0.5645,
+          "atr_14": 4.4243,
+          "change_abs": -2.08,
+          "change_pct": -1.1015,
           "chart_points": [
             {
               "date": "2026-06-05",
@@ -3816,7 +3451,7 @@
               "price": 179.31
             }
           ],
-          "close": 188.84,
+          "close": 186.76,
           "company_name": "American Tower Corp.",
           "confluence": {
             "invalidation": [
@@ -3867,99 +3502,89 @@
           "vol_ratio_w4_w3": null
         },
         {
-          "agent_comment": {
-            "concern_level": "high",
-            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 1,02 — praktisch Parität ohne echte Bestätigung. Mit nur 1 valider Zählung (v2) und 2 Top-5-Erscheinungen ist die Basis dünn. Die Invalidierung liegt bei 190,17, was vom aktuellen Kurs 232,03 nur 18 % Puffer bietet — für einen erwarteten Impuls ein enges Risiko-Fenster.",
-            "generated_at": "2026-12-08T07:52:20Z",
-            "lesart": "Nach Abschluss von Welle 2 wird ein Long-Setup erwartet, bei dem Welle 3 ansteht. Die Zielzone liegt zwischen 245,07 und 270,49, mit einer möglichen Extension bis 311,63.",
-            "model": "claude-haiku-4-5-20251001"
-          },
           "alt_count": null,
           "alt_count_v2": null,
-          "appearance_count": 2,
-          "atr_14": 12.8593,
-          "change_abs": -0.35,
-          "change_pct": -0.1506,
+          "atr_14": 7.1411,
+          "change_abs": 4.41,
+          "change_pct": 1.1838,
           "chart_points": [
+            {
+              "date": "2026-05-28",
+              "index": 366,
+              "kind": "H",
+              "price": 345.7564
+            },
+            {
+              "date": "2026-06-03",
+              "index": 370,
+              "kind": "L",
+              "price": 333.9459
+            },
+            {
+              "date": "2026-06-16",
+              "index": 379,
+              "kind": "H",
+              "price": 360.7673
+            },
+            {
+              "date": "2026-06-22",
+              "index": 382,
+              "kind": "L",
+              "price": 340.2078
+            },
             {
               "date": "2026-07-06",
               "index": 391,
               "kind": "H",
-              "price": 258.41
+              "price": 375.0636
             },
             {
-              "date": "2026-07-23",
-              "index": 404,
+              "date": "2026-07-15",
+              "index": 398,
               "kind": "L",
-              "price": 230.25
-            },
-            {
-              "date": "2026-07-28",
-              "index": 407,
-              "kind": "H",
-              "price": 247.62
-            },
-            {
-              "date": "2026-08-06",
-              "index": 414,
-              "kind": "L",
-              "price": 232.47
+              "price": 363.8678
             },
             {
               "date": "2026-08-10",
               "index": 416,
               "kind": "H",
-              "price": 253.57
+              "price": 394.0616
             },
             {
               "date": "2026-09-09",
               "index": 437,
               "kind": "L",
-              "price": 211.14
+              "price": 350.9703
             },
             {
-              "date": "2026-09-14",
-              "index": 440,
+              "date": "2026-09-16",
+              "index": 442,
               "kind": "H",
-              "price": 222.91
+              "price": 358.2649
             },
             {
-              "date": "2026-09-25",
-              "index": 449,
+              "date": "2026-10-07",
+              "index": 457,
               "kind": "L",
-              "price": 201.44
+              "price": 325.0558
             },
             {
-              "date": "2026-10-09",
-              "index": 459,
+              "date": "2026-11-03",
+              "index": 476,
               "kind": "H",
-              "price": 213.44
+              "price": 374.5
             },
             {
-              "date": "2026-10-30",
-              "index": 474,
+              "date": "2026-11-20",
+              "index": 489,
               "kind": "L",
-              "price": 190.17
-            },
-            {
-              "date": "2026-11-11",
-              "index": 482,
-              "kind": "H",
-              "price": 231.31
-            },
-            {
-              "date": "2026-11-17",
-              "index": 486,
-              "kind": "L",
-              "price": 203.93
+              "price": 341.5
             }
           ],
-          "close": 232.03,
-          "company_name": "Take-Two Interactive Software Inc.",
+          "close": 376.93,
+          "company_name": "General Dynamics Corp.",
           "confluence": {
-            "invalidation": [
-              "round"
-            ],
+            "invalidation": [],
             "target": [
               "52w_high",
               "round"
@@ -3983,36 +3608,36 @@
           "data_source": "yfinance",
           "direction": "long",
           "higher_degree": null,
-          "invalidation_price": 190.17,
-          "name": "TTWO",
-          "score_heuristic": 73.66,
-          "sector": "Communication Services",
+          "invalidation_price": 325.0558,
+          "name": "GD",
+          "score_heuristic": 73.41,
+          "sector": "Industrials",
           "status": "heuristisch · unvalidiert",
           "target_zone": {
-            "high": 270.4945,
-            "low": 245.07
+            "high": 421.5008,
+            "low": 390.9442
           },
           "target_zone_extended": {
-            "high": 311.6345,
-            "low": 270.4945
+            "high": 470.945,
+            "low": 421.5008
           },
-          "ticker": "TTWO",
+          "ticker": "GD",
           "valid_count_total": 1,
           "valid_count_total_v2": 1,
           "vol_profile": {
-            "w1": 4681144.44,
-            "w2": 4776800.0
+            "w1": 1328835.0,
+            "w2": 1195285.71
           },
-          "vol_ratio_w2_w1": 1.0204,
+          "vol_ratio_w2_w1": 0.8995,
           "vol_ratio_w3_w1": null,
           "vol_ratio_w4_w3": null
         }
       ],
-      "candidates_found": 49,
+      "candidates_found": 56,
       "diag": {
         "bad_bar_tickers": [],
         "bar_lag_session_days": 0,
-        "bar_lag_trading_days": 1,
+        "bar_lag_trading_days": 0,
         "dead_tickers": [
           {
             "reason": "empty_data",
@@ -4032,30 +3657,30 @@
         "dropped_last_row": 0,
         "dropped_mid_row": 0,
         "expected_bar_date": "2026-12-08",
-        "higher_degree_count": 3,
+        "higher_degree_count": 1,
         "invalid_volume_bars": 0,
-        "last_bar_date": "2026-12-07",
+        "last_bar_date": "2026-12-08",
         "new_episodes_gated": false,
         "reason_counts": {
           "empty_data": 3,
           "fetch_error": 0,
           "invalidated_at_creation": 0,
-          "no_valid_count": 128,
-          "short_setup_excluded": 39,
-          "target_exceeded": 17,
+          "no_valid_count": 110,
+          "short_setup_excluded": 46,
+          "target_exceeded": 21,
           "target_ext_exceeded": 0,
           "too_few_pivots": 0
         },
         "series": {
-          "bars_max": 500,
-          "bars_median": 500,
-          "bars_min": 500,
+          "bars_max": 501,
+          "bars_median": 501,
+          "bars_min": 501,
           "first_bar_max": "2024-12-09",
           "first_bar_min": "2024-12-09",
-          "last_bar_max": "2026-12-07",
-          "last_bar_min": "2026-12-07",
+          "last_bar_max": "2026-12-08",
+          "last_bar_min": "2026-12-08",
           "schema": 1,
-          "shape_digest": "07f0353a1c50",
+          "shape_digest": "8001e0e8c7ed",
           "tickers": 233,
           "tickers_at_last_bar": 233
         },
@@ -4064,18 +3689,13 @@
       },
       "evaluated": 236,
       "label": "USA",
-      "skipped": 187,
+      "skipped": 180,
       "universe_size": 236
     }
   },
-  "run_timestamp_utc": "2026-12-08T07:52:20Z",
+  "mode": "report_only",
+  "run_timestamp_utc": "2026-12-08T23:00:14Z",
   "schema_version": 1,
-  "validation": {
-    "collected": 343,
-    "eval_min_n": 100,
-    "evaluable": 299,
-    "matured": 305
-  },
   "watchlist": {
     "diag": {
       "error": 0,
@@ -4084,9 +3704,9 @@
     },
     "entries": [
       {
-        "atr_14": 33.4129,
-        "change_abs": -21.03,
-        "change_pct": -5.9211,
+        "atr_14": 32.7821,
+        "change_abs": 7.85,
+        "change_pct": 2.3493,
         "chart_points": [
           {
             "date": "2026-07-22",
@@ -4161,7 +3781,7 @@
             "price": 278.02
           }
         ],
-        "close": 334.14,
+        "close": 341.99,
         "company_name": "Dell Technologies Inc.",
         "count_label": null,
         "count_wave_labels": [],
