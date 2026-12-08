@@ -104,9 +104,14 @@ jobs:
       # Episode entstehen kann (kein Report, keine Sammlung).
       #
       # STRUKTURELL nur bei `workflow_dispatch`: `if:` prüft den Auslöser
-      # selbst, nicht die Uhrzeit — ein `schedule`-Lauf (22:45 UTC, nie
-      # während einer Sitzung) überspringt diesen Schritt immer, nicht nur
-      # zufällig. Der neue Mittagslauf (#124, midday_report_refresh.yml) ist
+      # selbst, nicht die Uhrzeit — ein `schedule`-Lauf überspringt diesen
+      # Schritt immer. KORREKTUR 08.12.2026: die frühere Annahme, ein
+      # `schedule`-Lauf (Cron 22:45 UTC) liege nie in einer Sitzung, ist
+      # WIDERLEGT — GitHub startet geplante Läufe 3½–23 Std. verspätet
+      # (01./02./04.12.2026 um 11:11, 17:49, 11:15 UTC, 9 Records mit
+      # Zwischenkursen). Geplante Läufe prüft deshalb der EIGENE Schritt
+      # „Sitzungs-Prüfung (nur geplanter Lauf)" direkt unten: nur „Sitzung
+      # läuft", und statt Abbruch Umschalten auf REPORT_ONLY=1. Der neue Mittagslauf (#124, midday_report_refresh.yml) ist
       # eine komplett separate Workflow-Datei und von diesem Schritt gar
       # nicht berührt — er legt ohnehin nie Episoden an (REPORT_ONLY=1).
       #
@@ -177,10 +182,104 @@ jobs:
           print(f"Sitzungs-Gate: alle Maerkte nach Sitzungsende ({jetzt}) - Dispatch erlaubt.")
           PY
 
+      # SITZUNGS-PRÜFUNG FÜR GEPLANTE LÄUFE (08.12.2026, Easy-Entscheid
+      # Option 1). Anlass: GitHub startet `schedule`-Läufe teils erst 3½–23
+      # Std. nach dem Cron; am 01./02./04.12.2026 fielen drei davon in
+      # laufende Sitzungen und legten 9 Records mit Zwischenkursen an
+      # (`in_session_creation`, 5 DE, 4 US). Anders als das Hand-Start-Gate
+      # oben:
+      #   - prüft NUR „Sitzung läuft" (`in_session.im_sitzungsfenster`, je
+      #     Markt) UND ob der Ortstag des Markts ein Handelstag ist
+      #     (`market_calendar.is_trading_day`). Die Vormittags-Bedingung
+      #     (`sitzung_beendet`) gilt hier bewusst NICHT — sie hätte seit
+      #     01.10. 47 von 48 geplanten Läufen gesperrt.
+      #   - bricht NICHT ab, sondern setzt REPORT_ONLY=1 (derselbe Modus wie
+      #     der Mittagslauf): Tagesbericht und Frontend-Daten werden frisch,
+      #     es entsteht KEIN Record, die Sammlung wird nicht einmal gelesen.
+      #   - meldet laut: `::warning::` im Log und EIN Push (Schritt unten).
+      # Nicht berechenbar (z. B. fehlende tzdata) zählt wie „Sitzung läuft"
+      # — lieber ein Tag ohne neue Fälle als still verfälschte Einstiege.
+      - name: Sitzungs-Prüfung (nur geplanter Lauf)
+        id: sitzung_geplant
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY'
+          import datetime as _dt
+          import os
+          import sys
+
+          sys.path.insert(0, "scripts")
+          import in_session as ins
+          import market_calendar as cal
+
+          jetzt_dt = _dt.datetime.now(_dt.timezone.utc)
+          jetzt = jetzt_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+          gruende = []
+          for markt in ("US", "DE"):
+              fenster = ins.im_sitzungsfenster(markt, jetzt)
+              if fenster is None:
+                  gruende.append(f"{markt}: Sitzungsfenster nicht berechenbar")
+                  continue
+              if not fenster:
+                  continue
+              try:
+                  from zoneinfo import ZoneInfo
+                  tz = ZoneInfo(cal.MARKET_SESSIONS[markt]["tz"])
+                  ortstag = jetzt_dt.astimezone(tz).date()
+              except Exception:  # noqa: BLE001 — laut behandeln, nie still
+                  gruende.append(f"{markt}: Ortsdatum nicht berechenbar")
+                  continue
+              if cal.is_trading_day(ortstag):
+                  gruende.append(f"{markt}: Sitzung läuft ({jetzt})")
+
+          report_only = "1" if gruende else "0"
+          grund = "; ".join(gruende)
+          if gruende:
+              print("::warning::Geplanter Lauf startet während einer Sitzung — "
+                    "nur Tagesbericht (REPORT_ONLY=1), KEINE neuen Records:")
+              for zeile in gruende:
+                  print(f"::warning::  {zeile}")
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+                  fh.write("REPORT_ONLY=1\n")
+          else:
+              print(f"Sitzungs-Prüfung: keine Sitzung läuft ({jetzt}) - voller Lauf.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"report_only={report_only}\n")
+              fh.write(f"grund={grund}\n")
+          PY
+
+      # EIN Push, nur wenn die Prüfung oben auf Report-Only geschaltet hat.
+      # Inline-curl wie „Push bei Lauf-Fehlschlag" (kein neues Secret, fail-
+      # soft). Werte nur über env, nie direkt im run-Block.
+      - name: Push bei geplantem Lauf in einer Sitzung
+        if: steps.sitzung_geplant.outputs.report_only == '1'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GRUND: ${{ steps.sitzung_geplant.outputs.grund }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "kein NTFY_TOPIC → kein Push (graceful)."; exit 0
+          fi
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl -s -m 10 \
+            -H "Title: Elliott: Lauf in Sitzung - nur Bericht" \
+            -H "Priority: default" -H "Tags: warning" \
+            -d "Geplanter Lauf startete während einer Sitzung (${GRUND}) · nur Tagesbericht, keine neuen Fälle · ${RUN_URL}" \
+            "https://ntfy.sh/${NTFY_TOPIC}" || echo "ntfy-Push fehlgeschlagen (fail-soft)"
+          exit 0
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      # Nur im Report-Only-Fall (Sitzungs-Prüfung oben): unabhängiges Netz
+      # wie im Mittagslauf — die Sammlung muss nach dem Lauf byte-gleich sein.
+      - name: Sammlung-Prüfsumme vorher (nur Report-Only)
+        id: md5_vorher
+        if: env.REPORT_ONLY == '1'
+        run: |
+          echo "vor=$(md5sum data/forward_collection.json docs/data/forward_collection.json | md5sum)" >> "$GITHUB_OUTPUT"
 
       - name: Run pipeline
         id: pipeline
@@ -207,6 +306,19 @@ jobs:
           # fehlt es, no-op (fail-soft).
           ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
         run: python scripts/elliott_pipeline.py
+
+      - name: Verifiziere Sammlung unverändert (nur Report-Only)
+        id: verify_untouched
+        if: env.REPORT_ONLY == '1'
+        env:
+          VORHER: ${{ steps.md5_vorher.outputs.vor }}
+        run: |
+          nachher="$(md5sum data/forward_collection.json docs/data/forward_collection.json | md5sum)"
+          if [ "$nachher" != "$VORHER" ] || ! git diff --quiet -- data/forward_collection.json docs/data/forward_collection.json; then
+            echo "::error::Forward-Sammlung im Report-Only-Lauf verändert — Abbruch, kein Commit."
+            exit 1
+          fi
+          echo "Forward-Sammlung bestätigt unverändert (Report-Only)."
 
       - name: Validate report JSON
         id: validate
