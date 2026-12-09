@@ -1,11 +1,112 @@
 {
   "disclaimer": "Heuristische Elliott-Wellen-Auszählung, unvalidiert. Keine Anlageberatung.",
-  "generated_in_seconds": 114.9,
+  "generated_in_seconds": 83.1,
   "generator": "elliott_pipeline",
+  "health": {
+    "checked_utc": "2026-12-09T07:08:16Z",
+    "findings": [
+      {
+        "detail": {
+          "crit_ab": 2,
+          "expected_bar_date": "2026-12-08",
+          "lag_trading_days": 1,
+          "last_bar_date": "2026-12-07"
+        },
+        "market": "DE",
+        "message": "DE: Kurse 1 Handelstag zurück — erwartet 2026-12-08, tatsächlich 2026-12-07",
+        "rule": "bar_freshness",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-11-06",
+          "ref": "#196",
+          "tage_ueberfaellig": 33,
+          "titel": "Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren",
+          "zeile": "359"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 33 Tagen: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren",
+        "rule": "wiedervorlage_2026-11-06_daten_abdeckungs_w_chter_fenster_schwell",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-11-13",
+          "ref": "#209",
+          "tage_ueberfaellig": 26,
+          "titel": "Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus)",
+          "zeile": "362"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 26 Tagen: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus)",
+        "rule": "wiedervorlage_2026-11-13_auftrag_5_w_chter_agent_neu_angehen_zuga",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-11-24",
+          "ref": "#198",
+          "tage_ueberfaellig": 15,
+          "titel": "Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen)",
+          "zeile": "363"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 15 Tagen: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen)",
+        "rule": "wiedervorlage_2026-11-24_gesamtdurchgang_aller_wiedervorlagen_gep",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-12-07",
+          "ref": "#212",
+          "tage_ueberfaellig": 2,
+          "titel": "prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md",
+          "zeile": "365"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 2 Tagen: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md",
+        "rule": "wiedervorlage_2026-12-07_prevclose_entry_suspect_marker_drei_offe",
+        "severity": "warn"
+      },
+      {
+        "detail": {
+          "faellig_am": "2026-12-07",
+          "ref": "#194, #190, #158, #160, #162, #199",
+          "tage_ueberfaellig": 2,
+          "titel": "Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte)",
+          "zeile": "364"
+        },
+        "market": null,
+        "message": "⏰ Überfällig seit 2 Tagen: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte)",
+        "rule": "wiedervorlage_2026-12-07_score_review_schatten_score_auswertung_p",
+        "severity": "warn"
+      }
+    ],
+    "heartbeat": false,
+    "push_gated": null,
+    "pushed": false,
+    "status": "warn",
+    "thresholds": {
+      "agent_min_ok": 5,
+      "bar_lag_crit": 2,
+      "max_dead_delta": 3,
+      "max_fetch_error_pct": 10.0,
+      "min_candidates": 3,
+      "warn_repeat_runs": 3
+    }
+  },
   "markets": {
     "DE": {
       "candidates": [
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Alternation ist nicht beobachtet worden — das ist ein klassisches Elliott-Warnsignal. W3 zeigt mit 1,25× das Volumen von W1 nur schwache Impulscharakteristik, und W4 mit 0,95× des W3-Volumens wirkt ebenfalls gedämpft. Die W2-Retracement von 45,2% liegt nahe der 50%-Marke, was auf eine flache oder komplexe Korrektur hindeutet und die Impulsintegrität anzweifelt.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W4 abgeschlossen) und erwartet W5 nach oben in die Zone 334,82–349,60. Der aktuelle Kurs bei 318,20 liegt unterhalb dieser Zielzone, was ein Long-Setup am Ende von W4 darstellen soll.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 273.7,
@@ -25,6 +126,7 @@
               "low": 367.6
             }
           },
+          "appearance_count": 2,
           "atr_14": 6.1429,
           "change_abs": -0.1,
           "change_pct": -0.0314,
@@ -165,8 +267,16 @@
           "vol_ratio_w4_w3": 0.9543
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Der aktuelle Kurs (648,5) liegt bereits deutlich unter der unteren Zielzone (695,5), was bedeutet, dass W3 entweder bereits laufen müsste oder die W2-Markierung fehlerhaft ist. Zudem ist nur eine valide Zählung vorhanden (valide_zaehlungen_v2: 1), was auf geringe Bestätigung hindeutet.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3 als nächste Bewegung identifiziert. Das Ziel liegt zwischen 695,5 und 752,356, wobei die obere Grenze der Extension entspricht.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 1,
           "atr_14": 12.5714,
           "change_abs": 3.0,
           "change_pct": 0.4648,
@@ -296,8 +406,16 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "Das Volumen in W2 beträgt nur 85 % des W1-Volumens — für eine klassische Welle 2 ist das schwach und deutet auf mangelnde Überzeugung hin. Zudem liegt die aktuelle Tagesveränderung bei −0,11 %, was keine Dynamik für einen W3-Start signalisiert.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, in dem Welle 3 die Zielzone 28,18–29,50 ansteuern soll. Die Invalidierung liegt bei 24,98, was einen Risikopuffer von etwa 8,8 % unter dem aktuellen Kurs (27,39) bietet.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 1,
           "atr_14": 0.4936,
           "change_abs": -0.03,
           "change_pct": -0.1094,
@@ -428,8 +546,16 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 beträgt nur 72 % von W1 — das ist schwach für eine korrekte Korrektur und deutet auf mangelnde Überzeugung hin. Zudem liegt der aktuelle Kurs (39,90) bereits unterhalb der unteren Zielzone (43,85), was die Zählung in Echtzeit bereits widerlegt oder zumindest stark in Frage stellt.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3-Fortsetzung annimmt. Das Ziel liegt zwischen 43,85 und 48,95, die Invalidierung bei 31,65.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 1,
           "atr_14": 1.3714,
           "change_abs": 0.8,
           "change_pct": 2.046,
@@ -635,8 +761,16 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "Das W2-zu-W1-Volumen liegt bei 0,97 — also praktisch gleichauf. Elliott-Impulse zeigen typischerweise in W3 ein deutlich höheres Volumen als in W2; diese Schwäche ist ein Warnsignal für die Impulskraft. Zudem liegt die Invalidierung bei 57,3 € sehr weit entfernt (14,5 % unter aktuellem Kurs), was eine breite Fehlertoleranz signalisiert und die Zählung weniger präzise macht.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 bei 66,8 € wird ein Impuls erwartet, der in Welle 3 anläuft und die Zielzone 76,8–85,1 € ansteuert. Die Extension deutet auf ein mögliches Ziel bis 98,56 € hin, falls sich der Impuls vollständig entfaltet.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 3,
           "atr_14": 1.5607,
           "change_abs": 0.35,
           "change_pct": 0.5267,
@@ -766,6 +900,13 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "W4 mit 24,71% Retracement ist für einen Impuls ungewöhnlich tief und nähert sich der kritischen Grenze zur Überlappung mit W1; die alternative Zählung (W2-Ende statt W4-Ende) ist strukturell gleichberechtigt, solange W3 nicht validiert ist. Mit nur 2 validen Zählungen v2 und score 72,02 bleibt die Konfidenz moderat.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W5) mit W4-Ende bei 89,0€ und erwartet nun W5 aufwärts in die Zone 90,27–93,08€. Alternation ist vorhanden (W2: 15,76% vs. W4: 24,71% Retracement), und W3 zeigt mit Faktor 1,59 deutlich höheres Volumen als W1.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 77.86,
@@ -785,6 +926,7 @@
               "low": 96.16
             }
           },
+          "appearance_count": 1,
           "atr_14": 1.2771,
           "change_abs": -0.26,
           "change_pct": -0.2913,
@@ -924,8 +1066,16 @@
           "vol_ratio_w4_w3": 1.002
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 0,77 — deutlich unter 1,0. Das signalisiert schwache Verkaufsintensität in der Korrektur und widerspricht der Überzeugungskraft eines klassischen Impuls-Setups. Zudem liegt nur 1 validierte Zählung vor, während 3 alternative Erscheinungen existieren — das deutet auf erhebliche Mehrdeutigkeit hin.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Korrektur beendet sein soll und Welle 3 ansteht. Die Zielzone liegt bei 102,68–107,72, die Invalidierung bei 89,80.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 3,
           "atr_14": 1.5843,
           "change_abs": 0.04,
           "change_pct": 0.0404,
@@ -1056,6 +1206,13 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 (0,79x von W1) ist schwach für eine klassische Korrektur und deutet auf mangelnde Überzeugung hin. Gleichzeitig existiert eine gleichgewichtige Alternative (A-B-C-Korrektur), was die Mehrdeutigkeit der aktuellen Struktur unterstreicht — bei nur 2 validen Zählungen insgesamt ist die Konfidenz niedrig.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung interpretiert die aktuelle Position als Ende der Welle 2 eines Impulses, mit Erwartung einer Welle 3 nach oben. Die Zielzone liegt bei 22,1–24,03, die Invalidierung bei 18,08.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": {
             "count_label": "Korrektur läuft · A-B (C erwartet)",
@@ -1064,6 +1221,7 @@
             "score_heuristic": null,
             "target_zone": null
           },
+          "appearance_count": 1,
           "atr_14": 0.4221,
           "change_abs": -0.05,
           "change_pct": -0.2451,
@@ -2349,7 +2507,7 @@
           }
         ],
         "bar_lag_session_days": 1,
-        "bar_lag_trading_days": 1,
+        "bar_lag_trading_days": 2,
         "dead_tickers": [],
         "dropped_bar_dates": {
           "2026-12-08": 115
@@ -2357,7 +2515,7 @@
         "dropped_bars": 115,
         "dropped_last_row": 115,
         "dropped_mid_row": 0,
-        "expected_bar_date": "2026-12-08",
+        "expected_bar_date": "2026-12-09",
         "higher_degree_count": 1,
         "invalid_volume_bars": 0,
         "last_bar_date": "2026-12-07",
@@ -2396,6 +2554,13 @@
     "US": {
       "candidates": [
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Alternation ist nicht vorhanden (beide Korrektionen W2 und W4 liegen bei ~36%), und W3 zeigt mit 0,71 des W1-Volumens deutlich schwächeres Volumen als typisch für einen starken dritten Impuls. Die Alternative (W3 erwartet statt W5) ist gleichberechtigt dokumentiert, was auf Mehrdeutigkeit hindeutet. Die Invalidierung liegt nur 3,68 Punkte unter dem aktuellen Kurs — ein sehr enges Risiko für eine fünfteilige Struktur.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung identifiziert einen vollständigen Impuls (W1–W5) mit dem aktuellen Kurs (75,96) am Ende von W4. W5 wird erwartet und soll in die Zone 77,44–79,62 führen. Das Setup wird als Long-Einstieg am Ende einer Korrektur interpretiert.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 70.21,
@@ -2415,6 +2580,7 @@
               "low": 79.75
             }
           },
+          "appearance_count": 1,
           "atr_14": 1.0736,
           "change_abs": -0.34,
           "change_pct": -0.4456,
@@ -2553,6 +2719,13 @@
           "vol_ratio_w4_w3": 0.8077
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Alternation ist nicht beobachtet worden — W2 und W4 zeigen mit 39.45% und 41.15% nahezu identische Retracements, was gegen die Elliott-Regel spricht. Das W3/W1-Volumen (1.0097) und W4/W3-Volumen (0.9822) sind praktisch gleich, was auf schwache innere Struktur hindeutet. Die Alternative (W2-Ende statt W4-Ende) existiert parallel und wird vom System selbst als plausibel eingestuft.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung identifiziert einen vollständigen Impuls (W1–W5) mit dem aktuellen Kurs (1084.41) am Ende von W4. W5 wird erwartet und soll in die Zone 1153.54–1220.84 laufen. Die Extension liegt bei 1140.57–1199.80.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 959.7213,
@@ -2572,6 +2745,7 @@
               "low": 1189.0339
             }
           },
+          "appearance_count": 3,
           "atr_14": 22.6648,
           "change_abs": 4.3101,
           "change_pct": 0.399,
@@ -2610,7 +2784,7 @@
               "date": "2026-08-20",
               "index": 424,
               "kind": "L",
-              "price": 837.1279
+              "price": 837.128
             },
             {
               "date": "2026-09-02",
@@ -2710,9 +2884,17 @@
           "vol_ratio_w4_w3": 0.9822
         },
         {
+          "agent_comment": {
+            "concern_level": "low",
+            "gegenargument": "Das W2-zu-W1-Volumen liegt bei 0,94 — also unter 1,0 — was auf schwache Rückkaufkraft in der Korrektur hindeutet und die Impulskraft des Setup schwächt. Zudem ist nur 1 valide Zählung in der Pipeline vorhanden, was auf geringe Bestätigung durch alternative Szenarien deutet.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung identifiziert einen Impuls (W1–W5) mit W2-Abschluss bei 146.05. W3 wird erwartet; die Zielzone liegt bei 155–166, wobei 166 als 52-Wochen-Hoch konfluiert. Invalidierung bei 128.77.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 3.6867,
+          "appearance_count": 1,
+          "atr_14": 3.6864,
           "change_abs": -0.36,
           "change_pct": -0.2459,
           "chart_points": [
@@ -2720,7 +2902,7 @@
               "date": "2026-06-26",
               "index": 386,
               "kind": "H",
-              "price": 144.0092
+              "price": 144.0093
             },
             {
               "date": "2026-07-08",
@@ -2842,6 +3024,13 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "W4 zeigt einen Retracement von 56,08 % — das ist ungewöhnlich tief für eine vierte Welle und nähert sich dem kritischen Bereich, wo die Impulsstruktur fragwürdig wird. Gleichzeitig existiert eine alternative Zählung (W2-Ende statt W4-Ende), die mit denselben Daten konkurriert; das deutet auf erhebliche Mehrdeutigkeit hin. Das W3-Volumen (1,21× W1) ist schwach für eine Impulswelle.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Die Zählung sieht einen vollständigen Impuls (W1–W4 abgeschlossen) mit W5 als nächste Bewegung. Der aktuelle Kurs bei 432,09 liegt am Ende von W4, die Zielzone für W5 reicht von 453,04 bis 481,72.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": {
             "count_label": "Impuls 1–5 · Long-Setup am Ende W2 (W3 erwartet)",
             "invalidation_price": 389.5612,
@@ -2861,7 +3050,8 @@
               "low": 445.5233
             }
           },
-          "atr_14": 7.9243,
+          "appearance_count": 1,
+          "atr_14": 7.9315,
           "change_abs": 6.27,
           "change_pct": 1.4725,
           "chart_points": [
@@ -2881,7 +3071,7 @@
               "date": "2026-07-07",
               "index": 392,
               "kind": "H",
-              "price": 379.3266
+              "price": 379.3265
             },
             {
               "date": "2026-07-13",
@@ -3001,6 +3191,13 @@
           "vol_ratio_w4_w3": 0.84
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 übersteigt W1 nur marginal (1,032×), was für eine klassische Impuls-W2 schwach wirkt. Die Alternative wird gleichzeitig als valide geführt (2 valide Zählungen), was die Mehrdeutigkeit der aktuellen Struktur unterstreicht und die Sicherheit der Hauptzählung relativiert.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 bei 267.84 wird ein Impuls mit Welle 3 erwartet; die Zielzone liegt bei 302–326, Invalidierung bei 247.38. Parallel existiert eine Alternative: die aktuelle Phase könnte bereits eine Korrektur A-B sein, mit Welle C noch ausstehend.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": {
             "count_label": "Korrektur läuft · A-B (C erwartet)",
@@ -3009,7 +3206,8 @@
             "score_heuristic": null,
             "target_zone": null
           },
-          "atr_14": 5.9976,
+          "appearance_count": 4,
+          "atr_14": 5.9977,
           "change_abs": -0.07,
           "change_pct": -0.0261,
           "chart_points": [
@@ -3136,7 +3334,7 @@
                 "date": "2024-08-26",
                 "index": 403,
                 "kind": "H",
-                "price": 156.3458
+                "price": 156.3457
               },
               {
                 "date": "2025-01-06",
@@ -3148,7 +3346,7 @@
                 "date": "2025-03-03",
                 "index": 430,
                 "kind": "H",
-                "price": 159.6567
+                "price": 159.6568
               },
               {
                 "date": "2025-06-16",
@@ -3241,8 +3439,16 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 beträgt nur 75,1% von W1 — bei einem echten Impuls sollte W2 typischerweise ähnliches oder höheres Volumen zeigen. Zudem liegt der aktuelle Kurs (334,71) bereits deutlich über der unteren Zielzone (366,73 ist höher), was die Logik des ‚am Ende W2' schwächt. Die Invalidierung bei 285,64 ist sehr weit entfernt und bietet wenig Schutz.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Korrektur beendet sein soll und Welle 3 ansteht. Das Ziel liegt zwischen 366,73 und 402,02, mit Konfluenz zum 52-Wochen-Hoch und runden Niveaus.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 2,
           "atr_14": 9.3479,
           "change_abs": 2.1,
           "change_pct": 0.6314,
@@ -3372,8 +3578,16 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das W2-zu-W1-Volumen beträgt nur 72 %, deutlich unter der Norm von mindestens 90–100 % für eine glaubwürdige Korrektur. Das schwache Volumen in W2 schwächt die Struktur und erhöht das Risiko einer Fehlzählung erheblich.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "Nach Welle 2 wird ein Long-Setup erwartet, weil die Zählung einen Impuls 1–5 mit W3 als nächste Bewegung identifiziert. Die Zielzone liegt bei 213–234, die Invalidierung bei 161.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
+          "appearance_count": 1,
           "atr_14": 4.4243,
           "change_abs": -2.08,
           "change_pct": -1.1015,
@@ -3502,9 +3716,17 @@
           "vol_ratio_w4_w3": null
         },
         {
+          "agent_comment": {
+            "concern_level": "high",
+            "gegenargument": "Das Volumen in W2 liegt bei 89,95 % von W1 — das ist schwach für eine klassische Korrektur und deutet auf mangelnde Verkaufsdruck hin. Zudem ist nur 1 valide Zählung vorhanden und top5_erscheinungen=1 signalisiert geringe Bestätigung durch alternative Muster.",
+            "generated_at": "2026-12-09T07:08:16Z",
+            "lesart": "GD befindet sich nach Welle 2 in einem Impuls und erwartet eine Welle 3 nach oben. Die Zielzone liegt bei 390,94–421,50, mit Extension bis 470,95. Invalidierung unterhalb 325,06.",
+            "model": "claude-haiku-4-5-20251001"
+          },
           "alt_count": null,
           "alt_count_v2": null,
-          "atr_14": 7.1411,
+          "appearance_count": 1,
+          "atr_14": 7.1414,
           "change_abs": 4.41,
           "change_pct": 1.1838,
           "chart_points": [
@@ -3637,7 +3859,7 @@
       "diag": {
         "bad_bar_tickers": [],
         "bar_lag_session_days": 0,
-        "bar_lag_trading_days": 0,
+        "bar_lag_trading_days": 1,
         "dead_tickers": [
           {
             "reason": "empty_data",
@@ -3656,7 +3878,7 @@
         "dropped_bars": 0,
         "dropped_last_row": 0,
         "dropped_mid_row": 0,
-        "expected_bar_date": "2026-12-08",
+        "expected_bar_date": "2026-12-09",
         "higher_degree_count": 1,
         "invalid_volume_bars": 0,
         "last_bar_date": "2026-12-08",
@@ -3693,9 +3915,14 @@
       "universe_size": 236
     }
   },
-  "mode": "report_only",
-  "run_timestamp_utc": "2026-12-08T23:00:14Z",
+  "run_timestamp_utc": "2026-12-09T07:08:16Z",
   "schema_version": 1,
+  "validation": {
+    "collected": 345,
+    "eval_min_n": 100,
+    "evaluable": 304,
+    "matured": 310
+  },
   "watchlist": {
     "diag": {
       "error": 0,
@@ -3704,7 +3931,7 @@
     },
     "entries": [
       {
-        "atr_14": 32.7821,
+        "atr_14": 32.7836,
         "change_abs": 7.85,
         "change_pct": 2.3493,
         "chart_points": [
@@ -3832,7 +4059,7 @@
               "invalidation_price": 31.4566,
               "score_heuristic": 72.42,
               "target_zone": {
-                "high": 255.9724,
+                "high": 255.9723,
                 "low": 192.1747
               }
             },
@@ -3842,7 +4069,7 @@
               "kind": "impulse",
               "score_heuristic": 72.42,
               "target_zone": {
-                "high": 255.9724,
+                "high": 255.9723,
                 "low": 192.1747
               }
             },
