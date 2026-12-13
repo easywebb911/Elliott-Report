@@ -1,0 +1,67 @@
+# Kursbasis mit Eröffnungskursen für die Edge-in-R-Messung (13.12.2026).
+#
+# NUR MANUELL. Holt Open/High/Low/Close für das ganze Universum (config.MARKETS,
+# 2 Jahre, auto_adjust wie evaluate.py) per scripts/edge_r_zufall.py und meldet
+# im Log AUSSCHLIESSLICH die Abdeckung (Ticker mit/ohne Kurse, fehlende Opens
+# je Markt, Fälle mit berechenbarem Einstieg, Zufalls-Kandidaten je Tag).
+# KEINE Ergebnis-Kennzahl — der Auswertungsmodus wird hier nie aufgerufen.
+# Die Kursbasis liegt nur als Artefakt bereit, nichts wird committet.
+name: Edge-R Kursbasis (manuell)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edge-r-kurse
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Kursdatei AUSSERHALB des Repos (RUNNER_TEMP) — das Skript verweigert
+      # jeden Pfad im Repo.
+      - name: Kursbasis holen (Open/High/Low/Close)
+        run: |
+          python scripts/edge_r_zufall.py --kurse-holen --kurse "$RUNNER_TEMP/edge_r_kurse.json"
+
+      - name: Abdeckung (nur Zahlen zur Datenlage, kein Ergebnis)
+        run: |
+          python scripts/edge_r_zufall.py --abdeckung --kurse "$RUNNER_TEMP/edge_r_kurse.json"
+
+      - name: Kursbasis als Artefakt behalten
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edge-r-kurse
+          path: ${{ runner.temp }}/edge_r_kurse.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Beweis — nichts ins Repo geschrieben
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Dieser Lauf hat Repo-Dateien verändert:"
+            git status --porcelain
+            exit 1
+          fi
+          echo "Arbeitsbaum sauber — keine Repo-Datei angefasst."
