@@ -330,3 +330,39 @@ def test_workflow_schreibt_nie_und_wertet_nie_aus():
     aufrufe = [z for z in WF_CODE.splitlines() if "edge_r_zufall.py" in z]
     assert aufrufe and all(("--kurse-holen" in z) or ("--abdeckung" in z) for z in aufrufe)
     assert all("$RUNNER_TEMP" in z for z in aufrufe)
+
+
+# ---------------------------------------------------------------------------
+# Kursabruf — MultiIndex-Spalten (Lehre aus evaluate._close_spalte), offline
+# ---------------------------------------------------------------------------
+def test_kurse_holen_multiindex_und_nan_zeile(tmp_path, monkeypatch):
+    """yfinance liefert Spalten als MultiIndex (Feld, Ticker). Erwartet:
+    Open/Close je Tag richtig zugeordnet, Zeile mit NaN-Schluss verworfen,
+    fehlender Open als None, Ticker ohne Daten in ticker_ohne_kurse."""
+    import types
+    import pandas as pd
+    import config
+
+    idx = pd.to_datetime(["2026-03-02", "2026-03-03", "2026-03-04"])
+
+    def _download(t, **kw):
+        if t == "LEER":
+            return pd.DataFrame()
+        spalten = pd.MultiIndex.from_tuples(
+            [(f, t) for f in ("Close", "High", "Low", "Open", "Volume")])
+        werte = [[10.0, 11.0, 9.0, 9.5, 100],
+                 [float("nan"), 12.0, 10.0, 10.5, 100],
+                 [12.0, 13.0, 11.0, float("nan"), 100]]
+        return pd.DataFrame(werte, index=idx, columns=spalten)
+
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(download=_download))
+    monkeypatch.setattr(config, "MARKETS", {"US": {"label": "x", "universe": ["AAA", "LEER"]}})
+    ziel = tmp_path / "k.json"
+    p = er.kurse_holen(ziel)
+    k = p["kurse"]["AAA"]
+    assert k["markt"] == "US"
+    assert k["dates"] == ["2026-03-02", "2026-03-04"]
+    assert k["closes"] == [10.0, 12.0]
+    assert k["opens"] == [9.5, None]
+    assert p["ticker_ohne_kurse"] == ["LEER"]
+    assert ziel.exists()
