@@ -69,6 +69,17 @@ JAHRE = 2                     # Kurshistorie beim Abruf
 BOOTSTRAP_ZIEHUNGEN = 10_000
 CI_NIVEAU = 0.975
 
+# H-EDGE-1 — Präregistrierung (docs/validation_registry.md, Abschnitt
+# „H-EDGE-1"). Per Test gegen die Registry gepinnt; Änderung nur per
+# neuer, datierter Easy-Entscheidung.
+H_EDGE_1 = {
+    "stichtag_utc": "2026-12-15T00:00:00Z",  # nur Records mit created_utc >= Stichtag
+    "schwelle_r": 0.3,                        # Mittel(Setup-R − Zufall-R) >= 0,3 R
+    "t_min": 3.0,                             # t > 3
+    "n_min": 150,                             # rechenbare Fälle für die Auswertung
+    "spaetestens": "2027-06-30",              # sonst bei n < 150: nicht entscheidbar
+}
+
 # Sitzungs-Eröffnung je Markt (Ortszeit) — dieselben Werte wie in_session.py.
 _TZ = {"US": "America/New_York", "DE": "Europe/Berlin"}
 
@@ -306,6 +317,18 @@ def kennzahlen(ok: Sequence[Dict]) -> Dict:
             "untergrenze_ticker_block": unter, "p_einseitig": p}
 
 
+def verdikt_h_edge_1(k: Dict) -> str:
+    """Vorab festgelegtes Urteil H-EDGE-1: bestanden nur, wenn ALLE drei
+    gelten — Mittel >= Schwelle, t > t_min, Ticker-Block-Untergrenze > 0.
+    Bei n < n_min: „nicht entscheidbar"."""
+    if k.get("n", 0) < H_EDGE_1["n_min"]:
+        return "nicht entscheidbar"
+    ok = (k["mittel_diff"] >= H_EDGE_1["schwelle_r"]
+          and k["t"] > H_EDGE_1["t_min"]
+          and k["untergrenze_ticker_block"] > 0)
+    return "bestanden" if ok else "nicht bestanden"
+
+
 def holm(pwerte: Dict[str, float], alpha: float = 0.05) -> Dict[str, Dict]:
     """Holm über mehrere Hypothesen — WIEDERVERWENDET aus evaluate.holm."""
     import evaluate as ev  # noqa: PLC0415 — nur lesend
@@ -401,7 +424,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--quelle", default="sammlung", choices=sorted(FALL_QUELLEN))
     ap.add_argument("--ab-datum", default=None, help="nur Fälle mit created_utc ab JJJJ-MM-TT")
     ap.add_argument("--out", default=None, help="Bericht zusätzlich hierhin (außerhalb des Repos)")
+    ap.add_argument("--heute", default=None, help="Datum JJJJ-MM-TT statt der echten Uhr (Tests)")
     a = ap.parse_args(argv)
+
+    # H-EDGE-1: --auswerten nur ab dem Stichtag (nie auf Altfällen).
+    stichtag_tag = H_EDGE_1["stichtag_utc"][:10]
+    if a.auswerten:
+        if a.ab_datum is None:
+            a.ab_datum = stichtag_tag
+        elif a.ab_datum < stichtag_tag:
+            print(f"[edge_r_zufall] VERWEIGERT: --auswerten nur ab Stichtag "
+                  f"{stichtag_tag} (H-EDGE-1), nicht ab {a.ab_datum}.", file=sys.stderr)
+            return 2
 
     for name, pfad in (("--out", a.out), ("--kurse", a.kurse if a.kurse_holen else None)):
         if pfad and pfad_verboten(Path(pfad)):
@@ -421,8 +455,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         text = json.dumps(abdeckung(faelle, kurse), ensure_ascii=False, indent=1)
     else:
         ok = [r for r in (berechne_fall(f, kurse) for f in faelle) if r["status"] == "ok"]
-        text = json.dumps(kennzahlen(ok) if len(ok) > 1 else {"n": len(ok)},
-                          ensure_ascii=False, indent=1)
+        heute = a.heute or _dt.date.today().isoformat()
+        if len(ok) < H_EDGE_1["n_min"] and heute < H_EDGE_1["spaetestens"]:
+            # Keine Zwischenblicke: vor n_min und vor dem Stichtag nur zählen.
+            text = json.dumps({"n_rechenbar": len(ok), "hinweis":
+                               f"Auswertung erst ab n >= {H_EDGE_1['n_min']} "
+                               f"oder am {H_EDGE_1['spaetestens']} (H-EDGE-1)"},
+                              ensure_ascii=False, indent=1)
+        else:
+            k = kennzahlen(ok) if len(ok) > 1 else {"n": len(ok)}
+            k["verdikt_h_edge_1"] = verdikt_h_edge_1(k)
+            text = json.dumps(k, ensure_ascii=False, indent=1)
     print(text)
     if a.out:
         Path(a.out).write_text(text, encoding="utf-8")

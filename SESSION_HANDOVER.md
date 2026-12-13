@@ -363,6 +363,8 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2026-11-24 | status: offen | titel: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen) | ref: #198
 - faellig_am: 2026-12-07 | status: offen | titel: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte) | ref: #194, #190, #158, #160, #162, #199
 - faellig_am: 2026-12-07 | status: offen | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
+- faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-1 monatlich nur zählen: rechenbare Fälle ab 15.12.2026 per scripts/edge_r_zufall.py --abdeckung --ab-datum 2026-12-15 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-1
+- faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-1 auswerten bei n≥150 rechenbaren Fällen, spätestens 30.06.2027 (Kursbasis nach dem Auswertungstag neu holen, dann einmalig --auswerten); bis dahin monatlich nur zählen | ref: H-EDGE-1
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -2425,6 +2427,23 @@ Beleg = Abschnitt 3.)
   (5) Beide Fassungen der Sperre (Abschnitt 4, Eintrag 03.10.2026 #162,
   und der Eintrag zu `evaluate_nicht_invalidiert.py`) verweisen hierher;
   ihr Text bleibt stehen.
+- **13.12.2026 — Easy-Entscheid: Präregistrierung H-EDGE-1 (Edge in R gegen
+  Zufalls-Einstieg).** Wortlaut und alle Regeln in `docs/validation_registry.md`,
+  Abschnitt „13.12.2026 — Präregistrierung H-EDGE-1"; Skript
+  `scripts/edge_r_zufall.py` (#222), Prüfsumme und Konstanten per
+  `tests/test_h_edge_1_praereg.py` festgenagelt. Kern: Fälle ab
+  2026-12-15T00:00Z; bestanden nur bei Mittel(Setup-R − Zufall-R) ≥ 0,3 R UND
+  t > 3 UND Ticker-Block-Untergrenze > 0; einmalig bei n = 150 rechenbaren
+  Fällen, spätestens 30.06.2027, sonst „nicht entscheidbar". **Keine
+  Zwischenblicke** — bis dahin nur zählen (`--abdeckung`); `--auswerten`
+  verweigert Altfälle und gibt vor n = 150 nur die Anzahl aus. Lauf #1 der
+  Kursbasis (run 49124851723): 352/353 Ticker mit Kursen (HAB.DE fehlt),
+  0 fehlende Eröffnungskurse, 306 von 354 Altfällen technisch rechenbar
+  (nur Technikprobe, keine Ergebnisse angesehen); die 18 „unlogischen"
+  Fälle sind alle Signal-Fehler (13× Stopp ≥ Signalkurs, 5× Ziel ≤
+  Signalkurs). **Offen, Easy-Entscheid:** Status `open_fehlt` und
+  `zufall_nicht_rechenbar` (je 0 in Lauf #1) als Ausschluss zulassen?
+  Zweite Hypothese (Vergleichsregel) folgt mit eigenem Stichtag.
 
 ---
 
