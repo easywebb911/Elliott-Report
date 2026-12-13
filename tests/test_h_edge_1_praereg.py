@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import edge_r_zufall as er  # noqa: E402
 
-SHA_EDGE = "2a7e6ad54868c67820b06716db960bf1cec5fa8e5dc5a191f2da9b2eb0383ebc"
+SHA_EDGE = "76c26d308fdfff31722e95953f80b1ab52884353cd29f9d30b004c48a18fd150"
 
 REG = (ROOT / "docs/validation_registry.md").read_text(encoding="utf-8")
 ABSCHNITT = REG[REG.index("### 13.12.2026 — Präregistrierung H-EDGE-1"):]
@@ -120,4 +120,12 @@ def test_auswerten_am_stichtag_mit_zu_wenig_faellen(tmp_path, capsys):
     rc = er.main(["--auswerten", "--kurse", str(kurse), "--sammlung", str(sammlung),
                   "--heute", "2027-06-30"])
     aus = json.loads(capsys.readouterr().out)
-    assert rc == 0 and aus["verdikt_h_edge_1"] == "nicht entscheidbar"
+    assert rc == 0 and aus == {"n_rechenbar": 0, "verdikt_h_edge_1": "nicht entscheidbar"}
+
+
+def test_auswerten_verweigert_spaeteres_ab_datum(tmp_path):
+    """Guardian N2: keine Teilmenge per späterem Startdatum."""
+    kurse, sammlung = _dateien(tmp_path)
+    rc = er.main(["--auswerten", "--kurse", str(kurse), "--sammlung", str(sammlung),
+                  "--ab-datum", "2027-01-01"])
+    assert rc == 2

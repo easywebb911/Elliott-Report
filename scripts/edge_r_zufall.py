@@ -146,13 +146,16 @@ def simuliere(opens: Sequence[Optional[float]], closes: Sequence[float],
     einstieg = opens[start] if start < len(opens) else None
     if not _finite(einstieg) or einstieg <= 0:
         return None
+    # Reife ZUERST (H-EDGE-1, Guardian N1): ohne vollen Horizont ist JEDER
+    # Fall „zu jung" — auch einer mit Kurslücke —, damit nie nach Ausgang
+    # ausgewählt wird. Gilt symmetrisch für Setup und Zufall.
+    ende = start + HORIZONT_TAGE
+    if ende > len(closes):
+        return None
     if einstieg <= stopp:
         return einstieg, einstieg, "luecke_stopp"
     if einstieg >= ziel:
         return einstieg, einstieg, "luecke_ziel"
-    ende = start + HORIZONT_TAGE
-    if ende > len(closes):
-        return None
     for i in range(start, ende):
         c = closes[i]
         if not _finite(c):
@@ -432,9 +435,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if a.auswerten:
         if a.ab_datum is None:
             a.ab_datum = stichtag_tag
-        elif a.ab_datum < stichtag_tag:
-            print(f"[edge_r_zufall] VERWEIGERT: --auswerten nur ab Stichtag "
-                  f"{stichtag_tag} (H-EDGE-1), nicht ab {a.ab_datum}.", file=sys.stderr)
+        elif a.ab_datum != stichtag_tag:
+            print(f"[edge_r_zufall] VERWEIGERT: --auswerten nur mit --ab-datum "
+                  f"{stichtag_tag} (H-EDGE-1), nicht {a.ab_datum}.", file=sys.stderr)
             return 2
 
     for name, pfad in (("--out", a.out), ("--kurse", a.kurse if a.kurse_holen else None)):
@@ -462,8 +465,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                                f"Auswertung erst ab n >= {H_EDGE_1['n_min']} "
                                f"oder am {H_EDGE_1['spaetestens']} (H-EDGE-1)"},
                               ensure_ascii=False, indent=1)
+        elif len(ok) < H_EDGE_1["n_min"]:
+            # Stichtag erreicht, aber zu wenige Fälle: nur Anzahl + Urteil.
+            text = json.dumps({"n_rechenbar": len(ok),
+                               "verdikt_h_edge_1": "nicht entscheidbar"},
+                              ensure_ascii=False, indent=1)
         else:
-            k = kennzahlen(ok) if len(ok) > 1 else {"n": len(ok)}
+            k = kennzahlen(ok)
             k["verdikt_h_edge_1"] = verdikt_h_edge_1(k)
             text = json.dumps(k, ensure_ascii=False, indent=1)
     print(text)

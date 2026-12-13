@@ -3297,7 +3297,10 @@ und Konstanten sind per Test festgenagelt
   selben Tag = Invalidierung; Ausstieg zum Schlusskurs dieses Tages.
   Eröffnung schon ≤ Stopp bzw. ≥ Ziel → Ausstieg zur Eröffnung. Sonst
   Schlusskurs am 10. Handelstag ab Einstieg (Einstiegstag = Tag 1,
-  `HORIZONT_TAGE = 10`) — `simuliere`. Keine pauschalen −1 R.
+  `HORIZONT_TAGE = 10`) — `simuliere`. Keine pauschalen −1 R. Ein Fall
+  wird nur gerechnet, wenn der volle 10-Tage-Horizont in der Kursreihe
+  vorliegt — auch bei Kurslücke oder frühem Ausstieg (keine Auswahl nach
+  Ausgang); gleich für Setup und Zufall.
 - **R:** (Ausstieg − Einstieg − Kosten) ÷ (Einstieg − Stopp); bei Lücke
   unter den Stopp (Nenner ≤ 0) gilt das Plan-Risiko des Records
   (`entry_close` − Stopp) — `r_wert`.
@@ -3318,14 +3321,21 @@ und Konstanten sind per Test festgenagelt
      0,975, Seed 20260728).
 - **Auswertung einmalig** bei **150 rechenbaren Fällen** (`n_min`),
   spätestens am **30.06.2027** (`spaetestens`); bei n < 150 am Stichtag:
-  **„nicht entscheidbar"**. Keine Zwischenblicke: vor n = 150 und vor dem
-  30.06.2027 gibt `--auswerten` nur die Anzahl aus (im Skript erzwungen).
-  Erlaubt ist nur das Zählen rechenbarer Fälle (`--abdeckung`).
+  **„nicht entscheidbar"** (dann gibt das Skript nur Anzahl und Urteil aus,
+  keine Kennzahl). Keine Zwischenblicke: vor n = 150 und vor dem
+  30.06.2027 gibt `--auswerten` nur die Anzahl aus (im Skript erzwungen;
+  `--ab-datum` muss genau der Stichtag sein). Erlaubt ist nur das Zählen
+  rechenbarer Fälle (`--abdeckung`). Gerechnet werden ALLE rechenbaren
+  Fälle ab Stichtag bis zum Auswertungstag (nicht nur die ersten 150).
+  „Einmalig" ist Verfahrensregel: Es gilt der erste vollständige Lauf nach
+  dem Auswertungstag; jeder weitere Lauf ist nur Kontrolle, kein neues
+  Urteil. Die Sperren lassen sich bewusst umgehen (`--heute`, eigene
+  Sammlungsdatei) — das ist ein Verstoß gegen diese Festlegung, kein Weg.
 - **Kursbasis** für die Auswertung NACH dem Auswertungstag neu holen
   (Workflow `edge_r_kurse.yml`), Prüfsumme des Artefakts festhalten.
 - **Feste Ausschlüsse** (Status im Skript, `berechne_fall`): Ticker ohne
   Kurse (`keine_kurse`), zu jung — weniger als 10 Kurstage ab Einstieg
-  (`nicht_reif`), kein Kurstag nach Anlage (`kein_einstiegstag`), kein
+  oder ein fehlender Schlusskurs im Horizont (`nicht_reif`), kein Kurstag nach Anlage (`kein_einstiegstag`), kein
   Zufalls-Kandidat (`keine_zufalls_kandidaten`), unlogisches Signal: Stopp ≥
   Signalkurs oder Ziel ≤ Signalkurs (`geometrie_ungueltig`). Sonst nichts.
   **Offen, Easy-Entscheid:** das Skript kennt zusätzlich `open_fehlt`
@@ -3345,8 +3355,11 @@ als Technikprobe (Abdeckung); ihre Ergebnisse wurden nicht angesehen.
 weitere Nutzung entscheidet Easy.
 
 **Zweite Hypothese:** Die Vergleichsregel „starke Aktie + Rücksetzer" folgt
-mit eigenem Stichtag und eigener Präregistrierung. Ob dann Holm über beide
-Hypothesen gilt (`holm` im Skript vorbereitet), wird dort festgelegt.
+mit eigenem Stichtag und eigener Präregistrierung. Das Urteil zu H-EDGE-1
+gilt unabhängig davon und wird nachträglich nicht verschärft; eine
+Holm-Korrektur über beide (`holm` im Skript vorbereitet) erscheint höchstens
+als zusätzliche, getrennt beschriftete Zeile. Der einseitige
+Bootstrap-p-Wert (`p_einseitig`) fließt nicht ins Urteil ein.
 
 **Festgenagelt:** SHA256 von `scripts/edge_r_zufall.py` zum Zeitpunkt dieser
-Festlegung: `2a7e6ad54868c67820b06716db960bf1cec5fa8e5dc5a191f2da9b2eb0383ebc`.
+Festlegung: `76c26d308fdfff31722e95953f80b1ab52884353cd29f9d30b004c48a18fd150`.

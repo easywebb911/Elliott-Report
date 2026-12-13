@@ -366,3 +366,12 @@ def test_kurse_holen_multiindex_und_nan_zeile(tmp_path, monkeypatch):
     assert k["opens"] == [9.5, None]
     assert p["ticker_ohne_kurse"] == ["LEER"]
     assert ziel.exists()
+
+
+def test_zu_junger_fall_mit_luecke_ist_nicht_reif():
+    """Guardian N1: Kurslücke unter den Stopp, aber nur 3 Kurstage ab
+    Einstieg → nicht rechenbar (nie Auswahl nach Ausgang)."""
+    tage = _werktage("2026-03-02", 4)
+    k = {"kurse": {"S": _reihe("US", tage, [99.0, 85.0, 85.0, 85.0], [99.0, 80.0, 80.0, 80.0])}}
+    res = er.berechne_fall(_fall(), k, ziehungen=1)
+    assert res["status"] == "nicht_reif"
