@@ -353,7 +353,7 @@ def test_der_review_wecker_kennt_sein_datum_wieder():
     ersten Befund noch nicht quantifiziert.
     """
     import config
-    assert notify.SCORE_REVIEW_BY == config.SCORE_REVIEW_BY == "2026-12-07"
+    assert notify.SCORE_REVIEW_BY == config.SCORE_REVIEW_BY == "2027-06-30"
     assert notify.STATUS_REVIEW_WEEKDAY == config.STATUS_REVIEW_WEEKDAY == 0
     p = _starte("--mode", "daily")
     assert "review_by=None" not in (p.stdout + p.stderr), \
@@ -365,17 +365,18 @@ def test_der_review_wecker_geht_durch_den_fix_NICHT_sofort_los():
     """Dieselbe Sicherheitsfrage wie beim Meilenstein: der Fix erweckt einen
     Push, der acht Tage lang tot war. Er darf nicht sofort losgehen.
 
-    Von Hand: review_by = 2026-12-07, Drossel-Wochentag = Montag. Fällig ist
-    er erst, wenn BEIDES stimmt — Datum überschritten UND Montag. Der 07.12.
-    ist selbst ein Montag, aber ``now.date() > due`` ist an dem Tag noch False;
-    der erste wirkliche Auslöser ist Montag, der **14.12.2026**.
+    Von Hand: review_by = 2027-06-30 (Mittwoch; Easy 14.12.2026, vorher
+    2026-12-07), Drossel-Wochentag = Montag. Fällig ist er erst, wenn BEIDES
+    stimmt — Datum überschritten UND Montag. Der erste wirkliche Auslöser ist
+    Montag, der **05.07.2027**.
     """
     import datetime as dt
     heute = dt.datetime(2026, 8, 1, 22, 45, tzinfo=dt.timezone.utc)
     assert notify.review_due(notify.SCORE_REVIEW_BY, heute) is False
-    for tag, soll in (("2026-12-07", False),   # Montag, aber noch nicht drüber
-                      ("2026-12-08", False),   # drüber, aber Dienstag
-                      ("2026-12-13", False),   # drüber, aber Sonntag
-                      ("2026-12-14", True)):   # Montag UND drüber -> fällig
+    for tag, soll in (("2027-06-28", False),   # Montag, aber noch nicht drüber
+                      ("2027-06-30", False),   # Stichtag selbst, Mittwoch
+                      ("2027-07-01", False),   # drüber, aber Donnerstag
+                      ("2027-07-04", False),   # drüber, aber Sonntag
+                      ("2027-07-05", True)):   # Montag UND drüber -> fällig
         jetzt = dt.datetime.fromisoformat(tag + "T22:45:00+00:00")
         assert notify.review_due(notify.SCORE_REVIEW_BY, jetzt) is soll, tag

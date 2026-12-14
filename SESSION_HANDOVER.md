@@ -1766,7 +1766,7 @@ bewusst **weg** (Rauschen); erst wieder aufgreifen, wenn Easy es ausdrücklich w
   (Meilenstein + Review-Wecker, in daily.yml VOR dem Commit) und `--mode staleness`
   (`.github/workflows/staleness_check.yml`, Cron **06:00 UTC**). Lauf-Fehlschlag =
   inline `if: failure()`-`curl`-Step in daily.yml. Config: `SCORE_REVIEW_BY`
-  (menschlich, **07.12.2026**), `STATUS_REVIEW_WEEKDAY=0`, `EVAL_MIN_N=100`,
+  (menschlich, **30.06.2027** seit Easy-Entscheid 14.12.2026; vorher 07.12.2026), `STATUS_REVIEW_WEEKDAY=0`, `EVAL_MIN_N=100`,
   `STALENESS_HOURS=30`.
   **VORMERKUNG für die Score-Überprüfung am 07.12.2026** (Befund 31.07.2026,
   read-only erhoben, nichts davon geändert): der **Invalidierungs-Bonus steht
@@ -2444,6 +2444,15 @@ Beleg = Abschnitt 3.)
   Signalkurs). **Offen, Easy-Entscheid:** Status `open_fehlt` und
   `zufall_nicht_rechenbar` (je 0 in Lauf #1) als Ausschluss zulassen?
   Zweite Hypothese (Vergleichsregel) folgt mit eigenem Stichtag.
+
+- **14.12.2026 — Easy-Entscheid: `SCORE_REVIEW_BY` = 2027-06-30** (= spätester
+  Auswertungstag H-EDGE-1; vorher 2026-12-07). Nachgezogen: `config.py`,
+  menschliche Kopie in `docs/validation_registry.md` („Score-Status &
+  Review-Wecker"), Test `tests/test_notify_skriptstart.py`. Anlass: der Test
+  `test_der_review_wecker_kennt_sein_datum_wieder` wurde am Montag nach dem
+  verstrichenen Termin rot (der Wecker schlägt dann an und schreibt die
+  erwartete Log-Zeile nicht) — auch auf `main`. Der erste Wecker-Push nach
+  dem neuen Termin käme am Montag, 05.07.2027.
 
 ---
 
