@@ -375,3 +375,22 @@ def test_zu_junger_fall_mit_luecke_ist_nicht_reif():
     k = {"kurse": {"S": _reihe("US", tage, [99.0, 85.0, 85.0, 85.0], [99.0, 80.0, 80.0, 80.0])}}
     res = er.berechne_fall(_fall(), k, ziehungen=1)
     assert res["status"] == "nicht_reif"
+
+
+def test_open_fehlt_ist_fester_ausschluss():
+    """Easy-Entscheid 14.12.2026: fehlt der Eröffnungskurs am Einstiegstag,
+    wird der Fall ausgeschlossen (nie mit einem anderen Kurs gerechnet)."""
+    opens = [None] + [100.0] * 10
+    res = er.berechne_fall(_fall(), _kurse_us(opens, [100.0] * 11), ziehungen=1)
+    assert res["status"] == "open_fehlt"
+
+
+def test_zufall_nicht_rechenbar_ist_fester_ausschluss(monkeypatch):
+    """Easy-Entscheid 14.12.2026: liefert keine Zufallsziehung ein R, wird
+    der Fall ausgeschlossen (kein Zufalls-Mittel aus 0 Werten)."""
+    k = _zwei_aktien()
+    echt = er.simuliere
+    monkeypatch.setattr(er, "simuliere", lambda o, c, j, s, z: (
+        echt(o, c, j, s, z) if o is k["kurse"]["S"]["opens"] else None))
+    res = er.berechne_fall(_fall(), k, ziehungen=5)
+    assert res["status"] == "zufall_nicht_rechenbar"

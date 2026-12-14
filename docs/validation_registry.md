@@ -3337,10 +3337,11 @@ und Konstanten sind per Test festgenagelt
   Kurse (`keine_kurse`), zu jung — weniger als 10 Kurstage ab Einstieg
   oder ein fehlender Schlusskurs im Horizont (`nicht_reif`), kein Kurstag nach Anlage (`kein_einstiegstag`), kein
   Zufalls-Kandidat (`keine_zufalls_kandidaten`), unlogisches Signal: Stopp ≥
-  Signalkurs oder Ziel ≤ Signalkurs (`geometrie_ungueltig`). Sonst nichts.
-  **Offen, Easy-Entscheid:** das Skript kennt zusätzlich `open_fehlt`
-  (Eröffnungskurs am Einstiegstag fehlt) und `zufall_nicht_rechenbar`
-  (keine Zufallsziehung rechenbar); in Lauf #1 (run 49124851723) je 0 Fälle.
+  Signalkurs oder Ziel ≤ Signalkurs (`geometrie_ungueltig`), Eröffnungskurs
+  am Einstiegstag fehlt (`open_fehlt`), keine Zufallsziehung rechenbar
+  (`zufall_nicht_rechenbar`). Sonst nichts. **Easy-Entscheid 14.12.2026:**
+  `open_fehlt` und `zufall_nicht_rechenbar` sind FESTE Ausschlüsse —
+  ergebnisunabhängig festgelegt, in Lauf #1 (run 49124851723) je 0 Fälle.
 - **Einordnung der 18 „unlogischen" Fälle aus Lauf #1:** alle 18 sind
   Signal-Fehler (13× Stopp ≥ Signalkurs, 5× Ziel ≤ Signalkurs). Kurslücken
   zur Eröffnung werden NICHT ausgeschlossen, sondern zur Eröffnung
