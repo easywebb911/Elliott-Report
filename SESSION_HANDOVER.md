@@ -371,14 +371,15 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2026-11-06 | status: erledigt | erledigt_am: 2026-11-14 | grund: ENTFALLEN, Easy-Entscheid 14.11. (Ruleset bleibt aus) | titel: Ruleset Main am Laptop einschalten (Bedingung für Agent mit Selbstmerge) | ref: #209
 - faellig_am: 2026-11-06 | status: erledigt | erledigt_am: 2026-11-14 | grund: ENTFALLEN, Easy-Entscheid 14.11. (Ruleset bleibt aus) | titel: Nach Ruleset-Einschalten zweistufig prüfen: (1) harmloser Doku-PR muss per Squash durchgehen, (2) Easy tippt den daily-Lauf von Hand an, er muss grün enden und sein Commit muss auf main landen — erst danach Auftrag 5 neu starten | ref: #210
 - faellig_am: 2027-01-04 | status: offen | verschoben_von: 2026-11-13 | verschoben_am: 2026-12-14 | grund: Easy 14.12. — Anfang Januar 2027 neu bewerten, mit sauberer Fehlalarm-Quote des Wächters | titel: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus) | ref: #209
-- faellig_am: 2026-11-24 | status: offen | titel: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen) | ref: #198
-- faellig_am: 2026-12-07 | status: offen | titel: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte) | ref: #194, #190, #158, #160, #162, #199
+- faellig_am: 2026-11-24 | status: erledigt | erledigt_am: 2026-12-14 | grund: ÜBERHOLT, Easy-Entscheid 14.12. — sollte das Review 07.12. vorbereiten, das ist vorbei; offene Punkte stehen im Hygiene-Backlog | titel: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen) | ref: #198
+- faellig_am: 2026-12-07 | status: erledigt | erledigt_am: 2026-12-14 | grund: Easy-Entscheid 14.12. — Auswertung 07./08.12. fertig inkl. Kriterium 1, alle Teilpunkte entschieden (Abschnitt 8); nächstes Urteil über H-EDGE-1/-2 bis 30.06.2027 | titel: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte) | ref: #194, #190, #158, #160, #162, #199
 - faellig_am: 2026-12-07 | status: offen | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-1 monatlich nur zählen: rechenbare Fälle ab 15.12.2026 per scripts/edge_r_zufall.py --abdeckung --ab-datum 2026-12-15 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-1
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-1 auswerten bei n≥150 rechenbaren Fällen, spätestens 30.06.2027 (Kursbasis nach dem Auswertungstag neu holen, dann einmalig --auswerten); bis dahin monatlich nur zählen | ref: H-EDGE-1
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-2 am selben Tag wie H-EDGE-1 auswerten (bei dessen n≥150, spätestens 30.06.2027), Mindest-n 150, Kursbasis nach dem Auswertungstag neu holen; dazu beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab 16.12.2026 | ref: H-EDGE-2
 - faellig_am: 2026-12-14 | status: erledigt | erledigt_am: 2026-12-14 | grund: gerechnet, NICHT signifikant (p=0,334), s. Abschnitt 8 Eintrag 14.12.2026 Kriterium 1 | titel: Kriterium 1 (Trefferquote gegen Zufall, Holm) der Auswertung 07.12. nachrechnen — Kursbasis eval_prices Lauf #4 (run 49124899058), Artefakt eval-prices-snapshot verfällt 12.01.2027 | ref: run 49124899058
+- faellig_am: 2026-12-21 | status: offen | titel: Lauf-Verzug: nach einer Woche mit Sitzungs-Sperre (#221) zählen, wie viele geplante daily-Läufe nur Bericht waren (keine Records), und Fallzahl-Hochrechnung für H-EDGE-1 erneuern; Gegenmittel entscheidet Easy | ref: #221, H-EDGE-1
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -2628,6 +2629,35 @@ Beleg = Abschnitt 3.)
   dadurch läuft der Bootstrap auf einem anderen Stand des Zufallsgenerators.
   **In Alltagssprache:** Die Setups treffen kaum öfter als zufällige Tage.
   Der Score ist kein Kaufsignal; die Edge-Frage beantworten H-EDGE-1/-2.
+- **14.12.2026 — Easy-Entscheid: Wiedervorlagen „Score-Review" (07.12.) und
+  „Gesamtdurchgang" (24.11.) geschlossen.** Score-Review: Auswertung fertig
+  (Einträge 07./08.12. und Kriterium 1), alle Teilpunkte entschieden —
+  Schatten-Score verworfen, Regime-Analyse gestrichen, Economic-Edge-Report
+  geparkt, Stale-Sperre aufgelöst. Gesamtdurchgang: überholt, er sollte
+  dieses Review vorbereiten. **Weiter offen** bleibt die Wiedervorlage zum
+  `prevclose_entry_suspect`-Marker (eigener PR).
+- **14.12.2026 — BEFUND Lauf-Verzug: GitHub startet den geplanten
+  Tageslauf immer später; Risiko für die Fallzahl von H-EDGE-1.** Nur
+  gelesen (GitHub-API, Workflow `daily.yml`, Ereignis `schedule`; Cron
+  `45 22 * * 1-5` UTC). Startstunden (UTC) der geplanten Läufe:
+  Oktober 0–3 Uhr (23 Läufe), November 2–6 Uhr (20 Läufe), Dezember bis
+  12.12. 3–21 Uhr (10 Läufe, davon 4 um 11 Uhr). **In eine laufende
+  Sitzung fielen: Oktober 0, November 0, Dezember 5 von 10** — Läufe #186
+  (01.12., 11:11, DE), #187 (02.12., 17:49, US), #189 (04.12., 11:15, DE),
+  #193 (10.12., 10:48, DE), #194 (11.12., 11:46, DE); geprüft mit
+  `in_session.im_sitzungsfenster` + `market_calendar.is_trading_day`, wie
+  der Schritt aus #221. **Folge:** Seit #221 legt ein solcher Lauf keine
+  Records an (beide Märkte). Seit dem Merge von #221 (13.12.) lief noch
+  kein geplanter Lauf — die Wirkung ist also noch nicht real gesehen.
+  **Überschlag, keine Messung:** 128 Handelstage vom 15.12.2026 bis
+  15.06.2027 × ~3,5 neue Records je Lauf (Oktober 3,5 · November 3,9) ×
+  ~86 % rechenbar (306 von 354, Lauf #1) ≈ 385 Fälle ohne Ausfall; fällt
+  die Hälfte der Läufe aus ≈ 190; bei 60 % Ausfall ≈ 155 — knapp an der
+  Mindestzahl 150. **H-EDGE-2 ist nicht betroffen** (wird aus der
+  Kursbasis nachgerechnet, nicht aus der Sammlung). **Offen, Easys
+  Entscheid, nichts gebaut:** Gegenmittel (z. B. andere Startzeit oder
+  ein zweiter Versuch nach Sitzungsschluss) — ungeprüft, braucht eine
+  eigene Diagnose, Workflow = Schutz-Zone. Wiedervorlage 21.12.2026.
 
 ---
 
