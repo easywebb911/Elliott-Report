@@ -225,3 +225,33 @@ def test_verdikt_h_edge_2_kriterien():
     assert er.verdikt_h_edge_2(k) == "bestanden"
     assert er.verdikt_h_edge_2({**k, "n": 149}) == "nicht entscheidbar"
     assert er.verdikt_h_edge_2({**k, "t": 3.0}) == "nicht bestanden"
+
+
+# ---------------------------------------------------------------------------
+# Sperre endet am Ausstiegstag — auch bei Stopp und Ziel (Guardian-Nit 1)
+# ---------------------------------------------------------------------------
+def _sperre_lauf(nach_signal):
+    """Kurse ab J+1 laut ``nach_signal``, danach flach 194 bis J+25."""
+    tage = _tage(J + 26)
+    c = _signal(50, 200, 194.0)
+    c += list(nach_signal)
+    c += [194.0] * (J + 26 - len(c))
+    reihen = {"S": _reihe("US", tage, c),
+              **{f"F{i}": _reihe("US", tage, [100.0] * (J + 26)) for i in range(2)}}
+    faelle, _ = er.h_edge_2_signale({"kurse": reihen}, tage[J],
+                                    {"US": sorted(reihen), "DE": []})
+    return tage, [f["signal_datum"] for f in faelle if f["ticker"] == "S"]
+
+
+def test_sperre_endet_nach_stopp_ausstieg():
+    """Einstieg J+1 (194), J+2 194, J+3 Schluss 180 ≤ Stopp 189,29 → Ausstieg
+    J+3. J+4 wieder 194 (Abstand 3 %) → neuer Fall an J+4, nicht schon J+2."""
+    tage, signale = _sperre_lauf([194.0, 194.0, 180.0, 194.0])
+    assert signale[:2] == [tage[J], tage[J + 4]]
+
+
+def test_sperre_endet_nach_ziel_ausstieg():
+    """Einstieg J+1 (194), J+2 194, J+3 Schluss 201 ≥ Ziel 200 → Ausstieg J+3.
+    J+4 194 (Abstand zu neuem Hoch 201 = 3,48 %) → neuer Fall an J+4."""
+    tage, signale = _sperre_lauf([194.0, 194.0, 201.0, 194.0])
+    assert signale[:2] == [tage[J], tage[J + 4]]
