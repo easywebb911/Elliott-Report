@@ -365,6 +365,8 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2026-12-07 | status: offen | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-1 monatlich nur zählen: rechenbare Fälle ab 15.12.2026 per scripts/edge_r_zufall.py --abdeckung --ab-datum 2026-12-15 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-1
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-1 auswerten bei n≥150 rechenbaren Fällen, spätestens 30.06.2027 (Kursbasis nach dem Auswertungstag neu holen, dann einmalig --auswerten); bis dahin monatlich nur zählen | ref: H-EDGE-1
+- faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
+- faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-2 am selben Tag wie H-EDGE-1 auswerten (bei dessen n≥150, spätestens 30.06.2027), Mindest-n 150, Kursbasis nach dem Auswertungstag neu holen; dazu beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab 16.12.2026 | ref: H-EDGE-2
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -2453,6 +2455,27 @@ Beleg = Abschnitt 3.)
   verstrichenen Termin rot (der Wecker schlägt dann an und schreibt die
   erwartete Log-Zeile nicht) — auch auf `main`. Der erste Wecker-Push nach
   dem neuen Termin käme am Montag, 05.07.2027.
+
+- **14.12.2026 — Easy-Entscheid: Präregistrierung H-EDGE-2 (Vergleichsregel
+  „starke Aktie + kurzer Rücksetzer", ohne Elliott).** Wortlaut in
+  `docs/validation_registry.md`, Abschnitt „14.12.2026 — Präregistrierung
+  H-EDGE-2"; Regel als zweite Fall-Quelle `h_edge_2` in
+  `scripts/edge_r_zufall.py`, eingefrorenes Universum
+  `scripts/h_edge_2_universum.json` (US 236, DE 117), beides per
+  `tests/test_h_edge_2_praereg.py` gepinnt. Kern: Signaltage ab 16.12.2026;
+  6-Monats-Rendite im oberen Drittel, Schluss 3–8 % unter dem 20-Tage-Hoch,
+  je Markt und Tag die 5 stärksten, je Ticker ein offener Fall; Stopp =
+  Schluss − 2 × ATR(14), Ziel = 20-Tage-Hoch; Einstieg Eröffnung am Folgetag.
+  Ausstieg, Kosten, Zufall, Bestehen und Ausschlüsse wie H-EDGE-1.
+  **Ausgewertet am selben Tag wie H-EDGE-1** (Option 1, wegen bis zu 10
+  Fällen pro Tag wäre n = 150 sonst schon nach wenigen Wochen erreicht),
+  Mindest-n 150. Beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab
+  16.12.2026. `kurse_holen` ruft jetzt config UND die eingefrorene Liste ab.
+  Die Prüfsumme des Edge-Skripts im H-EDGE-1-Abschnitt wurde deshalb neu
+  gesetzt; H-EDGE-1-Verhalten unverändert (alle H-EDGE-1-Tests unverändert
+  grün). Echte Abdeckung konnte in der Sitzung nicht gezählt werden
+  (Artefakt-Download vom Proxy gesperrt; vor dem 16.12. gäbe es ohnehin
+  keine Signaltage).
 
 ---
 

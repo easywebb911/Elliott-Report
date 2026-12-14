@@ -3363,5 +3363,71 @@ Holm-Korrektur über beide (`holm` im Skript vorbereitet) erscheint höchstens
 als zusätzliche, getrennt beschriftete Zeile. Der einseitige
 Bootstrap-p-Wert (`p_einseitig`) fließt nicht ins Urteil ein.
 
-**Festgenagelt:** SHA256 von `scripts/edge_r_zufall.py` zum Zeitpunkt dieser
-Festlegung: `76c26d308fdfff31722e95953f80b1ab52884353cd29f9d30b004c48a18fd150`.
+**Festgenagelt:** SHA256 von `scripts/edge_r_zufall.py`: `28ffadc2f1b5d61aa1e62b25359af2d87539297736781056a7a16f35b707bd04`
+(aktualisiert 14.12.2026, weil H-EDGE-2 in dieselbe Datei kam; Regeln und
+Verhalten von H-EDGE-1 unverändert, belegt durch unveränderte Tests;
+ursprünglicher Wert 13.12.2026: `76c26d308fdfff31…`).
+
+### 14.12.2026 — Präregistrierung H-EDGE-2: Vergleichsregel „starke Aktie + kurzer Rücksetzer" (Easy-Entscheid)
+
+**Frage:** Liefert eine einfache Regel OHNE Elliott — mittelfristig starke
+Aktie nach kurzem Rücksetzer — nach Kosten mindestens **0,3 R** mehr als ein
+zufälliger Einstieg?
+
+**Umsetzung:** `scripts/edge_r_zufall.py`, zweite Fall-Quelle `h_edge_2`
+(`h_edge_2_signale`, Konstanten `H_EDGE_2`). Die Fälle werden bei der
+Auswertung aus der Kursbasis NACHGERECHNET, nicht täglich mitgeschrieben.
+Skript-Prüfsumme, Konstanten und eingefrorene Universumsliste sind per Test
+festgenagelt (`tests/test_h_edge_2_praereg.py`).
+
+- **Universum:** eingefroren in `scripts/h_edge_2_universum.json` (Stand
+  `config.MARKETS` am 14.12.2026: US 236, DE 117 Ticker), Prüfsumme unten.
+  `kurse_holen` ruft `config` UND diese Liste zusammen ab.
+- **Signaltage:** jeder Kurstag ab **2026-12-16** (`stichtag_utc`
+  2026-12-16T00:00:00Z), und zwar nur Tage, die in der Kursreihe des Tickers
+  existieren — ein Feiertag nur eines Markts erzeugt dort kein Signal.
+- **Kandidat** (je Markt und Signaltag d, Schlusskurse):
+  1. 6-Monats-Rendite = Schluss[d] ÷ Schluss[d − 126 Kurstage] − 1
+     (`rendite_tage = 126`);
+  2. im **oberen Drittel** des eingefrorenen Universums desselben Markts:
+     nach Rendite absteigend (Gleichstand: Tickername), Rang k ab 0 zählt,
+     wenn k × 3 < N (N = Ticker mit Rendite an d; `drittel = 3`);
+  3. Schluss **3–8 %** (einschließlich) unter dem 20-Tage-Hoch der
+     Schlusskurse inkl. d (`abstand_min_pct = 3.0`, `abstand_max_pct = 8.0`,
+     `hoch_tage = 20`);
+  4. ATR(14) an d berechenbar und > 0 (Formel `volatility.atr14`, einfacher
+     14er-Durchschnitt der True Range — dieselbe wie in der Pipeline).
+- **Auswahl:** Ticker mit offenem Fall fallen zuerst heraus; dann je Markt
+  und Tag die **5** Kandidaten mit höchster Rendite (`top_n = 5`). Je Ticker
+  höchstens ein offener Fall: offen bis zum Ausstiegstag; ein neuer Fall
+  erst an einem Signaltag NACH dem Ausstiegstag; ein nicht reifer Fall
+  bleibt bis zum Ende der Kursreihe offen.
+- **Stopp** = Signal-Schluss − **2 × ATR(14)** (`atr_faktor = 2.0`);
+  **Ziel** = 20-Tage-Hoch am Signaltag; Plan-Einstieg = Signal-Schluss.
+- **Einstieg:** Eröffnung am Kurstag NACH dem Signaltag (`berechne_fall`,
+  Feld `signal_datum`).
+- **Ausstieg, R, Kosten, Zufallsvergleich, Kennzahl, Bestehen (Mittel ≥
+  0,3 R UND t > 3 UND Ticker-Block-Untergrenze > 0, `verdikt_h_edge_2`),
+  feste Ausschlüsse:** exakt wie H-EDGE-1 (Abschnitt 13.12.2026), mit
+  derselben Funktion `simuliere`/`r_wert`/`kennzahlen`.
+- **Auswertung am SELBEN Tag wie H-EDGE-1** (Easy-Entscheid 14.12.2026):
+  wenn H-EDGE-1 n ≥ 150 rechenbare Fälle hat, spätestens am 30.06.2027 —
+  mit allen rechenbaren H-EDGE-2-Fällen ab Stichtag bis zu diesem Tag.
+  Mindest-n **150** (`n_min`); darunter „nicht entscheidbar". Vorher gibt
+  `--auswerten --quelle h_edge_2` nur die Anzahlen aus (`_auswerten_h_edge_2`,
+  im Skript erzwungen; `--ab-datum` muss genau 2026-12-16 sein). Erlaubt ist
+  vorher nur das Zählen (`--abdeckung --quelle h_edge_2`).
+- **Vorab angekündigt, nur beschreibend:** Vergleich H-EDGE-1 gegen
+  H-EDGE-2 als Differenz der Mittel, NUR über den gemeinsamen Zeitraum (H-EDGE-1-Fälle
+  ab 2026-12-16; `vergleich_beschreibend`). Kein eigener Test, kein
+  Bestehen.
+- **Bekannte kleine Verzerrungen:** Ticker, die bis zur Auswertung vom
+  Kurs-Anbieter verschwinden (Delisting, Ticker-Wechsel), liefern keine
+  Kurse und fehlen dann in der Drittel-Rangliste (Überlebens-Verzerrung).
+  Rückwirkende Dividenden-Anpassungen verschieben Prozentwerte geringfügig,
+  wenn ein Ex-Tag im Fenster liegt; Splits nicht. Festgehalten über die
+  Prüfsumme der Kursbasis, die nach dem Auswertungstag neu geholt wird.
+
+**Festgenagelt:** SHA256 `scripts/h_edge_2_universum.json`:
+`023daa5f49611e0cef4b72e87953996a0d25d6aeb52e93e5e40d89911cd76c91`; SHA256 `scripts/edge_r_zufall.py` (dieselbe Datei
+wie H-EDGE-1): `28ffadc2f1b5d61aa1e62b25359af2d87539297736781056a7a16f35b707bd04`.
