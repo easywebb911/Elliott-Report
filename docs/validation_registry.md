@@ -3271,3 +3271,96 @@ beheben.
 `bc697df91235732c6c386abe38c79a98248488b9f30a239d9c26c3cbb3b513fc`.
 Volle Suite: 2079 passed, 2 vorbestehend rot (s. o., unabhängig von
 diesem PR).
+
+### 13.12.2026 — Präregistrierung H-EDGE-1: Edge in R gegen Zufalls-Einstieg (Easy-Entscheid)
+
+**Frage:** Liefern Elliott-Setups nach Kosten mindestens **0,3 R** mehr als
+ein zufälliger Einstieg?
+
+**Umsetzung:** `scripts/edge_r_zufall.py` (PR #222, ergänzt im PR dieses
+Eintrags). Jede Regel unten nennt die Stelle im Skript. Skript-Prüfsumme
+und Konstanten sind per Test festgenagelt
+(`tests/test_h_edge_1_praereg.py`), so wie `evaluate.py`.
+
+- **Fälle:** Records mit `created_utc` ≥ **2026-12-15T00:00:00Z**
+  (`H_EDGE_1["stichtag_utc"]`; Filter `--ab-datum`, in `--auswerten`
+  erzwungen — Altfälle werden verweigert).
+- **Einstieg:** Eröffnungskurs der ersten Sitzung, die NACH dem
+  Anlage-Zeitpunkt öffnet, bestimmt über die Kursreihe des Tickers (nicht
+  über `market_calendar`; Feiertage einzelner Märkte ergeben sich aus
+  fehlenden Kurstagen) — `erster_einstiegs_index`. Eine Anlage vor
+  Börsenöffnung nimmt die Eröffnung desselben Tages.
+- **Stopp und Ziel:** absolute Marken des Records, `invalidation_price` und
+  `target_zone.low` (`faelle_aus_sammlung`).
+- **Ausstieg:** wie `scripts/forward_collection.py:247–270` —
+  Schlusskurs ≤ Stopp = Invalidierung, Schlusskurs ≥ Ziel = Ziel, beides am
+  selben Tag = Invalidierung; Ausstieg zum Schlusskurs dieses Tages.
+  Eröffnung schon ≤ Stopp bzw. ≥ Ziel → Ausstieg zur Eröffnung. Sonst
+  Schlusskurs am 10. Handelstag ab Einstieg (Einstiegstag = Tag 1,
+  `HORIZONT_TAGE = 10`) — `simuliere`. Keine pauschalen −1 R. Ein Fall
+  wird nur gerechnet, wenn der volle 10-Tage-Horizont in der Kursreihe
+  vorliegt — auch bei Kurslücke oder frühem Ausstieg (keine Auswahl nach
+  Ausgang); gleich für Setup und Zufall.
+- **R:** (Ausstieg − Einstieg − Kosten) ÷ (Einstieg − Stopp); bei Lücke
+  unter den Stopp (Nenner ≤ 0) gilt das Plan-Risiko des Records
+  (`entry_close` − Stopp) — `r_wert`.
+- **Kosten:** `KOSTEN_PROZENT = {"US": 0.10, "DE": 0.30}` (Prozent je Hin-
+  und Rückweg, vom Einstiegskurs), in R umgerechnet.
+- **Zufall:** gleicher Einstiegstag, andere Aktie desselben Markts mit
+  Eröffnungskurs und vollem Horizont, gleiche relative Stopp-/Zielabstände
+  (vom Plan-Einstieg `entry_close`), gleiche Regeln; `ZIEHUNGEN = 200` je
+  Fall, `SEED = 20260728`, Zufallsstrom je Fall aus
+  `SEED|Ticker|created_utc` — `_kandidaten`, `berechne_fall`.
+- **Kennzahl:** Mittel von (Setup-R − mittleres Zufalls-R) über alle
+  rechenbaren Fälle — `kennzahlen`.
+- **Bestanden nur wenn ALLE drei gelten** (`verdikt_h_edge_1`):
+  1. Mittel ≥ **0,3 R** (`schwelle_r`),
+  2. t > **3** (`t_min`; t = Mittel ÷ (Standardabweichung ÷ √n)),
+  3. Untergrenze per **Ticker-Block-Bootstrap** > 0 (Blöcke = Ticker,
+     `evaluate_cluster_sensitivity._bloecke`; 10.000 Ziehungen, Niveau
+     0,975, Seed 20260728).
+- **Auswertung einmalig** bei **150 rechenbaren Fällen** (`n_min`),
+  spätestens am **30.06.2027** (`spaetestens`); bei n < 150 am Stichtag:
+  **„nicht entscheidbar"** (dann gibt das Skript nur Anzahl und Urteil aus,
+  keine Kennzahl). Keine Zwischenblicke: vor n = 150 und vor dem
+  30.06.2027 gibt `--auswerten` nur die Anzahl aus (im Skript erzwungen;
+  `--ab-datum` muss genau der Stichtag sein). Erlaubt ist nur das Zählen
+  rechenbarer Fälle (`--abdeckung`). Gerechnet werden ALLE rechenbaren
+  Fälle ab Stichtag bis zum Auswertungstag (nicht nur die ersten 150).
+  „Einmalig" ist Verfahrensregel: Es gilt der erste vollständige Lauf nach
+  dem Auswertungstag; jeder weitere Lauf ist nur Kontrolle, kein neues
+  Urteil. Die Sperren lassen sich bewusst umgehen (`--heute`, eigene
+  Sammlungsdatei) — das ist ein Verstoß gegen diese Festlegung, kein Weg.
+- **Kursbasis** für die Auswertung NACH dem Auswertungstag neu holen
+  (Workflow `edge_r_kurse.yml`), Prüfsumme des Artefakts festhalten.
+- **Feste Ausschlüsse** (Status im Skript, `berechne_fall`): Ticker ohne
+  Kurse (`keine_kurse`), zu jung — weniger als 10 Kurstage ab Einstieg
+  oder ein fehlender Schlusskurs im Horizont (`nicht_reif`), kein Kurstag nach Anlage (`kein_einstiegstag`), kein
+  Zufalls-Kandidat (`keine_zufalls_kandidaten`), unlogisches Signal: Stopp ≥
+  Signalkurs oder Ziel ≤ Signalkurs (`geometrie_ungueltig`), Eröffnungskurs
+  am Einstiegstag fehlt (`open_fehlt`), keine Zufallsziehung rechenbar
+  (`zufall_nicht_rechenbar`). Sonst nichts. **Easy-Entscheid 14.12.2026:**
+  `open_fehlt` und `zufall_nicht_rechenbar` sind FESTE Ausschlüsse —
+  ergebnisunabhängig festgelegt, in Lauf #1 (run 49124851723) je 0 Fälle.
+- **Einordnung der 18 „unlogischen" Fälle aus Lauf #1:** alle 18 sind
+  Signal-Fehler (13× Stopp ≥ Signalkurs, 5× Ziel ≤ Signalkurs). Kurslücken
+  zur Eröffnung werden NICHT ausgeschlossen, sondern zur Eröffnung
+  abgerechnet.
+
+**Transparenz:** Das Mittel von −0,02 R der Altfälle (alte R-Definition,
+Diagnose 08.12.2026) war vor dieser Festlegung bekannt; die Schwelle wurde
+nicht danach gewählt. Die 306 rechenbaren Altfälle aus Lauf #1 dienten nur
+als Technikprobe (Abdeckung); ihre Ergebnisse wurden nicht angesehen.
+
+**Folge bei Nicht-Bestehen:** Das Tool gilt nicht als Signalgeber; über die
+weitere Nutzung entscheidet Easy.
+
+**Zweite Hypothese:** Die Vergleichsregel „starke Aktie + Rücksetzer" folgt
+mit eigenem Stichtag und eigener Präregistrierung. Das Urteil zu H-EDGE-1
+gilt unabhängig davon und wird nachträglich nicht verschärft; eine
+Holm-Korrektur über beide (`holm` im Skript vorbereitet) erscheint höchstens
+als zusätzliche, getrennt beschriftete Zeile. Der einseitige
+Bootstrap-p-Wert (`p_einseitig`) fließt nicht ins Urteil ein.
+
+**Festgenagelt:** SHA256 von `scripts/edge_r_zufall.py` zum Zeitpunkt dieser
+Festlegung: `76c26d308fdfff31722e95953f80b1ab52884353cd29f9d30b004c48a18fd150`.
