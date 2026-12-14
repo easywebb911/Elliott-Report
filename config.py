@@ -313,7 +313,7 @@ STALENESS_HOURS = 30
 # der Auswertung MENSCHLICH neu setzen (Datum in die Zukunft) oder auf None.
 # Automatisiert wird NUR das ERINNERN — nie der Status-Wechsel. Auch in
 # docs/validation_registry.md dokumentiert (dort die menschliche Kopie).
-SCORE_REVIEW_BY = "2026-12-07"   # ISO-Datum oder None
+SCORE_REVIEW_BY = "2027-06-30"   # ISO-Datum oder None (Easy 14.12.2026: = spätester Auswertungstag H-EDGE-1)
 STATUS_REVIEW_WEEKDAY = 0        # 0 = Montag; Drossel ~1x/Woche (Daily läuft 1x/Tag)
 
 # Score-Alert: EINMALIGER Push, wenn ein Kandidat in SEINER Episode NEU die

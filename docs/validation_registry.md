@@ -296,8 +296,9 @@ Erfolg gilt **NUR** als belegt, wenn **BEIDES** zutrifft:
 Erfolgs-Definition BELEGT ist. Der Status-Wechsel ist **rein menschlich**; nichts
 automatisiert ihn.
 
-**`review_by` (menschliche Kopie):** aktuell **2026-12-07** (grob projiziert, wann
-n ≥ 100 gereift erreicht sein könnte). Die maschinenlesbare Quelle liegt in
+**`review_by` (menschliche Kopie):** aktuell **2027-06-30** (Easy-Entscheid
+14.12.2026: spätester Auswertungstag von H-EDGE-1; vorher 2026-12-07, grob
+projiziert, wann n ≥ 100 gereift erreicht sein könnte). Die maschinenlesbare Quelle liegt in
 `config.SCORE_REVIEW_BY`; **beide bei einer Änderung zusammen pflegen.** Ein
 schlanker Wecker (`scripts/notify.py`) erinnert ~1×/Woche per ntfy, wenn das Datum
 überschritten ist — er **ändert nichts**, weckt nur. Nach einer Auswertung wird
