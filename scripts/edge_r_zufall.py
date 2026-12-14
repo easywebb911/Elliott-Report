@@ -80,6 +80,22 @@ H_EDGE_1 = {
     "spaetestens": "2027-06-30",              # sonst bei n < 150: nicht entscheidbar
 }
 
+# H-EDGE-2 — Vergleichsregel „starke Aktie + kurzer Rücksetzer" (ohne Elliott),
+# Präregistrierung in docs/validation_registry.md. Per Test gepinnt.
+# Auswertung am SELBEN Tag wie H-EDGE-1 (Easy-Entscheid 14.12.2026).
+H_EDGE_2 = {
+    "stichtag_utc": "2026-12-16T00:00:00Z",  # Signaltage ab diesem Datum
+    "rendite_tage": 126,                      # 6-Monats-Rendite (Schlusskurse)
+    "drittel": 3,                             # oberes Drittel: Rang k mit k*3 < N
+    "abstand_min_pct": 3.0,                   # Schluss 3–8 % unter 20-Tage-Hoch
+    "abstand_max_pct": 8.0,
+    "hoch_tage": 20,                          # 20-Tage-Hoch der Schlusskurse
+    "atr_faktor": 2.0,                        # Stopp = Schluss − 2 × ATR(14)
+    "top_n": 5,                               # je Markt und Tag
+    "n_min": 150,
+    "universum_datei": "scripts/h_edge_2_universum.json",
+}
+
 # Sitzungs-Eröffnung je Markt (Ortszeit) — dieselben Werte wie in_session.py.
 _TZ = {"US": "America/New_York", "DE": "Europe/Berlin"}
 
@@ -207,8 +223,110 @@ def faelle_aus_sammlung(coll: Dict, ab_datum: Optional[str] = None) -> List[Dict
     return out
 
 
-FALL_QUELLEN: Dict[str, Callable[[Dict, Optional[str]], List[Dict]]] = {
-    "sammlung": faelle_aus_sammlung,
+def universum_h_edge_2(root: Optional[Path] = None) -> Dict[str, List[str]]:
+    """Eingefrorene Universumsliste (Prüfsumme in der Registry gepinnt)."""
+    p = (root or REPO_ROOT) / H_EDGE_2["universum_datei"]
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return {"US": list(d["US"]), "DE": list(d["DE"])}
+
+
+def h_edge_2_signale(kurse: Dict, ab_datum: Optional[str] = None,
+                     universum: Optional[Dict[str, List[str]]] = None
+                     ) -> Tuple[List[Dict], Dict]:
+    """(Fälle, Abdeckung) der Regel H-EDGE-2 — rein aus der Kursbasis.
+
+    Je Markt und Signaltag d (nur Tage, die in der Kursreihe des Tickers
+    existieren; ab ``ab_datum``, sonst Stichtag):
+      1. Rendite = Schluss[d] / Schluss[d − 126] − 1 für jeden Ticker des
+         eingefrorenen Universums mit Kurs an d und 126 Vortagen.
+      2. Oberes Drittel: nach Rendite absteigend (Gleichstand: Tickername),
+         Rang k (ab 0) zählt, wenn k * 3 < N (N = Ticker mit Rendite an d).
+      3. Rücksetzer: Abstand = (Hoch20 − Schluss) / Hoch20 × 100 mit
+         Hoch20 = höchster Schlusskurs der letzten 20 Kurstage inkl. d;
+         Kandidat, wenn 3 ≤ Abstand ≤ 8 und ATR(14) an d berechenbar > 0.
+      4. Ticker mit offenem Fall fallen VOR der Auswahl heraus; dann die
+         5 Kandidaten mit höchster Rendite.
+      5. Fall: Plan-Einstieg = Schluss[d], Stopp = Schluss − 2 × ATR(14),
+         Ziel = Hoch20. Offen bis zum Ausstiegstag (``simuliere``); ein
+         nicht reifer Fall bleibt bis zum Ende der Reihe offen. Neuer Fall
+         erst an einem Signaltag NACH dem Ausstiegstag.
+    """
+    from volatility import atr14  # noqa: PLC0415 — dieselbe Formel wie die Pipeline
+    p = H_EDGE_2
+    start = ab_datum or p["stichtag_utc"][:10]
+    uni = universum or universum_h_edge_2()
+    reihen = kurse.get("kurse") or {}
+    faelle: List[Dict] = []
+    tage_info: Dict[str, int] = {}
+    for markt in ("US", "DE"):
+        ticker = [t for t in uni[markt] if t in reihen]
+        idx = {t: {d: j for j, d in enumerate(reihen[t]["dates"])} for t in ticker}
+        tage = sorted({d for t in ticker for d in reihen[t]["dates"] if d >= start})
+        offen_bis: Dict[str, str] = {}
+        for d in tage:
+            renditen = []
+            for t in ticker:
+                j = idx[t].get(d)
+                if j is None or j < p["rendite_tage"]:
+                    continue
+                c, c0 = reihen[t]["closes"][j], reihen[t]["closes"][j - p["rendite_tage"]]
+                if _finite(c) and _finite(c0) and c0 > 0:
+                    renditen.append((-(c / c0 - 1), t, j))
+            renditen.sort()
+            n = len(renditen)
+            kand = []
+            for k, (neg_r, t, j) in enumerate(renditen):
+                if k * p["drittel"] >= n:
+                    break
+                cl = reihen[t]["closes"]
+                if j + 1 < p["hoch_tage"]:
+                    continue
+                hoch = max(cl[j - p["hoch_tage"] + 1: j + 1])
+                abstand = (hoch - cl[j]) / hoch * 100.0
+                if not (p["abstand_min_pct"] <= abstand <= p["abstand_max_pct"]):
+                    continue
+                atr = atr14(reihen[t]["highs"][:j + 1], reihen[t]["lows"][:j + 1], cl[:j + 1])
+                if atr is None or atr <= 0:
+                    continue
+                kand.append((t, j, cl[j], hoch, atr))
+            tage_info[f"{markt}|{d}"] = len(kand)
+            frei = [x for x in kand if not (x[0] in offen_bis and d <= offen_bis[x[0]])]
+            for t, j, c, hoch, atr in frei[: p["top_n"]]:
+                fall = {"ticker": t, "markt": markt, "created_utc": f"{d}T00:00:00Z",
+                        "signal_datum": d, "plan_einstieg": c,
+                        "stopp": c - p["atr_faktor"] * atr, "ziel": hoch,
+                        "quelle": "h_edge_2"}
+                faelle.append(fall)
+                dates = reihen[t]["dates"]
+                e = j + 1
+                res = simuliere(reihen[t]["opens"], reihen[t]["closes"], e,
+                                fall["stopp"], fall["ziel"]) if e < len(dates) else None
+                if res is None:
+                    offen_bis[t] = "9999-12-31"
+                else:
+                    # Ausstiegstag: Lücke → Einstiegstag; sonst erster Tag mit
+                    # Ereignis bzw. Tag 10 (gleiche Logik wie simuliere).
+                    aus = e
+                    if res[2] in ("invalidiert", "ziel"):
+                        aus = next(i for i in range(e, e + HORIZONT_TAGE)
+                                   if reihen[t]["closes"][i] == res[1])
+                    elif res[2] == "horizont":
+                        aus = e + HORIZONT_TAGE - 1
+                    offen_bis[t] = dates[aus]
+    werte = sorted(tage_info.values())
+    stats = {"signaltage": len(werte),
+             "kandidaten_je_tag": ({"min": werte[0], "median": werte[len(werte) // 2],
+                                    "max": werte[-1]} if werte else {})}
+    return faelle, stats
+
+
+def faelle_h_edge_2(kurse: Dict, ab_datum: Optional[str] = None) -> List[Dict]:
+    return h_edge_2_signale(kurse, ab_datum)[0]
+
+
+FALL_QUELLEN: Dict[str, Callable[[Dict, Dict, Optional[str]], List[Dict]]] = {
+    "sammlung": lambda coll, kurse, ab: faelle_aus_sammlung(coll, ab),
+    "h_edge_2": lambda coll, kurse, ab: faelle_h_edge_2(kurse, ab),
 }
 
 
@@ -252,7 +370,11 @@ def berechne_fall(fall: Dict, kurse: Dict, ziehungen: int = ZIEHUNGEN,
     k = _reihe(kurse, fall["ticker"])
     if k is None:
         return {"status": "keine_kurse"}
-    i = erster_einstiegs_index(k["dates"], fall["created_utc"], fall["markt"])
+    if fall.get("signal_datum"):
+        # H-EDGE-2: Einstieg = Eröffnung am Kurstag NACH dem Signaltag.
+        i = next((j for j, d in enumerate(k["dates"]) if d > fall["signal_datum"]), None)
+    else:
+        i = erster_einstiegs_index(k["dates"], fall["created_utc"], fall["markt"])
     if i is None:
         return {"status": "kein_einstiegstag"}
     if not _finite(k["opens"][i]):
@@ -332,6 +454,16 @@ def verdikt_h_edge_1(k: Dict) -> str:
     return "bestanden" if ok else "nicht bestanden"
 
 
+def verdikt_h_edge_2(k: Dict) -> str:
+    """Wie H-EDGE-1 (dieselben drei Kriterien, eigenes n_min)."""
+    if k.get("n", 0) < H_EDGE_2["n_min"]:
+        return "nicht entscheidbar"
+    ok = (k["mittel_diff"] >= H_EDGE_1["schwelle_r"]
+          and k["t"] > H_EDGE_1["t_min"]
+          and k["untergrenze_ticker_block"] > 0)
+    return "bestanden" if ok else "nicht bestanden"
+
+
 def holm(pwerte: Dict[str, float], alpha: float = 0.05) -> Dict[str, Dict]:
     """Holm über mehrere Hypothesen — WIEDERVERWENDET aus evaluate.holm."""
     import evaluate as ev  # noqa: PLC0415 — nur lesend
@@ -377,8 +509,11 @@ def kurse_holen(ziel: Path, jahre: int = JAHRE) -> Dict:
 
     daten: Dict[str, Dict] = {}
     ohne: List[str] = []
+    eingefroren = universum_h_edge_2()
     for markt, cfg in config.MARKETS.items():
-        for t in cfg["universe"]:
+        # config UND eingefrorene H-EDGE-2-Liste (Easy-Entscheid 14.12.2026).
+        alle = list(dict.fromkeys(list(cfg["universe"]) + eingefroren.get(markt, [])))
+        for t in alle:
             try:
                 df = yf.download(t, period=f"{jahre}y", interval="1d",
                                  auto_adjust=True, progress=False, threads=False)
@@ -415,6 +550,39 @@ def kurse_holen(ziel: Path, jahre: int = JAHRE) -> Dict:
     return payload
 
 
+def _auswerten_h_edge_2(coll: Dict, kurse: Dict, faelle2: Sequence[Dict],
+                       heute: Optional[str]) -> str:
+    """H-EDGE-2 wird am SELBEN Tag wie H-EDGE-1 ausgewertet: erst wenn
+    H-EDGE-1 n ≥ n_min hat oder der 30.06.2027 erreicht ist. Davor nur
+    zählen. Der Vergleich H-EDGE-1 gegen H-EDGE-2 ist nur beschreibend und
+    nutzt nur H-EDGE-1-Fälle ab dem H-EDGE-2-Stichtag."""
+    heute = heute or _dt.date.today().isoformat()
+    f1 = faelle_aus_sammlung(coll, H_EDGE_1["stichtag_utc"][:10])
+    ok1 = [r for r in (berechne_fall(f, kurse) for f in f1) if r["status"] == "ok"]
+    ok2 = [r for r in (berechne_fall(f, kurse) for f in faelle2) if r["status"] == "ok"]
+    if len(ok1) < H_EDGE_1["n_min"] and heute < H_EDGE_1["spaetestens"]:
+        return json.dumps({"n_rechenbar_h_edge_2": len(ok2),
+                           "n_rechenbar_h_edge_1": len(ok1), "hinweis":
+                           "H-EDGE-2 wird erst zusammen mit H-EDGE-1 ausgewertet"},
+                          ensure_ascii=False, indent=1)
+    if len(ok2) < H_EDGE_2["n_min"]:
+        return json.dumps({"n_rechenbar": len(ok2),
+                           "verdikt_h_edge_2": "nicht entscheidbar"},
+                          ensure_ascii=False, indent=1)
+    k = kennzahlen(ok2)
+    k["verdikt_h_edge_2"] = verdikt_h_edge_2(k)
+    stich2 = H_EDGE_2["stichtag_utc"][:10]
+    gemeinsam = [r for r, f in zip((berechne_fall(f, kurse) for f in f1), f1)
+                 if r["status"] == "ok" and f["created_utc"][:10] >= stich2]
+    if gemeinsam:
+        m1 = statistics.fmean(r["diff"] for r in gemeinsam)
+        k["vergleich_beschreibend"] = {
+            "zeitraum_ab": stich2, "n_h_edge_1": len(gemeinsam),
+            "mittel_h_edge_1": m1, "mittel_h_edge_2": k["mittel_diff"],
+            "differenz_h1_minus_h2": m1 - k["mittel_diff"]}
+    return json.dumps(k, ensure_ascii=False, indent=1)
+
+
 # ---------------------------------------------------------------------------
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -430,14 +598,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--heute", default=None, help="Datum JJJJ-MM-TT statt der echten Uhr (Tests)")
     a = ap.parse_args(argv)
 
-    # H-EDGE-1: --auswerten nur ab dem Stichtag (nie auf Altfällen).
-    stichtag_tag = H_EDGE_1["stichtag_utc"][:10]
+    # --auswerten nur ab dem Stichtag der jeweiligen Hypothese (nie Altfälle).
+    stichtag_tag = (H_EDGE_2 if a.quelle == "h_edge_2" else H_EDGE_1)["stichtag_utc"][:10]
     if a.auswerten:
         if a.ab_datum is None:
             a.ab_datum = stichtag_tag
         elif a.ab_datum != stichtag_tag:
             print(f"[edge_r_zufall] VERWEIGERT: --auswerten nur mit --ab-datum "
-                  f"{stichtag_tag} (H-EDGE-1), nicht {a.ab_datum}.", file=sys.stderr)
+                  f"{stichtag_tag} ({a.quelle}), nicht {a.ab_datum}.", file=sys.stderr)
             return 2
 
     for name, pfad in (("--out", a.out), ("--kurse", a.kurse if a.kurse_holen else None)):
@@ -453,9 +621,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     kurse = json.loads(Path(a.kurse).read_text(encoding="utf-8"))
     coll = json.loads(Path(a.sammlung).read_text(encoding="utf-8"))
-    faelle = FALL_QUELLEN[a.quelle](coll, a.ab_datum)
+    faelle = FALL_QUELLEN[a.quelle](coll, kurse, a.ab_datum)
     if a.abdeckung:
-        text = json.dumps(abdeckung(faelle, kurse), ensure_ascii=False, indent=1)
+        ab = abdeckung(faelle, kurse)
+        if a.quelle == "h_edge_2":
+            ab["h_edge_2"] = h_edge_2_signale(kurse, a.ab_datum)[1]
+        text = json.dumps(ab, ensure_ascii=False, indent=1)
+    elif a.quelle == "h_edge_2":
+        text = _auswerten_h_edge_2(coll, kurse, faelle, a.heute)
     else:
         ok = [r for r in (berechne_fall(f, kurse) for f in faelle) if r["status"] == "ok"]
         heute = a.heute or _dt.date.today().isoformat()

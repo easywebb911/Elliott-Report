@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import edge_r_zufall as er  # noqa: E402
 
-SHA_EDGE = "76c26d308fdfff31722e95953f80b1ab52884353cd29f9d30b004c48a18fd150"
+SHA_EDGE = "28ffadc2f1b5d61aa1e62b25359af2d87539297736781056a7a16f35b707bd04"
 
 REG = (ROOT / "docs/validation_registry.md").read_text(encoding="utf-8")
 ABSCHNITT = REG[REG.index("### 13.12.2026 — Präregistrierung H-EDGE-1"):]
