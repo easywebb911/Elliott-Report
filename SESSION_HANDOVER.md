@@ -378,7 +378,7 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-1 auswerten bei n≥150 rechenbaren Fällen, spätestens 30.06.2027 (Kursbasis nach dem Auswertungstag neu holen, dann einmalig --auswerten); bis dahin monatlich nur zählen | ref: H-EDGE-1
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-2 am selben Tag wie H-EDGE-1 auswerten (bei dessen n≥150, spätestens 30.06.2027), Mindest-n 150, Kursbasis nach dem Auswertungstag neu holen; dazu beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab 16.12.2026 | ref: H-EDGE-2
-- faellig_am: 2026-12-14 | status: offen | titel: Kriterium 1 (Trefferquote gegen Zufall, Holm) der Auswertung 07.12. nachrechnen — Kursbasis eval_prices Lauf #4 (run 49124899058), Artefakt eval-prices-snapshot verfällt 12.01.2027 | ref: run 49124899058
+- faellig_am: 2026-12-14 | status: erledigt | erledigt_am: 2026-12-14 | grund: gerechnet, NICHT signifikant (p=0,334), s. Abschnitt 8 Eintrag 14.12.2026 Kriterium 1 | titel: Kriterium 1 (Trefferquote gegen Zufall, Holm) der Auswertung 07.12. nachrechnen — Kursbasis eval_prices Lauf #4 (run 49124899058), Artefakt eval-prices-snapshot verfällt 12.01.2027 | ref: run 49124899058
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -2502,7 +2502,9 @@ Beleg = Abschnitt 3.)
   weil die AUC-Untergrenze unter 0,5 liegt, steht das Gesamturteil fest.
   **Kriterium 1 (Trefferquote gegen Zufall) ist noch nicht gerechnet** —
   die Kursbasis fehlte (`data/eval_prices.json`). Nachholen: Wiedervorlage
-  14.12.2026 (Lauf #4, run 49124899058). Sensitivität ohne Marker: gleiches
+  14.12.2026 (Lauf #4, run 49124899058). **→ Nachgerechnet 14.12.2026:
+  nicht signifikant (p = 0,334), s. Eintrag „14.12.2026 — Kriterium 1“.**
+  Sensitivität ohne Marker: gleiches
   Bild. Cluster-Rechnung: nur der Tag-Block liegt über 0,5.
   Zum Vergleich: 06.09.2026 (n = 101) lag die AUC bei 0,647.
   (2) **Explorativ „ohne Vortageskurs":** gleiches Bild, keine Untergrenze
@@ -2602,6 +2604,30 @@ Beleg = Abschnitt 3.)
   gemeldet). Darum nichts auf erledigt gesetzt. Die Sperre selbst ist seit
   07.12.2026 aufgehoben (Eintrag oben); offen bleibt nur der
   prevclose-Marker (`--live`, `MARKERS`, Registry-Hinweis).
+- **14.12.2026 — Kriterium 1 der Auswertung 07.12. nachgerechnet: NICHT
+  signifikant. Gesamturteil „NICHT BESTANDEN" damit vollständig belegt.**
+  Gerechnet nur lesend, nichts committet außer diesem Eintrag:
+  `python scripts/evaluate.py --sammlung <Datei> --kurse <Datei> --out
+  /tmp/…` (Ausgabe außerhalb des Repos; `data/forward_collection.json` und
+  `data/evaluation/ergebnis.json` per MD5 vorher = nachher geprüft).
+  **Population:** `data/forward_collection.json` aus Commit `d426248`
+  (05.12.2026, letzter Daten-Commit vor der Auswertung am 07.12.) — ergibt
+  genau **297** auswertbare Fälle (gesammelt 342, gereift 303,
+  PRU-Ausschluss 6), dieselbe AUC **0,5707** wie offiziell.
+  **Kursbasis:** Artefakt `eval-prices-snapshot` aus Lauf #4 (run
+  49124899058, 13.12.2026), Datei `eval_prices_snapshot.json`.
+  **Ergebnis:** 127 von 297 Treffern = **42,76 %**; Zufall im Mittel
+  **41,65 %** (5–95 %: 38,05–45,45 %), **p = 0,334** bei 10.000 Ziehungen,
+  Seed 20260728; nach Holm unverändert nicht signifikant. Die AUC bleibt
+  nach Holm signifikant (p korrigiert 0,037), reicht laut Registry allein
+  aber nicht. Zeitraum der Fälle 22.07.–20.11.2026.
+  **Abweichung, gemeldet statt geglättet:** In diesem Lauf liegt die
+  AUC-Untergrenze bei **0,4935**, im Eintrag 07./08.12. steht **0,4955**.
+  Beide liegen unter 0,5, das Urteil ändert sich nicht. Vermutete Ursache
+  (unbelegt): Mit Kursbasis zieht `evaluate.run` zuerst die Zufallstage,
+  dadurch läuft der Bootstrap auf einem anderen Stand des Zufallsgenerators.
+  **In Alltagssprache:** Die Setups treffen kaum öfter als zufällige Tage.
+  Der Score ist kein Kaufsignal; die Edge-Frage beantworten H-EDGE-1/-2.
 
 ---
 
