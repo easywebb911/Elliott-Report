@@ -22,6 +22,17 @@ Marker **65 von 194** tragen mindestens einen (`in_session_creation` 55 ·
 `data/in_session_evidence.json` **17 Einträge** (unverändert) · Universum
 **353** Ticker (US 236 · DE 117, unverändert seit #93/#94).
 
+> **AKTUELLER STAND 14.12.2026 (nach PR #225, `main` `230d197`)** — die
+> Zeile „Stand: 11.10.2026" oben ist historisch und bleibt stehen. Gegen
+> `main` gemessen, nicht aus dem Gedächtnis: **2289 Tests grün** (volle
+> Suite) · Sammlung **354 Records** (323 gereift, 317 auswertbar,
+> `scripts/forward_collection.py::eval_counts`) · Wartung `--dry-run`
+> **0 Befunde**. **Für einen neuen Chat zuerst lesen:** Abschnitt 8, Einträge
+> „07./08.12.2026 — Score-Auswertung (offiziell)" und „08.–14.12.2026 —
+> Edge-Programm", dazu der Block WIEDERVORLAGEN (Abschnitt 3) und der
+> Hygiene-Backlog (Abschnitt 4, P3). **Leitlinie seit 08.12.2026: Alles
+> ordnet sich dem Thema Edge unter.**
+
 > **Realitätscheck 29.09.2026 (read-only-Diagnose, s. PR mit diesem
 > Update):** dieses Dokument war seit #151 (27.09.2026) nicht mehr auf
 > Stand — **1 gemergter PR (#153)** fehlte im PR-Index (Proaktiver
@@ -356,10 +367,10 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 
 <!-- WIEDERVORLAGEN-START -->
 - faellig_am: 2026-11-04 | status: erledigt | erledigt_am: 2026-11-11 | titel: Rohwert-Log (Close der verworfenen letzten Zeile) nach dem naechsten Tageslauf pruefen — Ursache NaN/None/String? | ref: #211
-- faellig_am: 2026-11-06 | status: offen | titel: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren | ref: #196
+- faellig_am: 2027-01-04 | status: offen | verschoben_von: 2026-11-06 | verschoben_am: 2026-12-14 | grund: Baseline liegt vor (data/source_coverage.json, 69 Einträge 26.10.–12.12.2026), die Prüfung auf Fehlalarm oder verpassten Ausfall ist aber nicht erfolgt; zusammen mit Registry-Eintrag SOURCE_COVERAGE_* und Wächter-Fehlalarm-Quote | titel: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren | ref: #196
 - faellig_am: 2026-11-06 | status: erledigt | erledigt_am: 2026-11-14 | grund: ENTFALLEN, Easy-Entscheid 14.11. (Ruleset bleibt aus) | titel: Ruleset Main am Laptop einschalten (Bedingung für Agent mit Selbstmerge) | ref: #209
 - faellig_am: 2026-11-06 | status: erledigt | erledigt_am: 2026-11-14 | grund: ENTFALLEN, Easy-Entscheid 14.11. (Ruleset bleibt aus) | titel: Nach Ruleset-Einschalten zweistufig prüfen: (1) harmloser Doku-PR muss per Squash durchgehen, (2) Easy tippt den daily-Lauf von Hand an, er muss grün enden und sein Commit muss auf main landen — erst danach Auftrag 5 neu starten | ref: #210
-- faellig_am: 2026-11-13 | status: offen | titel: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus) | ref: #209
+- faellig_am: 2027-01-04 | status: offen | verschoben_von: 2026-11-13 | verschoben_am: 2026-12-14 | grund: Easy 14.12. — Anfang Januar 2027 neu bewerten, mit sauberer Fehlalarm-Quote des Wächters | titel: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus) | ref: #209
 - faellig_am: 2026-11-24 | status: offen | titel: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen) | ref: #198
 - faellig_am: 2026-12-07 | status: offen | titel: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte) | ref: #194, #190, #158, #160, #162, #199
 - faellig_am: 2026-12-07 | status: offen | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
@@ -367,6 +378,7 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-1 auswerten bei n≥150 rechenbaren Fällen, spätestens 30.06.2027 (Kursbasis nach dem Auswertungstag neu holen, dann einmalig --auswerten); bis dahin monatlich nur zählen | ref: H-EDGE-1
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-2 am selben Tag wie H-EDGE-1 auswerten (bei dessen n≥150, spätestens 30.06.2027), Mindest-n 150, Kursbasis nach dem Auswertungstag neu holen; dazu beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab 16.12.2026 | ref: H-EDGE-2
+- faellig_am: 2026-12-14 | status: offen | titel: Kriterium 1 (Trefferquote gegen Zufall, Holm) der Auswertung 07.12. nachrechnen — Kursbasis eval_prices Lauf #4 (run 49124899058), Artefakt eval-prices-snapshot verfällt 12.01.2027 | ref: run 49124899058
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -405,6 +417,15 @@ Datum nachtragen, falls Easy Stufe 3 reaktiviert.
   Falschmeldung (zu empfindlich) oder ein verpasster Ausfall (zu großzügig)
   aufgetreten? Falls ja: Konstanten anpassen. Falls nein: Zeitraum verlängern
   und erneut vorlegen. Nicht Teil dieses PRs — bewusst spätere Entscheidung.
+  **NACHTRAG 14.12.2026 — neu vorgelegt auf 04.01.2027 (nicht erledigt).**
+  Beleg: Die Baseline existiert (`data/source_coverage.json`, 69 Einträge
+  vom 26.10. bis 12.12.2026), aber im Handover steht keine Auswertung, ob
+  eine Falschmeldung oder ein verpasster Ausfall auftrat; `config.py`
+  (Zeilen 289–294) trägt weiter die Start-Werte 24 h / 24 h / 7 Tage. Darum
+  **nicht** auf erledigt gesetzt. Gleicher Termin wie Auftrag 5, weil beide
+  an derselben Frage hängen (saubere Fehlalarm-Quote), und weil der
+  Registry-Eintrag für die drei `SOURCE_COVERAGE_*`-Werte laut Eintrag
+  11.11.2026 am besten zusammen mit dem Schwellen-Entscheid kommt.
   **Zusätzlich offen aus demselben Auftrag:** `ki_kommentare`-Zahlen setzen
   `beantwortet == erwartet` (keine eigene „beantwortet, aber leer"-Unterscheidung
   für die KI-Stufe — `agent_comment.annotate_agent_comments` kennt diesen
@@ -697,6 +718,46 @@ gemergt, P0 bleibt *leer*.
 6. **Namens-Überlappung `series_summary` / `_count_from_series`** (kosmetischer
    Nit aus #74, bewusst nicht umbenannt — Test-Churn in einem sonst additiven
    PR).
+
+**P3-Nachtrag 14.12.2026 (neu, je mit Beleg, ohne Auftrag):**
+
+7. **`market_calendar.sitzung_beendet` kennt kein Wochenende**
+   (`scripts/market_calendar.py` Zeilen 171–190): vergleicht nur die
+   Uhrzeit mit dem Sitzungsschluss, auch an Samstag/Sonntag. Gemeldet in
+   #221, dort bewusst nicht angefasst.
+8. **Eingabe `jahre` in `eval_prices.yml` wird nicht weitergereicht**
+   (`.github/workflows/eval_prices.yml` Zeilen 22–25 definieren sie; der
+   Aufruf `evaluate.py --kurse-holen` nutzt sie nicht). Wer beim Start eine
+   andere Zahl eintippt, bekommt still trotzdem den Standard.
+9. **Kalender kennt nur gemeinsame NYSE/Xetra-Schließtage**
+   (`market_calendar.is_trading_day`, Zeilen 60–62: „kein gemeinsamer
+   Voll-Schließtag"). Beispiel aus #221: US-Thanksgiving gilt als
+   US-Handelstag. Die Edge-Messung (#222) umgeht das über fehlende Kurstage.
+10. **Registry fehlen `SOURCE_COVERAGE_RING_MAX`, `_WINDOW_HOURS`,
+    `_WINDOW_DAYS`** (`config.py` 289–294; in `docs/validation_registry.md`
+    kein Treffer). Der Wächter meldet nur `SOURCE_COVERAGE_RING_MAX` (Fund
+    „fehlende_registry"), die anderen beiden nicht. Registry = geschützte
+    Zone, Easy mergt. Termin: Wiedervorlage Fenster-Schwellen 04.01.2027.
+11. **`auswertung_stichtage.py --out` schützt das Repo-Wurzelverzeichnis
+    nicht** (`_pfad_verboten`, ~Zeile 424: verboten sind nur `data/` und
+    `docs/`; ein Pfad direkt im Repo-Wurzelverzeichnis wird erlaubt).
+12. **`tests/test_chart_vorschau.py` überspringt das ganze Modul, wenn kein
+    US-Kandidat mit vollständigen Chart-Feldern vorhanden ist**
+    (~Zeilen 425–436, `pytest.skip(..., allow_module_level=True)`). Folge:
+    an solchen Tagen prüft dieser Test still nichts.
+13. **Alte Branches:** am 14.12.2026 liegen **62 Branches** auf dem Remote
+    (inkl. `main`, per GitHub-API gezählt) — der alte Satz unten („rund
+    zwanzig") ist damit überholt. Ein Aufräum-Lauf ist möglich; Löschen
+    bleibt Easys Entscheidung.
+14. **Wächter-Fehlalarme:** 8 der Funde sind „Testdaten veraltet"-
+    Fehlalarme (Befund 11.11.2026, Lauf #40; lokal am 14.12. weiter 8
+    `testdaten_drift`-Funde). Fixer-PR B (Fehlalarme abstellen) ist
+    **geparkt**.
+15. **Review-Wecker-Test wird bei verstrichenem Termin still rot**
+    (`test_der_review_wecker_kennt_sein_datum_wieder`, Befund #224): er
+    nutzt die echte Uhr und wird ab Montag 05.07.2027 wieder rot.
+    Vorschlag aus #224 (nicht gebaut): bei überschrittenem Termin nur
+    warnen statt rot.
 
 **Aufräum-Schuld, klein aber real:** auf dem Remote liegen rund **zwanzig alte
 Feature-Zweige** aus längst gemergten PRs (darunter `claude/wiederhol-abruf` zum
@@ -1097,7 +1158,7 @@ bewusst **weg** (Rauschen); erst wieder aufgreifen, wenn Easy es ausdrücklich w
   Die Mergbarkeit hängt aktuell nicht am CI-Lauf; Easy wartet trotzdem
   bewusst auf Grün, bevor gemergt wird. Das **Einschalten** dieses
   Rulesets ist **nicht** Teil dieses Baus (eigene Diagnose später, wegen
-  Wirkung auf Codes Self-Merges).
+  Wirkung auf Codes Self-Merges). *(überholt: Ruleset bleibt aus — Entscheid 14.11.2026, Abschnitt 8)*
 - **10./11.10.2026 — Sekundäre Erfolgsregel „nicht invalidiert" (Easy-
   Entscheid, Variante B, #176).** Zusätzlich zur Primärwertung (UNANGETASTET):
   Zone erreicht, Extension erreicht und gereift-neutral zählen positiv;
@@ -2224,6 +2285,7 @@ Beleg = Abschnitt 3.)
   Easy selbst aktivieren (NICHT automatisch eingestellt) — Pflichtprüfung
   dort ist weiterhin NUR `test` (ci.yml), NICHT `schutz-sperre`, sonst
   könnte Easy einen Zonen-PR gar nicht mehr selbst mergen.
+  *(überholt: Ruleset bleibt aus — Entscheid 14.11.2026, Abschnitt 8)*
 - **Wartung 26.10.2026 rot = bekannter Chromium/dbus-Flake, kein Defekt
   (Lauf https://github.com/easywebb911/Elliott-Report/actions/runs/40330424836):**
   `test_verlustbild_viewport.py::test_kein_horizontales_ueberlaufen_bei_360_und_390px`
@@ -2319,7 +2381,8 @@ Beleg = Abschnitt 3.)
   über das Trigger-Werkzeug haben keinen Repo-/GitHub-Zugang (belegt am
   Sofort-Test, Aufgabe deaktiviert, ID `trig_01KveCoSKHa57F5bn3on73Rc`);
   Start erst nach Ruleset (Laptop) und aus einer Sitzung mit angehängtem
-  Repo. (Dieser Nachtrag: PR #209.)
+  Repo. (Dieser Nachtrag: PR #209.) *(überholt: Ruleset bleibt aus — Entscheid 14.11.2026, Abschnitt 8)* — neue
+  Wiedervorlage Auftrag 5: 04.01.2027.
 - **31.10.2026 — Token-Prüfung der Push-Workflows (read-only):** `daily.yml`,
   `maintenance.yml`, `midday_report_refresh.yml` und `daily_retry_watcher.yml`
   pushen alle mit dem Standard-GITHUB_TOKEN als `github-actions[bot]`. Kein
@@ -2328,7 +2391,7 @@ Beleg = Abschnitt 3.)
   echter Push unter dem Ruleset ist noch nicht bewiesen. **Hinweis:** Der
   Bypass „GitHub Actions" ist pauschal. Neue Workflow-Dateien mit
   `contents: write` werden weiter nur von Easy gemerged. (Dieser Nachtrag:
-  PR #210.)
+  PR #210.) *(überholt: Ruleset bleibt aus — Entscheid 14.11.2026, Abschnitt 8)*
 - **03.11.2026 — PR #211: Close-Rohwert der verworfenen letzten Zeile ins
   Log (nur Logging).** Teil 1 des Auftrags (`mark_stale_market_records.py`
   auf die sitzungsbewusste Regel umstellen) bewusst **nicht** umgesetzt:
@@ -2366,7 +2429,8 @@ Beleg = Abschnitt 3.)
   `docs/validation_registry.md`.
 - **11.11.2026 — Ruleset „Main" (id 19583923), Stand 11.11.:** Enforcement
   DISABLED, kein Ziel, Bypass-Liste leer. Die Einrichtung vom 06.11. ist
-  **NICHT** erfolgt. Wiedervorlage 06.11. bleibt offen. **Bot-PRs, Stand
+  **NICHT** erfolgt. Wiedervorlage 06.11. bleibt offen. *(überholt: Ruleset bleibt aus — Entscheid 14.11.2026, Abschnitt 8)*
+  **Bot-PRs, Stand
   korrigiert (14.11.2026, ersetzt den Hinweis vom 11.11.):** Der Lauf für
   „test" wird auf Bot-PRs angelegt, wartet aber auf Freigabe
   (`action_required`). Belege: #175 grün nach Freigabe, #187 rot nach
@@ -2429,6 +2493,37 @@ Beleg = Abschnitt 3.)
   (5) Beide Fassungen der Sperre (Abschnitt 4, Eintrag 03.10.2026 #162,
   und der Eintrag zu `evaluate_nicht_invalidiert.py`) verweisen hierher;
   ihr Text bleibt stehen.
+- **07./08.12.2026 — Score-Auswertung (offiziell): NICHT BESTANDEN.**
+  Quelle der Zahlen: Code-Berichte der Sitzung 07./08.12.2026 (nur lesend
+  gerechnet, nicht committet; `scripts/auswertung_stichtage.py`). Im Repo
+  selbst liegt keine Ergebnis-Datei dazu.
+  (1) **Ergebnis:** AUC **0,5707**, Untergrenze **0,4955** (< 0,5),
+  **n = 297** reife Fälle. Die Registry verlangt beide Primär-Kriterien;
+  weil die AUC-Untergrenze unter 0,5 liegt, steht das Gesamturteil fest.
+  **Kriterium 1 (Trefferquote gegen Zufall) ist noch nicht gerechnet** —
+  die Kursbasis fehlte (`data/eval_prices.json`). Nachholen: Wiedervorlage
+  14.12.2026 (Lauf #4, run 49124899058). Sensitivität ohne Marker: gleiches
+  Bild. Cluster-Rechnung: nur der Tag-Block liegt über 0,5.
+  Zum Vergleich: 06.09.2026 (n = 101) lag die AUC bei 0,647.
+  (2) **Explorativ „ohne Vortageskurs":** gleiches Bild, keine Untergrenze
+  über 0,5. **Nie als Beleg zitieren.**
+  (3) **Schatten-Score `score_shadow_inval_cap20` VERWORFEN:** in allen
+  Varianten schlechter als der Live-Score (Differenz −0,117, Intervall ganz
+  unter 0). Die Registry-Regel (#194) kennt nur „besser" oder „nicht
+  entscheidbar" — formal also „nicht entscheidbar", in der Sache
+  **schlechter**.
+  (4) **Easy-Entscheide:** Score **unangetastet**; ein hoher Score ist
+  **kein Kaufsignal**. Frontend-Hinweis dazu **abgelehnt** (Anzeige bleibt).
+  Regime-Analyse **GESTRICHEN** (293 risk_on gegen 4 risk_off — daraus
+  folgt nichts). 53-Fälle-Verlängerung **GESTRICHEN** (Fälle durch
+  Nichttreffer vorselektiert). Economic-Edge-Report bleibt **geparkt**.
+  Setup-Typ-Befund (Trefferquote W4 0,58 gegen W2 0,34; AUC innerhalb
+  eines Typs ~0,49) **nur beschreibend**, kein Score-Umbau.
+  (5) **Leitlinie ab 08.12.2026: Alles ordnet sich dem Thema Edge unter.**
+  Andere Arbeit nur, wenn sie der Edge-Messung dient oder deren Daten
+  sauber hält.
+  (6) Die Wiedervorlage „Score-Review" (07.12.) steht im Block weiter
+  **offen** — ihr Abschluss ist nicht Teil dieses Nachtrags (Easy).
 - **13.12.2026 — Easy-Entscheid: Präregistrierung H-EDGE-1 (Edge in R gegen
   Zufalls-Einstieg).** Wortlaut und alle Regeln in `docs/validation_registry.md`,
   Abschnitt „13.12.2026 — Präregistrierung H-EDGE-1"; Skript
@@ -2476,6 +2571,37 @@ Beleg = Abschnitt 3.)
   grün). Echte Abdeckung konnte in der Sitzung nicht gezählt werden
   (Artefakt-Download vom Proxy gesperrt; vor dem 16.12. gäbe es ohnehin
   keine Signaltage).
+
+- **08.–14.12.2026 — Edge-Programm (Überblick).** PRs: **#221**
+  (geplante `daily`-Läufe, die in eine Sitzung fallen → `REPORT_ONLY`,
+  keine Records), **#222** (`scripts/edge_r_zufall.py` +
+  `.github/workflows/edge_r_kurse.yml`, Edge in R gegen Zufalls-Einstieg),
+  **#223** (Präregistrierung H-EDGE-1), **#224** (`SCORE_REVIEW_BY` =
+  2027-06-30), **#225** (Präregistrierung H-EDGE-2). Details je PR in den
+  Einträgen oben und in `docs/validation_registry.md`.
+  **Kernbefunde:** (a) Der DE-Vortageskurs entsteht bei geplanten Läufen,
+  die erst ab 00 UTC starten (GitHub-Verzögerung 3,5–23 h, laut PR-Text #221);
+  betroffen 81 von 82 Nacht-DE-Records (Quelle: Code-Bericht, im Repo nicht
+  abgelegt). Für die Edge-Messung gelöst: Einstieg = nächste Eröffnung
+  (#222). Die **Altsammlung bleibt betroffen**. (b) R-Streuung 0,681,
+  Fallrate ~65 pro Monat (Quelle: Code-Diagnose 08.12., im Repo nicht
+  abgelegt). (c) Kosten-Annahme US 0,10 % / DE 0,30 % je Hin- und
+  Rückweg (`KOSTEN_PROZENT` in `scripts/edge_r_zufall.py`, #222); Easys
+  echte Kosten sind noch nicht genannt.
+  **Arbeitsregel (Easy, 14.12.2026):** Claude startet Läufe, die nur lesen,
+  selbst. **Mergen bleibt bei Easy.**
+- **14.12.2026 — Nachtrag PR-Verweise** (der Wächter meldete sie als
+  fehlend im Handover; Titel laut GitHub): **#215** (11.11., Handover:
+  Rohwert-Wiedervorlage erledigt, Wächter-Befund 11.11., Ruleset-Stand),
+  **#217** (14.11., Handover: Ruleset bleibt aus, Bot-PR-Stand korrigiert,
+  Edge-Lit-Check), **#219** (30.11., Test chart-vorschau: Pixel-Reihenfolge
+  der Zonen aus den Preisen), **#220** (07.12., Handover: Stale-Sperre
+  aufgelöst). Inhalte stehen bereits in den Einträgen oben.
+- **14.12.2026 — Stale-Sperre im Block WIEDERVORLAGEN:** Es gibt dort
+  **keinen** eigenen Eintrag nur für die Sperre (so schon in #220
+  gemeldet). Darum nichts auf erledigt gesetzt. Die Sperre selbst ist seit
+  07.12.2026 aufgehoben (Eintrag oben); offen bleibt nur der
+  prevclose-Marker (`--live`, `MARKERS`, Registry-Hinweis).
 
 ---
 
