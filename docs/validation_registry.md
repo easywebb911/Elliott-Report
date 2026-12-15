@@ -3431,3 +3431,27 @@ festgenagelt (`tests/test_h_edge_2_praereg.py`).
 **Festgenagelt:** SHA256 `scripts/h_edge_2_universum.json`:
 `023daa5f49611e0cef4b72e87953996a0d25d6aeb52e93e5e40d89911cd76c91`; SHA256 `scripts/edge_r_zufall.py` (dieselbe Datei
 wie H-EDGE-1): `28ffadc2f1b5d61aa1e62b25359af2d87539297736781056a7a16f35b707bd04`.
+
+### 15.12.2026 — Hinweis: Marker `prevclose_entry_suspect` gesetzt, zählt NICHT zur Sensitivitätsauswertung (Easy-Entscheid 14.12.2026)
+
+Reiner Hinweis, **keine neue Regel, keine Änderung an einer Auswertung.**
+
+- **Was:** `python scripts/mark_prevclose_entry_records.py --live --date
+  2026-12-15` hat **98** Records in `data/forward_collection.json` (und der
+  Kopie unter `docs/data/`) mit dem Feld `prevclose_entry_suspect` versehen
+  (Skript und Regel aus PR #212). Betroffen sind Fälle, deren Lauf auf dem
+  Kurs-Stand vom Vortag entstand (zuletzt FRA.DE, Lauf 08.12.2026).
+- **Nur ein Etikett:** kein anderes Feld der Records ändert sich (geprüft:
+  alle Records ohne das neue Feld identisch zum Stand davor). Das Feld steht
+  nicht in `FROZEN_FIELDS`; `evaluate.py` (v1) liest es nicht.
+- **BEWUSST NICHT in `filter_sensitivity_sammlung.MARKERS`.** Der Eintrag
+  vom 08.08.2026 legt die Sensitivitätsauswertung (b) auf die **drei**
+  damaligen Marker fest und schließt weitere Varianten nach Sicht der
+  Ergebnisse aus („KEINE WEITEREN VARIANTEN POST HOC"). Die Auswertung vom
+  07./08.12.2026 ist gelaufen; ein vierter Marker in (b) wäre genau eine
+  solche Variante. Die explorative Zeile „ohne Vortageskurs" bleibt
+  explorativ und ist nie Beleg.
+- **Keine Wirkung auf H-EDGE-1/H-EDGE-2:** dort ist der Einstieg die
+  nächste Eröffnung, nicht der eingefrorene Kurs.
+- **Rückweg:** `python scripts/mark_prevclose_entry_records.py --purge
+  --live` (stellt Byte-Identität her, geprüft am 14.12.2026) oder Revert.
