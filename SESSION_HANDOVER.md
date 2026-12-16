@@ -373,7 +373,7 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2027-01-04 | status: offen | verschoben_von: 2026-11-13 | verschoben_am: 2026-12-14 | grund: Easy 14.12. — Anfang Januar 2027 neu bewerten, mit sauberer Fehlalarm-Quote des Wächters | titel: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus) | ref: #209
 - faellig_am: 2026-11-24 | status: erledigt | erledigt_am: 2026-12-14 | grund: ÜBERHOLT, Easy-Entscheid 14.12. — sollte das Review 07.12. vorbereiten, das ist vorbei; offene Punkte stehen im Hygiene-Backlog | titel: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen) | ref: #198
 - faellig_am: 2026-12-07 | status: erledigt | erledigt_am: 2026-12-14 | grund: Easy-Entscheid 14.12. — Auswertung 07./08.12. fertig inkl. Kriterium 1, alle Teilpunkte entschieden (Abschnitt 8); nächstes Urteil über H-EDGE-1/-2 bis 30.06.2027 | titel: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte) | ref: #194, #190, #158, #160, #162, #199
-- faellig_am: 2026-12-21 | status: offen | verschoben_von: 2026-12-07 | verschoben_am: 2026-12-15 | grund: (a) und (c) am 15.12. umgesetzt (98 Records markiert, Registry-Hinweis); offen nur noch (b) — Claude rät ab (Registry 08.08. verbietet weitere Varianten nach Sicht der Ergebnisse), Easy-Entscheid steht aus | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
+- faellig_am: 2026-12-21 | status: erledigt | erledigt_am: 2026-12-16 | entscheid: (b) GESTRICHEN, Easy 16.12. — Registry 08.08. erlaubt keine weitere Variante | verschoben_von: 2026-12-07 | verschoben_am: 2026-12-15 | grund: (a) und (c) am 15.12. umgesetzt (98 Records markiert, Registry-Hinweis); offen nur noch (b) — Claude rät ab (Registry 08.08. verbietet weitere Varianten nach Sicht der Ergebnisse), Easy-Entscheid steht aus | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-1 monatlich nur zählen: rechenbare Fälle ab 15.12.2026 per scripts/edge_r_zufall.py --abdeckung --ab-datum 2026-12-15 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-1
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-1 auswerten bei n≥150 rechenbaren Fällen, spätestens 30.06.2027 (Kursbasis nach dem Auswertungstag neu holen, dann einmalig --auswerten); bis dahin monatlich nur zählen | ref: H-EDGE-1
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
@@ -2675,6 +2675,41 @@ Beleg = Abschnitt 3.)
   auf drei Marker fest und verbietet weitere Varianten nach Sicht der
   Ergebnisse. Easys Entscheid zu (b) steht aus (Wiedervorlage 21.12.2026).
   Rückweg: `--purge --live` (Byte-Identität geprüft) oder Revert.
+  **NACHTRAG 16.12.2026 — (b) GESTRICHEN (Easy-Entscheid).** Der Marker
+  kommt nicht in `filter_sensitivity_sammlung.MARKERS`. Wiedervorlage
+  erledigt.
+- **16.12.2026 — DIAGNOSE Lauf-Verzug (nur gelesen, nichts gebaut).**
+  (1) **Der Verzug betrifft alle geplanten Workflows, nicht nur `daily`:**
+  `midday_report_refresh` (Cron 12:00 UTC) startete am 15.12. um 09:23 UTC
+  des Folgetags, `staleness_check` (06:00) um 23:41, `maintenance`
+  (Mo 06:30) am 15.12. um 02:25. Ursache liegt also bei GitHubs Zeitplan,
+  nicht im Repo. (2) **Verlauf `daily`, Median des Verzugs je Halbmonat:**
+  September 1,9–2,1 h · Oktober 3,1 / 2,4 h · November 4,0 / 5,5 h ·
+  Dezember (bis 15.) **12,5 h** (min 5,1, max 23,0). Bisher fiel kein Lauf
+  ganz aus. (3) **Sicheres Fenster:** weder US- noch DE-Sitzung offen,
+  grob 21:00–08:00 UTC; mit Cron 22:45 UTC reicht das nur bis ~9 h Verzug.
+  (4) **Web-Check:** GitHub nennt Verzug bei geplanten Läufen selbst als
+  möglich; als verlässlichster Weg gilt in Community-Berichten ein Anstoß
+  von außen über `workflow_dispatch` (Quelle u. a.
+  github.com/orgs/community/discussions/201738 — dort 8–14 h Verzug).
+  (5) **Geprüft für einen Anstoß per Dispatch:** `daily.yml` hat
+  `workflow_dispatch`; das Sitzungs-Gate (Zeile 132 ff.) bricht ab, wenn
+  eine Sitzung läuft; die Registry zu H-EDGE-1 schränkt die Art des
+  Auslösers nicht ein. **Ungeprüft:** ob ein zweiter Lauf am selben
+  Kalendertag (Dispatch + verspäteter Cron) immer sauber bleibt
+  (`forward_collection.py` ~Zeile 1159 behandelt den Fall; die Marker-
+  Geschichte `episode_split_suspect` mahnt zur Vorsicht).
+  (6) **Gegenmittel, Easys Entscheid, nichts gebaut:** A) Anstoß von
+  außen zu fester Zeit (Uhr außerhalb von GitHub oder ein geplanter
+  Claude-Auftrag) — am verlässlichsten, braucht einen Zugang von außen;
+  B) mehrere Cron-Zeiten über den Tag — bleibt im Repo, aber Glückssache
+  bei wanderndem Verzug, mehr Push-Meldungen, Workflow = Schutz-Zone;
+  C) nichts tun und am 21.12. zählen.
+  (7) **Nebenbefund, bestätigt Eintrag 08.–14.12.:** Seit September
+  tragen DE-Records aus Nachtläufen fast alle den Vortageskurs
+  (22–01 UTC: 34 von 34; 02–08 UTC: 48 von 49) — auch ein pünktlicher
+  Lauf heilt das nicht. Für H-EDGE-1 unerheblich (Einstieg = nächste
+  Eröffnung).
 
 ---
 
