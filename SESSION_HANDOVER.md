@@ -2807,6 +2807,11 @@ Beleg = Abschnitt 3.)
   und Marker zwei Zeilen entfernt melden weiter).
   **Künftig:** Wer einen Test bewusst gegen einen festen Stand pinnt,
   setzt den Marker mit Grund — im Diff sichtbar, im Review prüfbar.
+  **Neues CI-Tor:** `test_echter_repo_stand_hat_keinen_drift_fund_mehr`
+  wird rot, sobald ein PR einen neuen Drift-Fund einführt — gewollt. Dann
+  den Test reparieren oder, wenn bewusst gepinnt, den Marker setzen.
+  Guardian 17.12.: keine Blocker; bekannte Grenzen des Markers: er wirkt
+  auch aus einem String heraus und für die Zeile direkt darunter.
   Rückweg: Revert.
 
 ---
