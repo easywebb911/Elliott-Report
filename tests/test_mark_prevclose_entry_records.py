@@ -202,6 +202,7 @@ def test_der_replay_findet_die_23_treffer_seit_20_10(replay):
     gefunden = [(t["ticker"], t["market"], t["run_utc"], t["lag_trading_days"])
                 for t in replay
                 if AB_DATUM_UTC <= t["run_utc"] < REPLAY_STICHTAG_UTC]
+    # waechter: eingefroren (Fenster AB_DATUM_UTC bis REPLAY_STICHTAG_UTC)
     assert gefunden == ERWARTETE_PREVCLOSE_TREFFER_SEIT_2026_10_20
 
 

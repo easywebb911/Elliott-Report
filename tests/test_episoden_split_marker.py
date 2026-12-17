@@ -302,6 +302,7 @@ def test_der_replay_findet_die_zehn_echten_faelle(staende_bis_pin):
     treffer = mes.finde_splits(staende_bis_pin)
     gefunden = [(t["ticker"], t["run_date"], t["neue_episode"],
                  t["would_have_extended"]) for t in treffer]
+    # waechter: eingefroren (Replay nur bis BESTAND_COMMIT_SPLITS, 26.10.2026)
     assert gefunden == ERWARTETE_FAELLE
 
 

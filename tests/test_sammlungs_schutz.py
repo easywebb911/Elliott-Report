@@ -763,6 +763,7 @@ def test_der_ausgelieferte_bestand_traegt_die_vier_marker():
     markiert = [(r["ticker"], r["market"], r[msr.MARKER]["run_utc"],
                  r[msr.MARKER]["lag_trading_days"])
                 for r in coll["records"] if msr.MARKER in r]
+    # waechter: eingefroren (Snapshot BESTAND_COMMIT_MARKIERUNGEN, 26.10.2026)
     assert sorted(markiert) == sorted(ERWARTETE_MARKIERUNGEN)
 
 
