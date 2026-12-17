@@ -129,6 +129,70 @@ def test_setze_marker_ist_idempotent():
         "zweiter Lauf mit denselben Angaben darf nichts mehr aendern")
 
 
+def _synth_sammlung_mit_einem_treffer():
+    return {"records": [_rec("TEST.DE", "DE", "2026-01-06T23:00:00Z"),
+                        _rec("OHNE.DE", "DE", "2026-01-06T23:00:00Z")]}
+
+
+def _synth_treffer(coll):
+    rec = coll["records"][0]
+    treffer = [{"key": msr.record_key(rec), "ticker": "TEST.DE", "market": "DE",
+                "episode_id": rec["episode_id"], "run_utc": "2026-01-06T23:00:00Z",
+                "lag_trading_days": 1}]
+    return treffer, {treffer[0]["key"]: "2026-01-05"}
+
+
+def test_setze_marker_laesst_alte_marker_bei_neuem_datum_stehen():
+    """Befund 17.12.2026: Ein späterer Lauf mit anderem ``--date`` darf
+    bestehende Marker NICHT umschreiben (sonst ginge verloren, wann sie
+    gesetzt wurden) — er markiert nur, was noch keinen Marker hat."""
+    coll = _synth_sammlung_mit_einem_treffer()
+    treffer, last_bars = _synth_treffer(coll)
+    assert mpc.setze_marker(coll, treffer, "2026-01-07", last_bars) == 1
+    vorher = copy.deepcopy(coll)
+    assert mpc.setze_marker(coll, treffer, "2026-02-01", last_bars) == 0
+    assert coll == vorher
+    markiert = [r for r in coll["records"] if mpc.MARKER in r]
+    assert markiert[0][mpc.MARKER]["marked_date"] == "2026-01-07"
+
+
+def test_setze_marker_korrigiert_weiter_inhaltlich_falsche_marker():
+    """Die Schonung gilt NUR für das Datum: weicht ein anderes Feld des
+    alten Markers ab, wird er wie bisher ersetzt."""
+    coll = _synth_sammlung_mit_einem_treffer()
+    treffer, last_bars = _synth_treffer(coll)
+    mpc.setze_marker(coll, treffer, "2026-01-07", last_bars)
+    rec = next(r for r in coll["records"] if mpc.MARKER in r)
+    feld = next(k for k in rec[mpc.MARKER] if k != "marked_date")
+    rec[mpc.MARKER][feld] = "absichtlich-falsch"
+    assert mpc.setze_marker(coll, treffer, "2026-02-01", last_bars) == 1
+    assert rec[mpc.MARKER][feld] != "absichtlich-falsch"
+    assert rec[mpc.MARKER]["marked_date"] == "2026-02-01"
+
+
+def test_flacher_klon_wird_abgelehnt_statt_still_zu_wenig_zu_finden(tmp_path, monkeypatch):
+    """Befund 17.12.2026: auf einem flachen Klon fand der Replay still nur
+    einen Teil der Treffer. Jetzt: lauter Abbruch (Rückgabe 2), nichts
+    geschrieben, Replay gar nicht erst gestartet."""
+    (tmp_path / "data").mkdir()
+    ziel = tmp_path / "data" / "forward_collection.json"
+    ziel.write_text('{"records": []}', encoding="utf-8")
+    monkeypatch.setattr(mpc, "historie_ist_flach", lambda root: True)
+    def _darf_nicht_laufen(*a, **k):
+        raise AssertionError("Replay darf auf flachem Klon nicht starten")
+    monkeypatch.setattr(mpc, "committete_reports", _darf_nicht_laufen)
+    rc = mpc.main(["--live", "--date", "2026-01-07", "--path", str(tmp_path),
+                   "--git-root", str(tmp_path)])
+    assert rc == 2
+    assert ziel.read_text(encoding="utf-8") == '{"records": []}'
+
+
+def test_historie_ist_flach_ohne_git_repo_ist_false(tmp_path):
+    """Kein Repo (git meldet Fehler) zählt NICHT als flach — sonst wären
+    die synthetischen Abläufe unten blockiert."""
+    assert mpc.historie_ist_flach(tmp_path) is False
+
+
 def test_entferne_marker_nur_das_eigene_feld():
     rec = _rec("TEST.DE", "DE", "2026-01-06T23:00:00Z")
     rec[mpc.MARKER] = {"marked_date": "2026-01-07"}

@@ -55,6 +55,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import subprocess
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
@@ -126,10 +127,32 @@ def setze_marker(coll: Dict, treffer: Sequence[Dict], marked_date: str,
         if t is None:
             continue
         neu = marker_fuer(t, marked_date, last_bars.get(t["key"]))
-        if rec.get(MARKER) != neu:
-            rec[MARKER] = neu
-            gesetzt += 1
+        alt = rec.get(MARKER)
+        if alt == neu:
+            continue
+        # Ein schon gesetzter Marker, der sich NUR im ``marked_date``
+        # unterscheidet, bleibt unverändert (Befund 17.12.2026): sonst
+        # schriebe ein späterer Lauf mit neuem ``--date`` — nötig, um neu
+        # hinzugekommene Treffer zu markieren — alle alten Marker um und
+        # verfälschte, WANN sie gesetzt wurden.
+        if isinstance(alt, dict) and {**alt, "marked_date": marked_date} == neu:
+            continue
+        rec[MARKER] = neu
+        gesetzt += 1
     return gesetzt
+
+
+def historie_ist_flach(git_root: Path) -> bool:
+    """True NUR, wenn Git ausdrücklich einen flachen Klon meldet. Der Replay
+    liest die committete Historie; auf einem flachen Klon findet er still
+    nur einen Teil der Treffer (Befund 17.12.2026: 8 statt 101 bei 50
+    Commits Tiefe). Kein Git/kein Repo -> False (z. B. synthetische Tests)."""
+    try:
+        out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                             cwd=git_root, capture_output=True, text=True)
+    except OSError:
+        return False
+    return out.returncode == 0 and out.stdout.strip() == "true"
 
 
 def entferne_marker(coll: Dict) -> int:
@@ -174,6 +197,13 @@ def main(argv=None) -> int:
 
     if not args.date:
         log.error("--date fehlt (z. B. --date 2026-11-03).")
+        return 2
+
+    if historie_ist_flach(git_root):
+        log.error("Flacher Klon (%s): der Replay sähe nur einen Teil der "
+                  "Historie und fände zu wenige Treffer. Erst die volle "
+                  "Historie holen (git fetch --unshallow), dann erneut.",
+                  git_root)
         return 2
 
     reports = committete_reports(git_root)

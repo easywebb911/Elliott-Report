@@ -766,6 +766,11 @@ gemergt, P0 bleibt *leer*.
     schon markierte Records würden mit neuem Datum erneut beschrieben.
     Ursache nicht untersucht. Bis dahin: den Befehl nur mit dem
     ursprünglichen Datum 2026-12-15 aufrufen.
+    **→ KORRIGIERT UND BEHOBEN 17.12.2026:** Die Zahl 85 war ein Artefakt
+    — Claudes Klon war in dem Moment nur 50 Commits tief, der Replay sah
+    nur einen Teil der Historie. Auf voller Historie hätte ein anderes
+    Datum **alle** Marker umgeschrieben (101). Beide Ursachen sind
+    behoben, s. Abschnitt 8, Eintrag „Marker-Skript robust".
 
 **Aufräum-Schuld, klein aber real:** auf dem Remote liegen rund **zwanzig alte
 Feature-Zweige** aus längst gemergten PRs (darunter `claude/wiederhol-abruf` zum
@@ -2813,6 +2818,48 @@ Beleg = Abschnitt 3.)
   Guardian 17.12.: keine Blocker; bekannte Grenzen des Markers: er wirkt
   auch aus einem String heraus und für die Zeile direkt darunter.
   Rückweg: Revert.
+- **17.12.2026 — WEITERE AUTOMATISIERUNG (Easy-Entscheid „bitte
+  optimieren").** Ziel: Easy hat Zeit für die Edge-Suche; Wartung läuft
+  ohne ihn. Drei geplante Claude-Aufträge, alle ohne Schreibrecht am Repo
+  (keine Commits, PRs, Merges), Meldung nur über `ntfy_weiterleitung.yml`:
+  (1) **Abend-Anstoß** (seit 16.12., `trig_013pXptRhzCJDTXN2Bec5jct`),
+  werktags 21:37 UTC — startet `daily.yml` einmal.
+  (2) **Morgen-Check** (neu, `trig_01EZHzrLL37E1BnAcnXjP4gH`), werktags
+  07:23 Berliner Zeit, rein lesend: Kam der Abend-Lauf? Sammlung
+  unversehrt? Wächter/Wartung/CI rot? Wiedervorlage fällig? PR wartet auf
+  Easy? Meldet **nur** bei echtem Befund oder nötiger Entscheidung;
+  montags immer ein kurzes „alles gesund" als Lebenszeichen.
+  (3) **Edge-Lit-Check** (neu, `trig_01SWchqvY2VkvWrox1A9skAH`), sonntags
+  09:41 Berliner Zeit: 1–2 neue Stoßrichtungen für die Edge-Suche mit
+  Umsetzbarkeits-Urteil; keine Vorschläge zu Score, Registry oder den
+  laufenden Hypothesen, keine Zwischenblicke.
+  **Enger als angekündigt:** Der Morgen-Check legt KEINE PRs an und
+  erledigt keine Zähl-Termine — ein unbeaufsichtigter Auftrag mit
+  Merge-Recht wäre ein unnötiges Risiko. Zähl-Termine (21.12., 15.01.)
+  und Handover-Nachträge macht Claude im Projekt-Chat.
+  **Ausschalten:** Easy sagt es Claude; jeder Auftrag wird dann gelöscht.
+  **Hygiene-Backlog:** Punkte außerhalb der Schutz-Zonen arbeitet Claude
+  selbst ab (ein PR je Punkt, Tests, Merge nach Merge-Regel); geschützte
+  Punkte bereitet Claude als fertigen PR vor, Easy mergt.
+- **17.12.2026 — Marker-Skript robust (`mark_prevclose_entry_records.py`,
+  keine Schutz-Zone; Hygiene-Punkt 16).** Zwei Fehler, beide von Claude
+  beim Nachsehen gefunden: (a) Auf einem **flachen Klon** fand der Replay
+  still nur einen Teil der Treffer (8 statt 101 bei 50 Commits Tiefe) —
+  jetzt bricht das Skript laut ab (Rückgabe 2), bevor es etwas liest
+  oder schreibt. (b) Ein Lauf mit **anderem `--date`** schrieb alle
+  bestehenden Marker um — jetzt bleibt ein Marker, der sich nur im Datum
+  unterscheidet, unverändert; inhaltlich falsche Marker werden weiter
+  ersetzt. 4 neue Tests.
+  **BEFUND dabei (nur gelesen):** Die drei Records des verspäteten
+  Plan-Laufs #199 (17.12., 02:48 UTC: DB1.DE, BFSA.DE, AT1.DE) entstanden
+  auf dem **Kurs-Stand vom Vortag** (15.12. statt 16.12.). Die vier
+  DE-Records des Abend-Starts #198 (16.12., 21:40 UTC) dagegen **nicht**.
+  Erster Hinweis, dass der Abend-Start auch die besseren DE-Daten liefert
+  — ein Abend, kein Beweis. Die drei Records tragen noch **keinen**
+  Marker (98 gesetzt, 101 Treffer); das Nachmarkieren ändert die Sammlung
+  (Schutz-Zone) und kommt als eigener PR für Easy. Frage für den 21.12.:
+  Soll der Nacht-Plan-Lauf weiter Records anlegen, wenn der Abend-Start
+  zuverlässig läuft?
 
 ---
 
