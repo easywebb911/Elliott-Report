@@ -63,6 +63,60 @@ def test_keine_drift_wenn_produktionsdaten_kopiert_werden():
     assert pw.erkenne_testdaten_drift(inhalt, "tests/test_beispiel.py") == []
 
 
+def test_marker_eingefroren_unterdrueckt_beide_muster():
+    """Ausnahme 1 (17.12.2026): `# waechter: eingefroren (<Grund>)` auf der
+    Zeile oder direkt darüber — für Längen- UND Listen-Vergleich."""
+    laenge = (
+        "coll = json.load(open('data/forward_collection.json'))\n"
+        "# waechter: eingefroren (Pin-Commit abc123)\n"
+        "assert len(coll['records']) == 140\n"
+    )
+    assert pw.erkenne_testdaten_drift(laenge, "tests/test_beispiel.py") == []
+    liste = (
+        "ERWARTETE_FAELLE = [\n    ('A', 1),\n]\n"
+        "assert gefunden == ERWARTETE_FAELLE  # waechter: eingefroren (Stichtag)\n"
+    )
+    assert pw.erkenne_testdaten_drift(liste, "tests/test_beispiel.py") == []
+
+
+def test_marker_ohne_grund_oder_zu_weit_weg_zaehlt_nicht():
+    """Der Marker ist eng: ohne Grund in Klammern, mit leerer Klammer oder
+    zwei Zeilen entfernt bleibt der Fund bestehen."""
+    for kommentar in ("# waechter: eingefroren", "# waechter: eingefroren ()",
+                      "# eingefroren (Pin)"):
+        inhalt = (
+            "coll = json.load(open('data/forward_collection.json'))\n"
+            f"{kommentar}\n"
+            "assert len(coll['records']) == 140\n"
+        )
+        assert len(pw.erkenne_testdaten_drift(inhalt, "tests/test_beispiel.py")) == 1, kommentar
+    weit_weg = (
+        "# waechter: eingefroren (Pin)\n"
+        "coll = json.load(open('data/forward_collection.json'))\n"
+        "assert len(coll['records']) == 140\n"
+    )
+    assert len(pw.erkenne_testdaten_drift(weit_weg, "tests/test_beispiel.py")) == 1
+
+
+def test_eigene_testdatei_des_waechters_meldet_sich_nicht_selbst():
+    """Ausnahme 2 (17.12.2026): dieselben Zeilen sind in jeder anderen Datei
+    ein Fund, in der Wächter-Testdatei (Beispiel-Texte) nicht."""
+    inhalt = (
+        "coll = json.load(open('data/forward_collection.json'))\n"
+        "assert len(coll['records']) == 140\n"
+    )
+    assert len(pw.erkenne_testdaten_drift(inhalt, "tests/test_beispiel.py")) == 1
+    assert pw.erkenne_testdaten_drift(inhalt, "tests/test_proactive_watcher.py") == []
+
+
+def test_echter_repo_stand_hat_keinen_drift_fund_mehr():
+    """Ziel-Mechanik: Auf dem echten Repo meldet die Klasse nichts mehr —
+    die 8 Fehlalarme vom 11.11.2026 sind weg, ohne den Detektor
+    abzuschalten (die Tests oben belegen, dass er weiter anschlägt)."""
+    funde = [f for f in pw.scan_repo(ROOT) if f.klasse == pw.KLASSE_TESTDATEN_DRIFT]
+    assert funde == [], [f.beschreibung for f in funde]
+
+
 def test_keine_drift_bei_einzelwert_ohne_len():
     """Ein einzelner fixer Feldwert (Score/Datum/Preis) ist kein Anzahl-
     Drift-Muster — bewusst NICHT erfasst (siehe Modul-Docstring)."""

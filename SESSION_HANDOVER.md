@@ -753,7 +753,8 @@ gemergt, P0 bleibt *leer*.
 14. **Wächter-Fehlalarme:** 8 der Funde sind „Testdaten veraltet"-
     Fehlalarme (Befund 11.11.2026, Lauf #40; lokal am 14.12. weiter 8
     `testdaten_drift`-Funde). Fixer-PR B (Fehlalarme abstellen) ist
-    **geparkt**.
+    **geparkt**. **→ ERLEDIGT 17.12.2026** (Eintrag „Wächter-Fehlalarme
+    abgestellt", Abschnitt 8): 9 Funde → 1.
 15. **Review-Wecker-Test wird bei verstrichenem Termin still rot**
     (`test_der_review_wecker_kennt_sein_datum_wieder`, Befund #224): er
     nutzt die echte Uhr und wird ab Montag 05.07.2027 wieder rot.
@@ -2784,6 +2785,29 @@ Beleg = Abschnitt 3.)
   wird die Neubewertung von Auftrag 5 (Wiedervorlage 04.01.2027)
   teilweise vorgezogen. **Nicht automatisiert, bewusst:** jede
   Auswertung von H-EDGE-1/-2 (nur zählen) und alle Edge-Entscheidungen.
+  **Erster Selbst-Merge:** PR #232 (dieser Eintrag), Squash-Merge
+  `049fea4c` — der Merge-Weg funktioniert aus Claudes Umgebung.
+- **17.12.2026 — Wächter-Fehlalarme abgestellt (Easy-Entscheid 17.12.,
+  Hygiene-Punkt 14).** Vorher 9 Funde, davon 8 `testdaten_drift`; nachher
+  **1 Fund** — der echte: `SOURCE_COVERAGE_RING_MAX` fehlt in der Registry
+  (Hygiene-Punkt 10, Easys Zone, Wiedervorlage 04.01.2027).
+  **Alle 8 einzeln geprüft, keiner war echt:** 5 lagen in
+  `tests/test_proactive_watcher.py` — das sind die Beispiel-Texte, mit
+  denen der Wächter sich selbst testet. 3 waren Listen-Vergleiche
+  (`ERWARTETE_FAELLE`, `ERWARTETE_PREVCLOSE_TREFFER_SEIT_2026_10_20`,
+  `ERWARTETE_MARKIERUNGEN`), die seit der Reparatur vom 26.10.2026 bzw.
+  per Stichtags-Fenster gegen einen **eingefrorenen** Stand prüfen und
+  nicht mehr mit der Sammlung altern.
+  **Änderung (`scripts/proactive_watcher.py`, keine Schutz-Zone):** zwei
+  ausdrückliche Ausnahmen statt einer stillen Heuristik — (1) Kommentar
+  `# waechter: eingefroren (<Grund>)` auf der geprüften Zeile oder direkt
+  darüber; ohne Grund in der Klammer zählt er nicht. (2) Die eigene
+  Testdatei des Wächters wird für diese Klasse übersprungen. Der Detektor
+  selbst ist unverändert scharf (Tests: Marker ohne Grund, leere Klammer
+  und Marker zwei Zeilen entfernt melden weiter).
+  **Künftig:** Wer einen Test bewusst gegen einen festen Stand pinnt,
+  setzt den Marker mit Grund — im Diff sichtbar, im Review prüfbar.
+  Rückweg: Revert.
 
 ---
 

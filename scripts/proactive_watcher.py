@@ -212,13 +212,40 @@ _ERWARTET_VERGLEICH = re.compile(
     r"assert\s+.+==\s*(?:sorted\(\s*)?(ERWARTET\w*)\s*\)?"
 )
 
+# AUSNAHMEN (17.12.2026, Easy-Entscheid „Fehlalarme abstellen"; Befund
+# 11.11.2026: 8 der Funde dieser Klasse waren Fehlalarme). Zwei eng
+# geschnittene Wege, beide ausdrücklich und im Diff sichtbar — KEINE
+# stille Heuristik:
+#   1. Marker-Kommentar `# waechter: eingefroren (<Grund>)` auf der
+#      geprüften Zeile ODER der Zeile direkt darüber. Gedacht für Tests,
+#      die bewusst gegen einen eingefrorenen Stand prüfen (Pin-Commit,
+#      Stichtags-Fenster) und deshalb NICHT mit der Sammlung altern. Der
+#      Grund in Klammern ist Pflicht — ein Marker ohne Grund zählt nicht.
+#   2. Die eigene Testdatei des Wächters: sie enthält die gesuchten Muster
+#      notwendig als Beispiel-Texte (Fixtures) und meldete sich sonst
+#      dauerhaft selbst.
+_EINGEFROREN_MARKER = re.compile(r"#\s*waechter:\s*eingefroren\s*\(\s*\S[^)]*\)")
+_DRIFT_SELBSTTEST_DATEIEN = frozenset({"tests/test_proactive_watcher.py"})
+
+
+def _bewusst_eingefroren(zeilen: List[str], i: int) -> bool:
+    """True, wenn Zeile ``i`` oder die Zeile direkt darüber den Marker
+    ``# waechter: eingefroren (<Grund>)`` trägt."""
+    if _EINGEFROREN_MARKER.search(zeilen[i]):
+        return True
+    return i > 0 and bool(_EINGEFROREN_MARKER.search(zeilen[i - 1]))
+
 
 def erkenne_testdaten_drift(dateiinhalt: str, dateiname: str) -> List[Fund]:
     funde: List[Fund] = []
+    if dateiname in _DRIFT_SELBSTTEST_DATEIEN:
+        return funde
     zeilen = dateiinhalt.splitlines()
     for i, zeile in enumerate(zeilen):
         m = _HARTKODIERTE_ANZAHL.search(zeile)
         if not m or zeile.strip().startswith("#"):
+            continue
+        if _bewusst_eingefroren(zeilen, i):
             continue
         fenster_start = max(0, i - _LOOKBACK_ZEILEN)
         fenster = "\n".join(zeilen[fenster_start:i + 1])
@@ -249,6 +276,8 @@ def erkenne_testdaten_drift(dateiinhalt: str, dateiname: str) -> List[Fund]:
             continue
         m = _ERWARTET_VERGLEICH.search(zeile)
         if not m or m.group(1) not in listen_konstanten:
+            continue
+        if _bewusst_eingefroren(zeilen, i):
             continue
         funde.append(Fund(
             klasse=KLASSE_TESTDATEN_DRIFT, datei=dateiname, zeile=i + 1,
