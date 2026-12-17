@@ -759,6 +759,12 @@ gemergt, P0 bleibt *leer*.
     nutzt die echte Uhr und wird ab Montag 05.07.2027 wieder rot.
     Vorschlag aus #224 (nicht gebaut): bei überschrittenem Termin nur
     warnen statt rot.
+16. **`mark_prevclose_entry_records.py` mit anderem `--date`** (Befund
+    16.12.2026): mit `--date 2026-12-15` meldet der Probelauf richtig
+    „0 neu markiert", mit `--date 2026-12-16` dagegen „85 neu markiert" —
+    schon markierte Records würden mit neuem Datum erneut beschrieben.
+    Ursache nicht untersucht. Bis dahin: den Befehl nur mit dem
+    ursprünglichen Datum 2026-12-15 aufrufen.
 
 **Aufräum-Schuld, klein aber real:** auf dem Remote liegen rund **zwanzig alte
 Feature-Zweige** aus längst gemergten PRs (darunter `claude/wiederhol-abruf` zum
@@ -2710,6 +2716,36 @@ Beleg = Abschnitt 3.)
   (22–01 UTC: 34 von 34; 02–08 UTC: 48 von 49) — auch ein pünktlicher
   Lauf heilt das nicht. Für H-EDGE-1 unerheblich (Einstieg = nächste
   Eröffnung).
+- **16.12.2026 — ABEND-ANSTOSS: Tageslauf von Hand gestartet, Probebetrieb
+  beschlossen (Easy-Entscheid, Gegenmittel A).**
+  (1) **Lauf-Verzug hielt an:** Plan-Lauf #197 startete am 16.12. um
+  09:57 UTC (DE-Sitzung offen) → nur Bericht. Damit drei Handelstage ohne
+  neue Records (14., 15., 16.12. bis zum Abend).
+  (2) **Hand-Start:** Lauf #198, `workflow_dispatch`, 16.12.2026 21:40 UTC
+  (run 49911651739), grün, Sitzungs-Gate grün. Ergebnis gegen den Stand
+  davor verglichen: **8 neue Records** (AMT, MU, TJX, CCI, HOT.DE,
+  SMHN.DE, S92.DE, EOAN.DE), Sammlung 354 → **362**; kein neuer Record
+  mit Marker; 47 alte Records fortgeschrieben (normales Tagesgeschäft —
+  die Läufe vom 10.–12.12. zeigen 37–41); 98 `prevclose_entry_suspect`
+  unverändert. Daten-Commit `5310ff11`.
+  (3) **KORREKTUR zur Diagnose vom 16.12. oben, Punkt (3):** Das Fenster
+  21:00–08:00 UTC gilt nur für **geplante** Läufe. Für **Hand-Starts**
+  sperrt das Sitzungs-Gate (`daily.yml` Zeile 132 ff., Bedingung
+  `sitzung_beendet`) von Mitternacht Ortszeit bis Sitzungsende. Offen ist
+  ein Hand-Start damit nur zwischen US-Schluss und Mitternacht Berlin:
+  im Winter 21:00–23:00 UTC, im Sommer 20:00–22:00 UTC. Ein Versuch am
+  16.12. um 05:35 UTC wurde deshalb gar nicht erst gestartet.
+  (4) **Probebetrieb:** geplanter Claude-Auftrag „Elliott-Report
+  Abend-Anstoß Tageslauf" (Kennung `trig_013pXptRhzCJDTXN2Bec5jct`),
+  werktags **21:37 UTC**, startet `daily.yml` einmal, prüft das Ergebnis
+  und meldet nur bei Auffälligkeit über `ntfy_weiterleitung.yml`. Er
+  ändert nichts am Repo. Erster Lauf: 17.12.2026. **Ausschalten:** Easy
+  sagt es Claude (Auftrag löschen) — oder hier vermerken „Abend-Anstoß
+  beendet"; der Auftrag liest diesen Satz und startet dann nicht mehr.
+  (5) **Offen/ungeprüft:** ob der Auftrag jeden Abend ohne Rückfrage
+  durchläuft; was passiert, wenn der verspätete Plan-Lauf am selben Abend
+  ebenfalls ins Fenster fällt (zweiter Lauf am selben Kalendertag).
+  Bewertung am 21.12.2026 (bestehende Wiedervorlage Lauf-Verzug).
 
 ---
 
