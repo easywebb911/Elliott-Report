@@ -2598,7 +2598,8 @@ Beleg = Abschnitt 3.)
   Rückweg (`KOSTEN_PROZENT` in `scripts/edge_r_zufall.py`, #222); Easys
   echte Kosten sind noch nicht genannt.
   **Arbeitsregel (Easy, 14.12.2026):** Claude startet Läufe, die nur lesen,
-  selbst. **Mergen bleibt bei Easy.**
+  selbst. **Mergen bleibt bei Easy.** *(ergänzt 17.12.2026: grüne PRs
+  mergt Claude selbst — s. Eintrag „17.12.2026 — MERGE-REGEL")*
 - **14.12.2026 — Nachtrag PR-Verweise** (der Wächter meldete sie als
   fehlend im Handover; Titel laut GitHub): **#215** (11.11., Handover:
   Rohwert-Wiedervorlage erledigt, Wächter-Befund 11.11., Ruleset-Stand),
@@ -2746,6 +2747,43 @@ Beleg = Abschnitt 3.)
   durchläuft; was passiert, wenn der verspätete Plan-Lauf am selben Abend
   ebenfalls ins Fenster fällt (zweiter Lauf am selben Kalendertag).
   Bewertung am 21.12.2026 (bestehende Wiedervorlage Lauf-Verzug).
+  **NACHTRAG 17.12.2026:** (a) Der verspätete Plan-Lauf #199 kam am 17.12.
+  um 02:48 UTC (nur 4 h Verzug, keine Sitzung offen) und legte **3 weitere
+  Records** an (DB1.DE, BFSA.DE, AT1.DE; Sammlung 362 → **365**). Gegen den
+  Stand nach #198 verglichen: kein doppelter Ticker, kein neuer Marker,
+  `episode_split_suspect` unverändert 10, `prevclose_entry_suspect`
+  unverändert 98. Damit lief „Hand-Start abends + Plan-Lauf nachts für
+  denselben Handelstag" **einmal** sauber — ein Beleg, kein Beweis.
+  (b) **Fehler im Abend-Auftrag behoben, bevor er erstmals lief:** Seine
+  Stopp-Prüfung fragte „hat heute schon ein Lauf Records angelegt?" über
+  `last_run_date`; der Nachtlauf von 02:48 UTC trägt aber schon das neue
+  UTC-Datum und hätte den Abend-Start fälschlich verhindert. Jetzt zählen
+  nur Läufe desselben Abends (ab 20:00 UTC); zusätzlich prüft der Auftrag
+  nach dem Start auf doppelte Ticker und neue Marker.
+- **17.12.2026 — MERGE-REGEL (Easy-Entscheid): Grüne PRs mergt Claude
+  selbst.** Anlass: Easy will mehr Zeit für die Edge-Suche; in drei Tagen
+  fielen sechs Merges an, fünf davon nur Handover.
+  **Regel:** Sind auf dem PR **beide** Prüfungen grün — `test` **und**
+  `schutz-sperre` — und gibt es keinen Konflikt, mergt Claude selbst und
+  meldet es in einem Satz. Ist `schutz-sperre` rot (Score, Filter,
+  Registry, Sammlung, Workflows, Schutz-Zonen laut
+  `scripts/schutz_zonen.py`), mergt **nur Easy** — unverändert. Die
+  Sperre wird nie umgangen. Rate-Limit oder gesperrter Merge-Weg: kein
+  Retry, melden. Rückweg je PR: Revert.
+  **Ungetestet bei Eintrag:** ob Claudes Umgebung Merges überhaupt
+  zulässt (Branch-Löschen ist dort gesperrt). Der PR mit diesem Eintrag
+  ist der erste Versuch.
+  **Dazu:** (a) Bot-PR **#218** (handover-sync, offen seit 17.11.)
+  geschlossen — seine vier Zeilen (#215/#217/#219/#220) stehen seit #226
+  im Handover; der Bot legt nur bei neuer Lücke wieder einen PR an.
+  (b) Repo-Einstellung „Automatically delete head branches" ist **an**
+  (per API gelesen) — Branches verschwinden nach dem Merge von selbst.
+  (c) **Nächste Schritte laut Easy-Entscheid:** Wächter-Fehlalarme
+  abstellen (8 von 9 Funden, Hygiene-Punkt 14); ein Morgen-Check als
+  Ergänzung zum Abend-Anstoß erst nach einigen sauberen Abenden — damit
+  wird die Neubewertung von Auftrag 5 (Wiedervorlage 04.01.2027)
+  teilweise vorgezogen. **Nicht automatisiert, bewusst:** jede
+  Auswertung von H-EDGE-1/-2 (nur zählen) und alle Edge-Entscheidungen.
 
 ---
 
