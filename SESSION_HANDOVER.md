@@ -294,6 +294,9 @@ anderen PRs.
 - #174 — Merge pull request #174 from easywebb911/claude/elliott-report-gate-diagnosis-sjs33w
 - #201 — Merge pull request #201 from easywebb911/claude/elliott-report-testdaten-drift-fix
 - #213 — Merge pull request #213 from easywebb911/claude/handover-pr211-212-befund-03-11
+- #227 — docs(handover): Kriterium 1 der Auswertung 07.12. nachgerechnet — nicht signifikant (#227)
+- #228 — docs(handover): Termine Score-Review + Gesamtdurchgang geschlossen, Befund Lauf-Verzug (#228)
+- #229 — data(marker): prevclose_entry_suspect scharf geschaltet (98 Records) + Registry-Hinweis + Handover (#229)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
