@@ -294,6 +294,14 @@ anderen PRs.
 - #174 — Merge pull request #174 from easywebb911/claude/elliott-report-gate-diagnosis-sjs33w
 - #201 — Merge pull request #201 from easywebb911/claude/elliott-report-testdaten-drift-fix
 - #213 — Merge pull request #213 from easywebb911/claude/handover-pr211-212-befund-03-11
+- #227 — docs(handover): Kriterium 1 der Auswertung 07.12. nachgerechnet — nicht signifikant (#227)
+- #228 — docs(handover): Termine Score-Review + Gesamtdurchgang geschlossen, Befund Lauf-Verzug (#228)
+- #229 — data(marker): prevclose_entry_suspect scharf geschaltet (98 Records) + Registry-Hinweis + Handover (#229)
+- #230 — docs(handover): Diagnose Lauf-Verzug, Marker-Teil (b) gestrichen (#230)
+- #231 — docs(handover): Abend-Anstoß — Hand-Start 16.12. und Probebetrieb (#231)
+- #232 — docs(handover): Merge-Regel 17.12., Lauf #199, #218 geschlossen (#232)
+- #233 — fix(waechter): Fehlalarme testdaten_drift abgestellt (9 Funde → 1) (#233)
+- #234 — fix(marker): prevclose-Skript robust + Handover: geplante Aufträge (#234)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
@@ -2860,6 +2868,39 @@ Beleg = Abschnitt 3.)
   (Schutz-Zone) und kommt als eigener PR für Easy. Frage für den 21.12.:
   Soll der Nacht-Plan-Lauf weiter Records anlegen, wenn der Abend-Start
   zuverlässig läuft?
+- **20.12.2026 — BEFUND (echt, von Claude verursachte Nebenwirkung):
+  Abend-Start + Nacht-Plan-Lauf erzeugen DOPPELTE Episoden.**
+  Nur gelesen. Die geplanten Aufträge liefen sauber: Abend-Anstoß am
+  17.12. (#200, 21:38 UTC) und 18.12. (#202, 21:38 UTC), Morgen-Check am
+  18.12., Edge-Lit-Check am 20.12. Sammlung 365 → **374**.
+  **Aber:** Der Plan-Lauf #201 (18.12., 01:45 UTC) legte **zwei
+  Doppel-Episoden** an: `S92.DE@2026-12-16#2` und `EOAN.DE@2026-12-16#2`
+  — gleicher Ticker, gleicher Kurstag (16.12.), gleicher Einstiegskurs
+  (51,50 / 18,80) wie die Episoden vom Abend-Start #198 (16.12.).
+  **Mechanik:** Der Abend-Start sieht für DE den frischen Tagesschluss,
+  der Nacht-Plan-Lauf (00–03 UTC) sieht für DE noch den Kurs vom Vortag.
+  Am 17.12. abends waren S92/EOAN mit frischem Kurs aus den Top-5
+  gefallen (Episode beendet); nachts tauchten sie mit dem alten Kurs
+  wieder auf → neue Episode `#2`. Die Prüfung des Abend-Auftrags fing das
+  nicht (sie sucht Doppel nur am selben UTC-Tag).
+  **Tragweite:** 2 Doppel-Fälle in der Zählmenge von H-EDGE-1 (ab
+  15.12.); dazu 5 Nacht-Records auf Vortageskurs ohne Marker (DB1.DE,
+  BFSA.DE, AT1.DE vom 17.12.; die beiden Doppel vom 18.12.). Ein dritter
+  Nachtlauf (#203, 19.12., 01:40 UTC) legte nichts an.
+  **Korrektur zum Nachtrag 17.12. (a):** „lief einmal sauber" stimmte nur
+  für jene Nacht; schon die nächste zeigte den Fehler.
+  **Abhilfe (eigener PR, Workflow = Schutz-Zone, Easy mergt):** Ein
+  geplanter Lauf schaltet auf `REPORT_ONLY`, wenn die Sammlung seit dem
+  letzten Sitzungsende beider Märkte schon fortgeschrieben wurde — dann
+  hat der Abend-Start den Handelstag bereits erledigt. Fällt der
+  Abend-Start aus, legt der Plan-Lauf wie bisher an (Rückfall bleibt).
+  **Offen für Easy:** (1) die zwei Doppel-Episoden — markieren oder
+  belassen, und wie H-EDGE-1 sie zählt (Registry = Schutz-Zone; nichts
+  entschieden, nichts geändert); (2) die 5 Records nachmarkieren
+  (`prevclose_entry_suspect`).
+  **Nebenbei:** Der Wächter meldete die PRs #227–#231 als fehlend im
+  PR-Index; die Zeilen #227–#234 sind jetzt nachgetragen, Bot-PR #235
+  (dieselben Zeilen, unvollständig) damit überholt.
 
 ---
 
