@@ -232,9 +232,26 @@ jobs:
               if cal.is_trading_day(ortstag):
                   gruende.append(f"{markt}: Sitzung läuft ({jetzt})")
 
+          # NEU (20.12.2026): Hat der Abend-Anstoß (workflow_dispatch kurz
+          # nach US-Schluss) den Handelstag schon verarbeitet, legt der
+          # verspätete geplante Lauf KEINE Records mehr an — sonst entstehen
+          # doppelte Episoden auf dem DE-Kurs vom Vortag (Befund 18.12.2026,
+          # S92.DE/EOAN.DE „#2"). EINE Bedingung, fail-open, s.
+          # scripts/abend_lauf_erledigt.py. KEIN Push dafür (das ist der
+          # Normalfall, kein Alarm): `report_only` bleibt "0", nur die
+          # Umgebungsvariable schaltet um; eigener Ausgang `erledigt`.
+          erledigt = ""
+          if not gruende:
+              import abend_lauf_erledigt as ale
+              erledigt = ale.pruefe_datei("data/forward_collection.json", jetzt_dt) or ""
           report_only = "1" if gruende else "0"
           grund = "; ".join(gruende)
-          if gruende:
+          if erledigt:
+              print(f"::notice::Geplanter Lauf steht zurück — {erledigt}. "
+                    "Nur Tagesbericht (REPORT_ONLY=1), KEINE neuen Records.")
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+                  fh.write("REPORT_ONLY=1\n")
+          elif gruende:
               print("::warning::Geplanter Lauf startet während einer Sitzung — "
                     "nur Tagesbericht (REPORT_ONLY=1), KEINE neuen Records:")
               for zeile in gruende:
@@ -246,6 +263,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"report_only={report_only}\n")
               fh.write(f"grund={grund}\n")
+              fh.write(f"erledigt={'1' if erledigt else '0'}\n")
           PY
 
       # EIN Push, nur wenn die Prüfung oben auf Report-Only geschaltet hat.
