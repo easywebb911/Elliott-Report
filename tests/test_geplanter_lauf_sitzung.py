@@ -64,6 +64,16 @@ def _extrahiere_skript() -> str:
 SKRIPT = _extrahiere_skript()
 
 
+@pytest.fixture(autouse=True)
+def _ohne_echte_sammlung(monkeypatch):
+    """Die Tests DIESER Datei prüfen nur die Sitzungs-Logik. Der Schritt liest
+    seit 20.12.2026 zusätzlich die echte Sammlung (Regel „Abend-Lauf schon
+    erledigt", eigene Tests in test_abend_lauf_erledigt.py) — hier fest auf
+    „nicht erledigt", damit kein Test vom Stand der Datei abhängt."""
+    import abend_lauf_erledigt as ale
+    monkeypatch.setattr(ale, "pruefe_datei", lambda pfad, jetzt: None)
+
+
 class _EingefrorenesDatetime(_echt_dt.datetime):
     _fest: _echt_dt.datetime
 
