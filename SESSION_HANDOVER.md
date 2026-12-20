@@ -302,6 +302,8 @@ anderen PRs.
 - #232 — docs(handover): Merge-Regel 17.12., Lauf #199, #218 geschlossen (#232)
 - #233 — fix(waechter): Fehlalarme testdaten_drift abgestellt (9 Funde → 1) (#233)
 - #234 — fix(marker): prevclose-Skript robust + Handover: geplante Aufträge (#234)
+- #236 — docs(handover): Befund Doppel-Episoden, PR-Index #227–#234 (#236)
+- #237 — fix(daily): geplanter Lauf steht zurück, wenn der Abend-Start den Handelstag schon verarbeitet hat (#237)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
@@ -2901,6 +2903,21 @@ Beleg = Abschnitt 3.)
   **Nebenbei:** Der Wächter meldete die PRs #227–#231 als fehlend im
   PR-Index; die Zeilen #227–#234 sind jetzt nachgetragen, Bot-PR #235
   (dieselben Zeilen, unvollständig) damit überholt.
+  **ABHILFE GEMERGT 20.12.2026 (PR #237, Easy):** Schritt
+  „Sitzungs-Prüfung (nur geplanter Lauf)" in `daily.yml` ruft
+  `scripts/abend_lauf_erledigt.py`: Wurde die Sammlung seit dem letzten
+  Sitzungsende beider Märkte fortgeschrieben UND waren dabei beide Märkte
+  frisch (`last_fresh_run_date`), läuft der geplante Lauf nur als
+  `REPORT_ONLY` — ohne Alarm-Push, Ausgang `erledigt=1`. Gegen die echte
+  Historie geprüft (Nachtläufe 17./18./19.12. wären zurückgestanden).
+  Rückfall bleibt (Abend-Start fällt aus, ein Markt übersprungen, Stempel
+  unklar → voller Lauf). **Grenzen:** Lückenhafte Abend-Daten ohne
+  übersprungenen Markt holt der Nachtlauf nicht nach; der Nachtlauf
+  schreibt weiter den Tagesbericht neu (DE-Kurs vom Vortag). **Erste
+  echte Probe:** Nachtlauf nach dem Abend-Start vom 21.12.2026 — im Log
+  muss „Geplanter Lauf steht zurück" stehen. Bot-PR #235 geschlossen.
+  Weiter offen für Easy: die zwei Doppel-Episoden und die 5 Records ohne
+  Marker (Wiedervorlage 21.12.2026).
 
 ---
 
