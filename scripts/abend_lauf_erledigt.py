@@ -73,8 +73,30 @@ def schon_erledigt(updated_utc_iso, jetzt) -> Optional[str]:
             f"Handelstag bereits verarbeitet")
 
 
+def beide_maerkte_frisch(coll, stand) -> bool:
+    """War in dem Lauf, der ``updated_utc`` schrieb, JEDER Markt frisch?
+
+    ``updated_utc`` wird bei jedem Sammlungs-Durchlauf gesetzt — auch wenn
+    ein Markt wegen veralteter Kurse übersprungen wurde (stale-Gate). Nur
+    ``last_fresh_run_date[markt]`` sagt, ob der Markt wirklich verarbeitet
+    wurde (forward_collection schreibt es NUR für nicht-stale Märkte fort).
+    Ohne diese Prüfung stünde der Nachtlauf zurück, obwohl dem Abend-Lauf
+    ein Markt fehlte — und der Handelstag bliebe für diesen Markt leer
+    (Guardian-Fund 20.12.2026). Fehlendes/kaputtes Feld -> False."""
+    frisch = coll.get("last_fresh_run_date")
+    if not isinstance(frisch, dict) or not isinstance(stand, _dt.datetime):
+        return False
+    lauf_tag = stand.astimezone(_dt.timezone.utc).date().isoformat()
+    for markt in MAERKTE:
+        wert = frisch.get(markt)
+        if not isinstance(wert, str) or wert < lauf_tag:
+            return False
+    return True
+
+
 def pruefe_datei(pfad, jetzt) -> Optional[str]:
-    """Wie ``schon_erledigt``, liest ``updated_utc`` aus der Sammlungs-Datei.
+    """Wie ``schon_erledigt``, liest die Sammlungs-Datei — und verlangt
+    zusätzlich, dass der letzte Lauf BEIDE Märkte frisch verarbeitet hat.
     Fehlende/unlesbare Datei -> None (fail-open)."""
     try:
         coll = json.loads(Path(pfad).read_text(encoding="utf-8"))
@@ -82,4 +104,9 @@ def pruefe_datei(pfad, jetzt) -> Optional[str]:
         return None
     if not isinstance(coll, dict):
         return None
-    return schon_erledigt(coll.get("updated_utc"), jetzt)
+    grund = schon_erledigt(coll.get("updated_utc"), jetzt)
+    if grund is None:
+        return None
+    if not beide_maerkte_frisch(coll, cal.parse_ts(coll.get("updated_utc"))):
+        return None
+    return grund

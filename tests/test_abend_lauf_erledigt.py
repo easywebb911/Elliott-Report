@@ -84,7 +84,9 @@ def test_naive_uhrzeit_ist_fail_open():
 def test_pruefe_datei_liest_updated_utc_und_ist_bei_fehler_fail_open(tmp_path):
     jetzt = _utc("2026-12-18T01:45:17Z")
     gut = tmp_path / "c.json"
-    gut.write_text(json.dumps({"updated_utc": "2026-12-17T21:41:18Z", "records": []}), encoding="utf-8")
+    gut.write_text(json.dumps({
+        "updated_utc": "2026-12-17T21:41:18Z", "records": [],
+        "last_fresh_run_date": {"US": "2026-12-17", "DE": "2026-12-17"}}), encoding="utf-8")
     assert ale.pruefe_datei(gut, jetzt)
     assert ale.pruefe_datei(tmp_path / "fehlt.json", jetzt) is None
     kaputt = tmp_path / "k.json"
@@ -93,6 +95,33 @@ def test_pruefe_datei_liest_updated_utc_und_ist_bei_fehler_fail_open(tmp_path):
     liste = tmp_path / "l.json"
     liste.write_text("[]", encoding="utf-8")
     assert ale.pruefe_datei(liste, jetzt) is None
+
+
+@pytest.mark.parametrize("frisch", [
+    {"US": "2026-12-17", "DE": "2026-12-16"},   # DE im Abend-Lauf stale gegated
+    {"US": "2026-12-16", "DE": "2026-12-17"},   # US gegated
+    {"US": "2026-12-17"},                        # DE fehlt
+    None, "kaputt", {"US": 5, "DE": "2026-12-17"},
+])
+def test_abend_lauf_mit_uebersprungenem_markt_legt_den_nachtlauf_nicht_still(tmp_path, frisch):
+    """Guardian-Fund 20.12.2026: `updated_utc` wird auch gesetzt, wenn ein
+    Markt wegen veralteter Kurse übersprungen wurde. Dann MUSS der Nachtlauf
+    voll laufen — sonst bliebe der Handelstag für diesen Markt leer."""
+    coll = {"updated_utc": "2026-12-17T21:41:18Z", "records": []}
+    if frisch is not None:
+        coll["last_fresh_run_date"] = frisch
+    datei = tmp_path / "c.json"
+    datei.write_text(json.dumps(coll), encoding="utf-8")
+    assert ale.pruefe_datei(datei, _utc("2026-12-18T01:45:17Z")) is None
+
+
+def test_echter_stand_der_sammlung_hat_das_frische_feld():
+    """Die Regel hängt an `last_fresh_run_date` — fehlte es in der echten
+    Datei, wäre sie lautlos wirkungslos (immer voller Lauf)."""
+    coll = json.loads((ROOT / "data/forward_collection.json").read_text(encoding="utf-8"))
+    frisch = coll.get("last_fresh_run_date")
+    assert isinstance(frisch, dict) and set(ale.MAERKTE) <= set(frisch)
+    assert ale.cal.parse_ts(coll.get("updated_utc")) is not None
 
 
 # ---------------------------------------------------------------------------
