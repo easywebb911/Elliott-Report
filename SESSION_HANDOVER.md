@@ -377,10 +377,10 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 
 <!-- WIEDERVORLAGEN-START -->
 - faellig_am: 2026-11-04 | status: erledigt | erledigt_am: 2026-11-11 | titel: Rohwert-Log (Close der verworfenen letzten Zeile) nach dem naechsten Tageslauf pruefen — Ursache NaN/None/String? | ref: #211
-- faellig_am: 2027-01-04 | status: offen | verschoben_von: 2026-11-06 | verschoben_am: 2026-12-14 | grund: Baseline liegt vor (data/source_coverage.json, 69 Einträge 26.10.–12.12.2026), die Prüfung auf Fehlalarm oder verpassten Ausfall ist aber nicht erfolgt; zusammen mit Registry-Eintrag SOURCE_COVERAGE_* und Wächter-Fehlalarm-Quote | titel: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren | ref: #196
+- faellig_am: 2027-01-25 | status: offen | verschoben_von: 2026-11-06 | verschoben_am: 2026-12-20 | reise: Easy ab 21.12.2026 rund 4 Wochen unterwegs, Entscheidung nach Rückkehr (vorher 2027-01-04) | grund: Baseline liegt vor (data/source_coverage.json, 69 Einträge 26.10.–12.12.2026), die Prüfung auf Fehlalarm oder verpassten Ausfall ist aber nicht erfolgt; zusammen mit Registry-Eintrag SOURCE_COVERAGE_* und Wächter-Fehlalarm-Quote | titel: Daten-Abdeckungs-Wächter — Fenster-Schwellen nach Baseline feinjustieren | ref: #196
 - faellig_am: 2026-11-06 | status: erledigt | erledigt_am: 2026-11-14 | grund: ENTFALLEN, Easy-Entscheid 14.11. (Ruleset bleibt aus) | titel: Ruleset Main am Laptop einschalten (Bedingung für Agent mit Selbstmerge) | ref: #209
 - faellig_am: 2026-11-06 | status: erledigt | erledigt_am: 2026-11-14 | grund: ENTFALLEN, Easy-Entscheid 14.11. (Ruleset bleibt aus) | titel: Nach Ruleset-Einschalten zweistufig prüfen: (1) harmloser Doku-PR muss per Squash durchgehen, (2) Easy tippt den daily-Lauf von Hand an, er muss grün enden und sein Commit muss auf main landen — erst danach Auftrag 5 neu starten | ref: #210
-- faellig_am: 2027-01-04 | status: offen | verschoben_von: 2026-11-13 | verschoben_am: 2026-12-14 | grund: Easy 14.12. — Anfang Januar 2027 neu bewerten, mit sauberer Fehlalarm-Quote des Wächters | titel: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus) | ref: #209
+- faellig_am: 2027-01-25 | status: offen | verschoben_von: 2026-11-13 | verschoben_am: 2026-12-20 | reise: Easy ab 21.12.2026 rund 4 Wochen unterwegs, Entscheidung nach Rückkehr (vorher 2027-01-04) | grund: Easy 14.12. — Anfang Januar 2027 neu bewerten, mit sauberer Fehlalarm-Quote des Wächters | titel: Auftrag 5: Wächter-Agent neu angehen (Zugangsweg klären, dann Beobachtungsmodus) | ref: #209
 - faellig_am: 2026-11-24 | status: erledigt | erledigt_am: 2026-12-14 | grund: ÜBERHOLT, Easy-Entscheid 14.12. — sollte das Review 07.12. vorbereiten, das ist vorbei; offene Punkte stehen im Hygiene-Backlog | titel: Gesamtdurchgang aller Wiedervorlagen (GEPARKT-Liste, Hygiene-Backlog, offene Entscheidungen) | ref: #198
 - faellig_am: 2026-12-07 | status: erledigt | erledigt_am: 2026-12-14 | grund: Easy-Entscheid 14.12. — Auswertung 07./08.12. fertig inkl. Kriterium 1, alle Teilpunkte entschieden (Abschnitt 8); nächstes Urteil über H-EDGE-1/-2 bis 30.06.2027 | titel: Score-Review (Schatten-Score-Auswertung per scripts/auswertung_stichtage.py --zaehlung bzw. --auswerten, Regime-/Economic-Edge-Analysen, Stale-Markierungs-Entscheid u. a. GEPARKT-Punkte) | ref: #194, #190, #158, #160, #162, #199
 - faellig_am: 2026-12-21 | status: erledigt | erledigt_am: 2026-12-16 | entscheid: (b) GESTRICHEN, Easy 16.12. — Registry 08.08. erlaubt keine weitere Variante | verschoben_von: 2026-12-07 | verschoben_am: 2026-12-15 | grund: (a) und (c) am 15.12. umgesetzt (98 Records markiert, Registry-Hinweis); offen nur noch (b) — Claude rät ab (Registry 08.08. verbietet weitere Varianten nach Sicht der Ergebnisse), Easy-Entscheid steht aus | titel: prevclose_entry_suspect-Marker — drei offene Easy-Entscheidungen, nichts umgesetzt: (a) Marker mit --live fahren (Vorschlag: Probelauf + --live kurz vor 07.12.), (b) Marker in MARKERS von filter_sensitivity_sammlung.py aufnehmen, (c) Hinweis in docs/validation_registry.md | ref: #212
@@ -389,7 +389,7 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-2 am selben Tag wie H-EDGE-1 auswerten (bei dessen n≥150, spätestens 30.06.2027), Mindest-n 150, Kursbasis nach dem Auswertungstag neu holen; dazu beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab 16.12.2026 | ref: H-EDGE-2
 - faellig_am: 2026-12-14 | status: erledigt | erledigt_am: 2026-12-14 | grund: gerechnet, NICHT signifikant (p=0,334), s. Abschnitt 8 Eintrag 14.12.2026 Kriterium 1 | titel: Kriterium 1 (Trefferquote gegen Zufall, Holm) der Auswertung 07.12. nachrechnen — Kursbasis eval_prices Lauf #4 (run 49124899058), Artefakt eval-prices-snapshot verfällt 12.01.2027 | ref: run 49124899058
-- faellig_am: 2026-12-21 | status: offen | titel: Lauf-Verzug: nach einer Woche mit Sitzungs-Sperre (#221) zählen, wie viele geplante daily-Läufe nur Bericht waren (keine Records), und Fallzahl-Hochrechnung für H-EDGE-1 erneuern; Gegenmittel entscheidet Easy | ref: #221, H-EDGE-1
+- faellig_am: 2026-12-23 | status: offen | verschoben_von: 2026-12-21 | verschoben_am: 2026-12-20 | grund: erst die erste echte Nacht mit der neuen Nachtlauf-Regel (#237, Nacht 21./22.12.) abwarten, Claude erledigt es am 22.12. | titel: Lauf-Verzug: nach einer Woche mit Sitzungs-Sperre (#221) zählen, wie viele geplante daily-Läufe nur Bericht waren (keine Records), und Fallzahl-Hochrechnung für H-EDGE-1 erneuern; Gegenmittel entscheidet Easy | ref: #221, H-EDGE-1
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -2918,6 +2918,31 @@ Beleg = Abschnitt 3.)
   muss „Geplanter Lauf steht zurück" stehen. Bot-PR #235 geschlossen.
   Weiter offen für Easy: die zwei Doppel-Episoden und die 5 Records ohne
   Marker (Wiedervorlage 21.12.2026).
+- **20.12.2026 — REISE-BETRIEB (Easy-Entscheid): Easy ist ab 21.12.2026
+  rund vier Wochen unterwegs, mit iPhone, ohne PC. Er meldet sich bei
+  Rückkehr; ein Datum ist nicht genannt.**
+  **So läuft es in dieser Zeit:** (1) Abend-Anstoß (werktags 21:37 UTC)
+  und Morgen-Check (werktags 07:23 Berlin, rein lesend) laufen
+  unverändert; der Edge-Lit-Check sonntags ebenso. (2) Meldet der
+  Morgen-Check per ntfy einen echten Befund, schreibt Easy eine Zeile in
+  den Projekt-Chat; Claude prüft und repariert. Grüne Reparatur → Claude
+  mergt (Merge-Regel 17.12.). Geschützter Bereich → fertiger PR mit Link,
+  Easy tippt am iPhone auf Merge. (3) Montags kommt das Lebenszeichen
+  „alles gesund"; bleibt es aus, hängt der Morgen-Check.
+  **Bewusst NICHT eingerichtet:** ein Auftrag mit eigenem Reparatur- und
+  Merge-Recht. Er war nur für den Fall „ganz ohne iPhone" vorgeschlagen;
+  mit iPhone ist Easys Tipp das bessere Sicherheitsnetz.
+  **Termine:** Wiedervorlagen 04.01.2027 (Fenster-Schwellen, Auftrag 5)
+  → 25.01.2027. Lauf-Verzug 21.12. → 23.12. (Claude erledigt am 22.12.,
+  nach der ersten Nacht mit #237). Zählung H-EDGE-1/-2 am 15.01.2027
+  macht Claude allein. **Liegen bis zur Rückkehr, verfallen nicht:** die
+  zwei Doppel-Episoden (S92.DE, EOAN.DE `#2`) — markieren/Zählweise für
+  H-EDGE-1; die 5 Nacht-Records ohne `prevclose_entry_suspect`; der
+  Registry-Eintrag `SOURCE_COVERAGE_*`.
+  **Grenze, offen benannt:** Claude wird nur wach, wenn Easy schreibt
+  oder ein eigener Termin fällig ist. Ein gemeldeter Befund, den Easy
+  tagelang nicht liest, bleibt so lange liegen; der Tageslauf hängt
+  daran nicht (Rückfall: Plan-Lauf von GitHub).
 
 ---
 
