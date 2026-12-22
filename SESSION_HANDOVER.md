@@ -304,6 +304,8 @@ anderen PRs.
 - #234 — fix(marker): prevclose-Skript robust + Handover: geplante Aufträge (#234)
 - #236 — docs(handover): Befund Doppel-Episoden, PR-Index #227–#234 (#236)
 - #237 — fix(daily): geplanter Lauf steht zurück, wenn der Abend-Start den Handelstag schon verarbeitet hat (#237)
+- #238 — docs(handover): Abhilfe Doppel-Episoden gemergt (#237) (#238)
+- #239 — docs(handover): Reise-Betrieb ab 21.12., Termine verschoben (#239)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
@@ -389,7 +391,8 @@ Sammel-Check, zwischen dem 06.11.- und dem 07.12.-Termin platziert.
 - faellig_am: 2027-01-15 | status: offen | titel: H-EDGE-2 monatlich nur zählen: Signaltage und rechenbare Fälle ab 16.12.2026 per scripts/edge_r_zufall.py --abdeckung --quelle h_edge_2 --ab-datum 2026-12-16 (KEINE Ergebnis-Kennzahlen); danach monatlich neues Datum setzen | ref: H-EDGE-2
 - faellig_am: 2027-06-30 | status: offen | titel: H-EDGE-2 am selben Tag wie H-EDGE-1 auswerten (bei dessen n≥150, spätestens 30.06.2027), Mindest-n 150, Kursbasis nach dem Auswertungstag neu holen; dazu beschreibender Vergleich H-EDGE-1 gegen H-EDGE-2 nur ab 16.12.2026 | ref: H-EDGE-2
 - faellig_am: 2026-12-14 | status: erledigt | erledigt_am: 2026-12-14 | grund: gerechnet, NICHT signifikant (p=0,334), s. Abschnitt 8 Eintrag 14.12.2026 Kriterium 1 | titel: Kriterium 1 (Trefferquote gegen Zufall, Holm) der Auswertung 07.12. nachrechnen — Kursbasis eval_prices Lauf #4 (run 49124899058), Artefakt eval-prices-snapshot verfällt 12.01.2027 | ref: run 49124899058
-- faellig_am: 2026-12-23 | status: offen | verschoben_von: 2026-12-21 | verschoben_am: 2026-12-20 | grund: erst die erste echte Nacht mit der neuen Nachtlauf-Regel (#237, Nacht 21./22.12.) abwarten, Claude erledigt es am 22.12. | titel: Lauf-Verzug: nach einer Woche mit Sitzungs-Sperre (#221) zählen, wie viele geplante daily-Läufe nur Bericht waren (keine Records), und Fallzahl-Hochrechnung für H-EDGE-1 erneuern; Gegenmittel entscheidet Easy | ref: #221, H-EDGE-1
+- faellig_am: 2026-12-23 | status: erledigt | erledigt_am: 2026-12-22 | ergebnis: s. Abschnitt 8, Eintrag 22.12.2026 | verschoben_von: 2026-12-21 | verschoben_am: 2026-12-20 | grund: erst die erste echte Nacht mit der neuen Nachtlauf-Regel (#237, Nacht 21./22.12.) abwarten, Claude erledigt es am 22.12. | titel: Lauf-Verzug: nach einer Woche mit Sitzungs-Sperre (#221) zählen, wie viele geplante daily-Läufe nur Bericht waren (keine Records), und Fallzahl-Hochrechnung für H-EDGE-1 erneuern; Gegenmittel entscheidet Easy | ref: #221, H-EDGE-1
+- faellig_am: 2027-01-25 | status: offen | titel: H-EDGE-1 — Easy-Entscheid zu 8 betriebsbedingt fehlerhaften Records vom 17.–21.12.2026 (3 auf Vortageskurs, 2 Doppel, 3 zerschnitten); Claude rät: Stichtag per datiertem Registry-Nachtrag auf 22.12.2026 legen, solange kein Ergebnis angesehen wurde | ref: H-EDGE-1, #237
 <!-- WIEDERVORLAGEN-ENDE -->
 
 **Bewusst NICHT eingetragen:** die alte, vage Wiedervorlage „Selbstwartung
@@ -2943,6 +2946,52 @@ Beleg = Abschnitt 3.)
   oder ein eigener Termin fällig ist. Ein gemeldeter Befund, den Easy
   tagelang nicht liest, bleibt so lange liegen; der Tageslauf hängt
   daran nicht (Rückfall: Plan-Lauf von GitHub).
+- **22.12.2026 — WIEDERVORLAGE LAUF-VERZUG ERLEDIGT (nur gelesen und
+  gezählt, keine Ergebnisse angesehen).**
+  (1) **Nachtlauf-Regel #237 hat ihre erste echte Probe bestanden:**
+  Abend-Start #204 (21.12., 21:38 UTC) legte 4 Records an; Plan-Lauf #205
+  (22.12., 03:29 UTC) stand zurück — Schritt „Verifiziere Sammlung
+  unverändert (nur Report-Only)" lief und war grün, `updated_utc` der
+  Sammlung blieb 21.12. 21:38 UTC, kein neuer Daten-Commit der Sammlung.
+  (2) **Geplante Läufe seit 14.12.:** 6 — zwei in einer Sitzung, nur
+  Bericht (#196, #197); drei volle Nachtläufe vor #237 (#199, #201,
+  #203); einer zurückgestanden (#205). **Abend-Start:** 4 von 4 sauber
+  (16., 17., 18., 21.12.). Morgen-Check lief am 18. und 21.12.,
+  Edge-Lit-Check am 20.12. Sammlung: **378** Records.
+  (3) **Schaden der drei Nachtläufe VOR #237 — 8 fehlerhafte Records
+  unter den 24 seit 16.12. angelegten:**
+  (a) 3 auf Vortageskurs, neu angelegt (#199): `DB1.DE@2026-12-15`,
+  `BFSA.DE@2026-12-15`, `AT1.DE@2026-12-15`.
+  (b) 2 Doppel (#201): `S92.DE@2026-12-16#2`, `EOAN.DE@2026-12-16#2`.
+  (c) **NEU erkannt — 3 zerschnittene Episoden (#203):** `MU@2026-12-21`,
+  `ENR.DE@2026-12-21`, `EVT.DE@2026-12-21`. Diese Ticker standen am
+  18.12. abends in den Top-5 (Episoden `MU@2026-12-16`,
+  `ENR.DE@2026-12-18`, `EVT.DE@2026-12-18`, `last_seen_top5_date`
+  18.12.). Der Nachtlauf #203 (19.12., 01:40 UTC) führte sie nicht und
+  schob das Anschluss-Datum auf den 19.12.; am 21.12. abends fand der
+  Lauf keinen Anschluss mehr und legte NEUE Episoden an (gleiche
+  Ziel-Zone). **Korrektur zum Eintrag 20.12.:** „#203 legte nichts an"
+  stimmte, aber er zerschnitt drei Episoden.
+  Die Vortageskurs-Prüfung (Probelauf, volle Historie) schlägt bei den
+  5 Nacht-Records aus (a)+(b) an, bei keinem der 16 Abend-Records.
+  (4) **Seit #237 kann das nicht mehr entstehen**, solange der
+  Abend-Start läuft: der Nachtlauf schreibt die Sammlung nicht mehr und
+  verschiebt damit auch kein Anschluss-Datum.
+  (5) **Hochrechnung H-EDGE-1 (Überschlag):** 16 Abend-Records an 4
+  Abenden, der erste mit Nachholbedarf — grob 3–4 je Abend × 123
+  Handelstage bis 15.06.2027 × ~86 % rechenbar ≈ 320–420, deutlich über
+  150.
+  (6) **Rat an Easy (Entscheidung nach Rückkehr, Wiedervorlage
+  25.01.2027):** Den Probebetrieb Abend-Start zur Dauerlösung machen.
+  Für H-EDGE-1 den Stichtag per datiertem Registry-Nachtrag vom
+  15.12. auf den **22.12.2026** legen (erster Tag mit sauberem Betrieb)
+  — begründet mit diesem Betriebsfehler, NICHT mit Ergebnissen: bis
+  heute wurde kein R-Wert und kein Ausgang dieser Fälle angesehen.
+  Alternative: Stichtag lassen und die 8 Records per Marker kennzeichnen.
+  Beides ist Registry/Sammlung = Schutz-Zone und Easys Entscheid; nichts
+  davon geändert. H-EDGE-2 ist nicht betroffen (rechnet aus der
+  Kursbasis). Die 5 Vortageskurs-Marker (`prevclose_entry_suspect`)
+  kommen im selben Zug.
 
 ---
 
