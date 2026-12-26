@@ -306,6 +306,7 @@ anderen PRs.
 - #237 — fix(daily): geplanter Lauf steht zurück, wenn der Abend-Start den Handelstag schon verarbeitet hat (#237)
 - #238 — docs(handover): Abhilfe Doppel-Episoden gemergt (#237) (#238)
 - #239 — docs(handover): Reise-Betrieb ab 21.12., Termine verschoben (#239)
+- #240 — docs(handover): Wiedervorlage Lauf-Verzug erledigt — #237 bestanden, 8 fehlerhafte Records vom 17.–21.12., Rat Stichtag H-EDGE-1 (#240)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
