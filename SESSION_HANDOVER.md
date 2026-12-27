@@ -306,6 +306,7 @@ anderen PRs.
 - #237 — fix(daily): geplanter Lauf steht zurück, wenn der Abend-Start den Handelstag schon verarbeitet hat (#237)
 - #238 — docs(handover): Abhilfe Doppel-Episoden gemergt (#237) (#238)
 - #239 — docs(handover): Reise-Betrieb ab 21.12., Termine verschoben (#239)
+- #240 — docs(handover): Wiedervorlage Lauf-Verzug erledigt, 8 fehlerhafte Records 17.–21.12. (#240)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
@@ -2992,6 +2993,48 @@ Beleg = Abschnitt 3.)
   davon geändert. H-EDGE-2 ist nicht betroffen (rechnet aus der
   Kursbasis). Die 5 Vortageskurs-Marker (`prevclose_entry_suspect`)
   kommen im selben Zug.
+- **27.12.2026 — LIT-CHECK-PROTOKOLL (Edge-Lit-Check, sonntags).**
+  Zweck dieses Eintrags: Der Lit-Check kann nichts ins Repo schreiben;
+  ohne Protokoll wiederholt er sich. **Genau das ist passiert:** der
+  Check vom 27.12. brachte im Kern dieselben Quellen wie der vom 20.12.
+  (er hat es selbst vermutet). Ab jetzt trägt Claude jeden Lit-Check
+  hier nach (Text aus dem Log des Laufs `ntfy_weiterleitung.yml`
+  lesbar). Nichts davon ändert Score, Registry oder H-EDGE-1/-2; keine
+  Ergebnisse angesehen.
+  **Lit-Check 20.12.2026** (Lauf 50603354098): (a) Kurzfrist-Umkehr mit
+  und ohne Nachricht — Jegadeesh/Luo/Subrahmanyam/Titman (RFS, nur
+  Uni-Zusammenfassung gelesen); Baldi-Lanfranchi/Collin-Dufresne/Daniel,
+  „Asymmetric Reversals", NBER 2026 (nur Abstract). (b) Stopps —
+  CFA-Institute-Blog 21.01.2026 (Simulation nur auf dem S&P-500-Index)
+  und ein Meinungs-Blog 08.09.2026; Urteil: nur Wissen. (c)
+  Daten-Hinweis: yfinance „price repair" und Gow 2025 (Yahoos
+  bereinigter Kurs wird unüblich gerechnet, Abweichung klein, nur 1
+  Aktie geprüft). Nicht gefunden: neuer belastbarer Test von
+  Elliott-Wellen bei Einzelaktien; Neues zu Kosten deutscher Nebenwerte.
+  **Lit-Check 27.12.2026** (Lauf 52083124425): (a) Stopps, neu dabei
+  Kaminski/Lo 2014 (zu ~60 % im Original gelesen; Index-Futures, nicht
+  Einzelaktien; Kosten = 0): ein Stopp bringt bei Zufallskursen keinen
+  Mehr-Ertrag, hilft nur bei Trend-Fortsetzung, schadet bei Umkehr; auf
+  Tages-/Wochenbasis meist Nachteil. Arratia/Dorador 2019 (nur
+  Abstract): Kurslücken über Nacht gehören in die Rechnung. (b) Umkehr
+  mit/ohne Nachricht — dieselben zwei Quellen wie am 20.12.
+  **VORGEMERKT als Kandidaten für NEUE, vorab festgelegte Hypothesen,
+  frühestens nach dem 30.06.2027 — nichts entschieden, nichts gebaut:**
+  **K1 „Zeit-Stopp gegen Kurs-Stopp":** gleicher Einstieg, Ausstieg nur
+  nach 10 Tagen gegen Ausstieg mit Stopp an der Invalidierung. Daten
+  vorhanden, Aufwand klein bis mittel. Berührt die Ausstiegs-Regel
+  (Schutz-Zone) → nur mit Easy-Entscheid und eigener Vorab-Festlegung.
+  Claudes Einschätzung: der wertvollere der beiden, weil er direkt die
+  Frage trifft, ob der Elliott-Stopp nützt oder kostet.
+  **K2 „Rücksetzer ohne Quartalszahlen":** schneidet ein Rücksetzer
+  besser ab, wenn in den Tagen davor keine Quartalszahlen kamen?
+  Braucht Termine der Quartalszahlen; kostenlos nur über yfinance,
+  Zuverlässigkeit für DE-Nebenwerte ungeprüft → erst ein Daten-Check.
+  Aufwand mittel. Unsicher: die Paper messen Monate und Long/Short, das
+  Tool 10 Tage long-only.
+  **Betrieb 22.–26.12.2026 (nebenbei geprüft):** Abend-Start am 22.,
+  23. und 24.12. sauber; Nachtläufe danach ohne Schreibzugriff auf die
+  Sammlung; keine neue Doppel-Episode; Sammlung **387** Records.
 
 ---
 
