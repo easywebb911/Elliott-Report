@@ -307,6 +307,7 @@ anderen PRs.
 - #238 — docs(handover): Abhilfe Doppel-Episoden gemergt (#237) (#238)
 - #239 — docs(handover): Reise-Betrieb ab 21.12., Termine verschoben (#239)
 - #240 — docs(handover): Wiedervorlage Lauf-Verzug erledigt, 8 fehlerhafte Records 17.–21.12. (#240)
+- #242 — docs(handover): Lit-Check-Protokoll 20./27.12., zwei Kandidaten vorgemerkt, PR-Index #240 (#242)
 <!-- AUTO-PR-INDEX-ENDE -->
 
 ---
